@@ -1,0 +1,11 @@
+movieid,title,release_year,genres,score,cf_score,vote_count
+4638,Deadpool,2016,"Action, Adventure, Comedy",0.2620,0.0000,10995
+4844,Mad Max: Fury Road,2015,"Action, Adventure, Science Fiction, Thriller",0.2554,0.0000,9427
+969,Interstellar,2014,"Adventure, Drama, Science Fiction",0.2551,0.0000,10867
+8560,Suicide Squad,2016,"Action, Adventure, Crime, Fantasy, Science Fiction",0.2538,0.0000,7458
+1344,Jurassic World,2015,"Action, Adventure, Science Fiction, Thriller",0.2536,0.0000,8662
+1337,Captain America: Civil War,2016,"Action, Adventure, Science Fiction",0.2532,0.0000,7241
+985,Guardians of the Galaxy,2014,"Action, Adventure, Science Fiction",0.2528,0.0000,9742
+7640,Batman v Superman: Dawn of Justice,2016,"Action, Adventure, Fantasy",0.2525,0.0000,7004
+1321,The Avengers,2012,"Action, Adventure, Science Fiction",0.2501,0.0000,11776
+1341,The Martian,2015,"Adventure, Drama, Science Fiction",0.2500,0.0000,7268

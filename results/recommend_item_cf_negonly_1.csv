@@ -1,0 +1,11 @@
+movieid,title,release_year,genres,score,cf_score,vote_count
+8560,Suicide Squad,2016,"Action, Adventure, Crime, Fantasy, Science Fiction",0.2538,0.0000,7458
+7640,Batman v Superman: Dawn of Justice,2016,"Action, Adventure, Fantasy",0.2525,0.0000,7004
+1321,The Avengers,2012,"Action, Adventure, Science Fiction",0.2501,0.0000,11776
+4638,Deadpool,2016,"Action, Adventure, Comedy",0.2482,-0.0197,10995
+969,Interstellar,2014,"Adventure, Drama, Science Fiction",0.2481,-0.0100,10867
+1344,Jurassic World,2015,"Action, Adventure, Science Fiction, Thriller",0.2475,-0.0087,8662
+1017,The Dark Knight Rises,2012,"Action, Crime, Drama, Thriller",0.2447,0.0000,9106
+8954,X-Men: Apocalypse,2016,Science Fiction,0.2442,0.0000,4721
+1021,The Hobbit: An Unexpected Journey,2012,"Action, Adventure, Fantasy",0.2427,0.0000,8297
+3798,Lucy,2014,"Action, Science Fiction",0.2422,0.0000,5878

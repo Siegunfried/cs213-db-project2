@@ -1,0 +1,1601 @@
+[
+  {
+    "question": "The earliest Chinese movie",
+    "sql": "\n            SELECT m.movieid, m.title, m.original_title, m.release_year,\n                   string_agg(DISTINCT c.country_name, ', ') AS countries\n            FROM movies m\n            JOIN movie_countries mc ON mc.movieid = m.movieid\n            JOIN countries c ON c.country_code = mc.country_code\n            WHERE mc.country_code IN ('cn', 'hk', 'tw')\n            GROUP BY m.movieid, m.title, m.original_title, m.release_year\n            ORDER BY m.release_year ASC, m.title\n            LIMIT 1\n        ",
+    "rows": [
+      {
+        "movieid": 7365,
+        "title": "Nànfū Nànqī",
+        "original_title": null,
+        "release_year": 1913,
+        "countries": "China"
+      }
+    ],
+    "row_count": 1,
+    "error": null
+  },
+  {
+    "question": "中国最早的一部电影",
+    "sql": "\n            SELECT m.movieid, m.title, m.original_title, m.release_year,\n                   string_agg(DISTINCT c.country_name, ', ') AS countries\n            FROM movies m\n            JOIN movie_countries mc ON mc.movieid = m.movieid\n            JOIN countries c ON c.country_code = mc.country_code\n            WHERE mc.country_code IN ('cn', 'hk', 'tw')\n            GROUP BY m.movieid, m.title, m.original_title, m.release_year\n            ORDER BY m.release_year ASC, m.title\n            LIMIT 1\n        ",
+    "rows": [
+      {
+        "movieid": 7365,
+        "title": "Nànfū Nànqī",
+        "original_title": null,
+        "release_year": 1913,
+        "countries": "China"
+      }
+    ],
+    "row_count": 1,
+    "error": null
+  },
+  {
+    "question": "In which films directed by Feng Xiaogang has Ge You appeared?",
+    "sql": "\n            SELECT m.movieid, m.title, m.release_year\n            FROM movies m\n            JOIN credits cd ON cd.movieid = m.movieid AND cd.credited_as = 'D'\n            JOIN people pd ON pd.peopleid = cd.peopleid\n            JOIN credits ca ON ca.movieid = m.movieid AND ca.credited_as = 'A'\n            JOIN people pa ON pa.peopleid = ca.peopleid\n            WHERE pd.full_name ILIKE '%Feng Xiaogang%' AND pa.full_name ILIKE '%Ge You%'\n            ORDER BY m.release_year, m.title\n        ",
+    "rows": [
+      {
+        "movieid": 11787,
+        "title": "The Dream Factory",
+        "release_year": 1997
+      },
+      {
+        "movieid": 11788,
+        "title": "Be There or Be Square",
+        "release_year": 1998
+      },
+      {
+        "movieid": 11789,
+        "title": "Sorry Baby",
+        "release_year": 1999
+      },
+      {
+        "movieid": 11791,
+        "title": "Big Shot's Funeral",
+        "release_year": 2001
+      },
+      {
+        "movieid": 11792,
+        "title": "Cell Phone",
+        "release_year": 2003
+      },
+      {
+        "movieid": 11793,
+        "title": "A World Without Thieves",
+        "release_year": 2004
+      },
+      {
+        "movieid": 11794,
+        "title": "The Banquet",
+        "release_year": 2006
+      },
+      {
+        "movieid": 11796,
+        "title": "If You Are the One",
+        "release_year": 2008
+      },
+      {
+        "movieid": 11797,
+        "title": "If You Are the One 2",
+        "release_year": 2010
+      }
+    ],
+    "row_count": 9,
+    "error": null
+  },
+  {
+    "question": "葛优在冯小刚导演的哪些电影里出演过",
+    "sql": "\n            SELECT m.movieid, m.title, m.release_year\n            FROM movies m\n            JOIN credits cd ON cd.movieid = m.movieid AND cd.credited_as = 'D'\n            JOIN people pd ON pd.peopleid = cd.peopleid\n            JOIN credits ca ON ca.movieid = m.movieid AND ca.credited_as = 'A'\n            JOIN people pa ON pa.peopleid = ca.peopleid\n            WHERE pd.full_name ILIKE '%Feng Xiaogang%' AND pa.full_name ILIKE '%Ge You%'\n            ORDER BY m.release_year, m.title\n        ",
+    "rows": [
+      {
+        "movieid": 11787,
+        "title": "The Dream Factory",
+        "release_year": 1997
+      },
+      {
+        "movieid": 11788,
+        "title": "Be There or Be Square",
+        "release_year": 1998
+      },
+      {
+        "movieid": 11789,
+        "title": "Sorry Baby",
+        "release_year": 1999
+      },
+      {
+        "movieid": 11791,
+        "title": "Big Shot's Funeral",
+        "release_year": 2001
+      },
+      {
+        "movieid": 11792,
+        "title": "Cell Phone",
+        "release_year": 2003
+      },
+      {
+        "movieid": 11793,
+        "title": "A World Without Thieves",
+        "release_year": 2004
+      },
+      {
+        "movieid": 11794,
+        "title": "The Banquet",
+        "release_year": 2006
+      },
+      {
+        "movieid": 11796,
+        "title": "If You Are the One",
+        "release_year": 2008
+      },
+      {
+        "movieid": 11797,
+        "title": "If You Are the One 2",
+        "release_year": 2010
+      }
+    ],
+    "row_count": 9,
+    "error": null
+  },
+  {
+    "question": "Chinese comedy movies",
+    "sql": "\n            SELECT m.movieid, m.title, m.release_year, m.rating, m.vote_count,\n                   string_agg(DISTINCT g.name, ', ' ORDER BY g.name) AS genres\n            FROM movies m\n            JOIN movie_genres mg ON mg.movieid = m.movieid\n            JOIN genres g ON g.genre_id = mg.genre_id\n         JOIN movie_countries mc ON mc.movieid = m.movieid WHERE g.name = 'Comedy' AND mc.country_code = ANY(ARRAY['cn','hk','tw']) AND mc.is_primary\n            GROUP BY m.movieid, m.title, m.release_year, m.rating, m.vote_count\n            ORDER BY m.vote_count DESC NULLS LAST, m.release_year DESC, m.title\n            LIMIT 20\n        ",
+    "rows": [
+      {
+        "movieid": 11730,
+        "title": "Kung Fu Panda 3",
+        "release_year": 2016,
+        "rating": "6.7",
+        "vote_count": 1603,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 10238,
+        "title": "Kung Fu Hustle",
+        "release_year": 2004,
+        "rating": "7.2",
+        "vote_count": 831,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 10125,
+        "title": "Shanghai Knights",
+        "release_year": 2003,
+        "rating": "6.0",
+        "vote_count": 692,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 9933,
+        "title": "Shaolin Soccer",
+        "release_year": 2001,
+        "rating": "6.6",
+        "vote_count": 491,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 10147,
+        "title": "The Medallion",
+        "release_year": 2003,
+        "rating": "5.3",
+        "vote_count": 281,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 9437,
+        "title": "The Legend of Drunken Master",
+        "release_year": 1994,
+        "rating": "7.2",
+        "vote_count": 242,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 9484,
+        "title": "Rumble in the Bronx",
+        "release_year": 1995,
+        "rating": "6.5",
+        "vote_count": 240,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 10736,
+        "title": "CJ7",
+        "release_year": 2008,
+        "rating": "6.1",
+        "vote_count": 107,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 10563,
+        "title": "Crazy Stone",
+        "release_year": 2006,
+        "rating": "6.9",
+        "vote_count": 22,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 10932,
+        "title": "A Woman, a Gun and a Noodle Shop",
+        "release_year": 2009,
+        "rating": "4.8",
+        "vote_count": 13,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 10905,
+        "title": "Silver Medalist",
+        "release_year": 2009,
+        "rating": "7.4",
+        "vote_count": 13,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 11425,
+        "title": "My Lucky Star",
+        "release_year": 2013,
+        "rating": "4.3",
+        "vote_count": 8,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 11949,
+        "title": "Godspeed",
+        "release_year": 2023,
+        "rating": null,
+        "vote_count": null,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 11931,
+        "title": "Hidden Strike",
+        "release_year": 2023,
+        "rating": null,
+        "vote_count": null,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 11953,
+        "title": "Johnny Keep Walking!",
+        "release_year": 2023,
+        "rating": null,
+        "vote_count": null,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 11903,
+        "title": "Little Canned Men",
+        "release_year": 2021,
+        "rating": null,
+        "vote_count": null,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 11897,
+        "title": "My Country, My Parents",
+        "release_year": 2021,
+        "rating": null,
+        "vote_count": null,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 11887,
+        "title": "My Love",
+        "release_year": 2021,
+        "rating": null,
+        "vote_count": null,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 11890,
+        "title": "Rock Dog 2: Rock Around the Park",
+        "release_year": 2021,
+        "rating": null,
+        "vote_count": null,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 11871,
+        "title": "My People, My Homeland",
+        "release_year": 2020,
+        "rating": null,
+        "vote_count": null,
+        "genres": "Comedy"
+      }
+    ],
+    "row_count": 20,
+    "error": null
+  },
+  {
+    "question": "中国喜剧电影",
+    "sql": "\n            SELECT m.movieid, m.title, m.release_year, m.rating, m.vote_count,\n                   string_agg(DISTINCT g.name, ', ' ORDER BY g.name) AS genres\n            FROM movies m\n            JOIN movie_genres mg ON mg.movieid = m.movieid\n            JOIN genres g ON g.genre_id = mg.genre_id\n         JOIN movie_countries mc ON mc.movieid = m.movieid WHERE g.name = 'Comedy' AND mc.country_code = ANY(ARRAY['cn','hk','tw']) AND mc.is_primary\n            GROUP BY m.movieid, m.title, m.release_year, m.rating, m.vote_count\n            ORDER BY m.vote_count DESC NULLS LAST, m.release_year DESC, m.title\n            LIMIT 20\n        ",
+    "rows": [
+      {
+        "movieid": 11730,
+        "title": "Kung Fu Panda 3",
+        "release_year": 2016,
+        "rating": "6.7",
+        "vote_count": 1603,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 10238,
+        "title": "Kung Fu Hustle",
+        "release_year": 2004,
+        "rating": "7.2",
+        "vote_count": 831,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 10125,
+        "title": "Shanghai Knights",
+        "release_year": 2003,
+        "rating": "6.0",
+        "vote_count": 692,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 9933,
+        "title": "Shaolin Soccer",
+        "release_year": 2001,
+        "rating": "6.6",
+        "vote_count": 491,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 10147,
+        "title": "The Medallion",
+        "release_year": 2003,
+        "rating": "5.3",
+        "vote_count": 281,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 9437,
+        "title": "The Legend of Drunken Master",
+        "release_year": 1994,
+        "rating": "7.2",
+        "vote_count": 242,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 9484,
+        "title": "Rumble in the Bronx",
+        "release_year": 1995,
+        "rating": "6.5",
+        "vote_count": 240,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 10736,
+        "title": "CJ7",
+        "release_year": 2008,
+        "rating": "6.1",
+        "vote_count": 107,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 10563,
+        "title": "Crazy Stone",
+        "release_year": 2006,
+        "rating": "6.9",
+        "vote_count": 22,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 10932,
+        "title": "A Woman, a Gun and a Noodle Shop",
+        "release_year": 2009,
+        "rating": "4.8",
+        "vote_count": 13,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 10905,
+        "title": "Silver Medalist",
+        "release_year": 2009,
+        "rating": "7.4",
+        "vote_count": 13,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 11425,
+        "title": "My Lucky Star",
+        "release_year": 2013,
+        "rating": "4.3",
+        "vote_count": 8,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 11949,
+        "title": "Godspeed",
+        "release_year": 2023,
+        "rating": null,
+        "vote_count": null,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 11931,
+        "title": "Hidden Strike",
+        "release_year": 2023,
+        "rating": null,
+        "vote_count": null,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 11953,
+        "title": "Johnny Keep Walking!",
+        "release_year": 2023,
+        "rating": null,
+        "vote_count": null,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 11903,
+        "title": "Little Canned Men",
+        "release_year": 2021,
+        "rating": null,
+        "vote_count": null,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 11897,
+        "title": "My Country, My Parents",
+        "release_year": 2021,
+        "rating": null,
+        "vote_count": null,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 11887,
+        "title": "My Love",
+        "release_year": 2021,
+        "rating": null,
+        "vote_count": null,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 11890,
+        "title": "Rock Dog 2: Rock Around the Park",
+        "release_year": 2021,
+        "rating": null,
+        "vote_count": null,
+        "genres": "Comedy"
+      },
+      {
+        "movieid": 11871,
+        "title": "My People, My Homeland",
+        "release_year": 2020,
+        "rating": null,
+        "vote_count": null,
+        "genres": "Comedy"
+      }
+    ],
+    "row_count": 20,
+    "error": null
+  },
+  {
+    "question": "science fiction movies since 2010",
+    "sql": "\n            SELECT m.movieid, m.title, m.release_year, m.rating, m.vote_count,\n                   string_agg(DISTINCT g.name, ', ' ORDER BY g.name) AS genres\n            FROM movies m\n            JOIN movie_genres mg ON mg.movieid = m.movieid\n            JOIN genres g ON g.genre_id = mg.genre_id\n         WHERE g.name = 'Science Fiction' AND m.release_year >= 2010\n            GROUP BY m.movieid, m.title, m.release_year, m.rating, m.vote_count\n            ORDER BY m.vote_count DESC NULLS LAST, m.release_year DESC, m.title\n            LIMIT 20\n        ",
+    "rows": [
+      {
+        "movieid": 10942,
+        "title": "Iron Man 2",
+        "release_year": 2010,
+        "rating": "6.6",
+        "vote_count": 6849,
+        "genres": "Science Fiction"
+      },
+      {
+        "movieid": 11591,
+        "title": "The Hunger Games: Mockingjay - Part 2",
+        "release_year": 2015,
+        "rating": "6.6",
+        "vote_count": 3984,
+        "genres": "Science Fiction"
+      },
+      {
+        "movieid": 11628,
+        "title": "Insurgent",
+        "release_year": 2015,
+        "rating": "6.2",
+        "vote_count": 3829,
+        "genres": "Science Fiction"
+      },
+      {
+        "movieid": 11095,
+        "title": "In Time",
+        "release_year": 2011,
+        "rating": "6.7",
+        "vote_count": 3417,
+        "genres": "Science Fiction"
+      },
+      {
+        "movieid": 11078,
+        "title": "Real Steel",
+        "release_year": 2011,
+        "rating": "6.6",
+        "vote_count": 2692,
+        "genres": "Science Fiction"
+      },
+      {
+        "movieid": 11626,
+        "title": "Pixels",
+        "release_year": 2015,
+        "rating": "5.6",
+        "vote_count": 2513,
+        "genres": "Science Fiction"
+      },
+      {
+        "movieid": 11375,
+        "title": "The Purge",
+        "release_year": 2013,
+        "rating": "6.0",
+        "vote_count": 2428,
+        "genres": "Science Fiction"
+      },
+      {
+        "movieid": 11738,
+        "title": "Allegiant",
+        "release_year": 2016,
+        "rating": "5.9",
+        "vote_count": 1998,
+        "genres": "Science Fiction"
+      },
+      {
+        "movieid": 11192,
+        "title": "Dredd",
+        "release_year": 2012,
+        "rating": "6.6",
+        "vote_count": 1940,
+        "genres": "Science Fiction"
+      },
+      {
+        "movieid": 10988,
+        "title": "Megamind",
+        "release_year": 2010,
+        "rating": "6.7",
+        "vote_count": 1918,
+        "genres": "Science Fiction"
+      },
+      {
+        "movieid": 11323,
+        "title": "The Host",
+        "release_year": 2013,
+        "rating": "6.0",
+        "vote_count": 1817,
+        "genres": "Science Fiction"
+      },
+      {
+        "movieid": 11479,
+        "title": "The Giver",
+        "release_year": 2014,
+        "rating": "6.4",
+        "vote_count": 1798,
+        "genres": "Science Fiction"
+      },
+      {
+        "movieid": 11079,
+        "title": "Paul",
+        "release_year": 2011,
+        "rating": "6.5",
+        "vote_count": 1789,
+        "genres": "Science Fiction"
+      },
+      {
+        "movieid": 11341,
+        "title": "The World's End",
+        "release_year": 2013,
+        "rating": "6.7",
+        "vote_count": 1778,
+        "genres": "Science Fiction"
+      },
+      {
+        "movieid": 11208,
+        "title": "Resident Evil: Retribution",
+        "release_year": 2012,
+        "rating": "5.6",
+        "vote_count": 1600,
+        "genres": "Science Fiction"
+      },
+      {
+        "movieid": 11083,
+        "title": "Battle: Los Angeles",
+        "release_year": 2011,
+        "rating": "5.5",
+        "vote_count": 1448,
+        "genres": "Science Fiction"
+      },
+      {
+        "movieid": 10975,
+        "title": "Resident Evil: Afterlife",
+        "release_year": 2010,
+        "rating": "5.8",
+        "vote_count": 1363,
+        "genres": "Science Fiction"
+      },
+      {
+        "movieid": 10968,
+        "title": "Predators",
+        "release_year": 2010,
+        "rating": "6.0",
+        "vote_count": 1206,
+        "genres": "Science Fiction"
+      },
+      {
+        "movieid": 11203,
+        "title": "Mirror Mirror",
+        "release_year": 2012,
+        "rating": "5.5",
+        "vote_count": 1114,
+        "genres": "Science Fiction"
+      },
+      {
+        "movieid": 11442,
+        "title": "Under the Skin",
+        "release_year": 2014,
+        "rating": "6.0",
+        "vote_count": 1102,
+        "genres": "Science Fiction"
+      }
+    ],
+    "row_count": 20,
+    "error": null
+  },
+  {
+    "question": "highest rated movies in 2015",
+    "sql": "\n            SELECT m.movieid, m.title, m.release_year, m.rating, m.vote_count,\n                   string_agg(DISTINCT g.name, ', ' ORDER BY g.name) AS genres\n            FROM movies m\n            LEFT JOIN movie_genres mg ON mg.movieid = m.movieid\n            LEFT JOIN genres g ON g.genre_id = mg.genre_id\n            WHERE m.release_year = 2015 AND m.rating IS NOT NULL AND m.vote_count >= 50\n            GROUP BY m.movieid, m.title, m.release_year, m.rating, m.vote_count\n            ORDER BY m.rating DESC, m.vote_count DESC NULLS LAST, m.title\n            LIMIT 10\n        ",
+    "rows": [
+      {
+        "movieid": 11668,
+        "title": "The Second Mother",
+        "release_year": 2015,
+        "rating": "7.8",
+        "vote_count": 165,
+        "genres": "Drama"
+      },
+      {
+        "movieid": 11604,
+        "title": "McFarland, USA",
+        "release_year": 2015,
+        "rating": "7.4",
+        "vote_count": 213,
+        "genres": "Drama"
+      },
+      {
+        "movieid": 11664,
+        "title": "Southpaw",
+        "release_year": 2015,
+        "rating": "7.3",
+        "vote_count": 2067,
+        "genres": "Action, Drama"
+      },
+      {
+        "movieid": 11605,
+        "title": "The Longest Ride",
+        "release_year": 2015,
+        "rating": "7.3",
+        "vote_count": 1064,
+        "genres": "Drama, Romance"
+      },
+      {
+        "movieid": 11661,
+        "title": "Woman in Gold",
+        "release_year": 2015,
+        "rating": "7.3",
+        "vote_count": 440,
+        "genres": "Drama"
+      },
+      {
+        "movieid": 11663,
+        "title": "Freeheld",
+        "release_year": 2015,
+        "rating": "7.1",
+        "vote_count": 164,
+        "genres": "Drama, Romance"
+      },
+      {
+        "movieid": 11676,
+        "title": "Concussion",
+        "release_year": 2015,
+        "rating": "7.0",
+        "vote_count": 823,
+        "genres": "Drama"
+      },
+      {
+        "movieid": 11648,
+        "title": "Anomalisa",
+        "release_year": 2015,
+        "rating": "7.0",
+        "vote_count": 459,
+        "genres": "Animation, Comedy, Drama, Romance"
+      },
+      {
+        "movieid": 11623,
+        "title": "Little Boy",
+        "release_year": 2015,
+        "rating": "7.0",
+        "vote_count": 185,
+        "genres": "Comedy, Drama, War"
+      },
+      {
+        "movieid": 11642,
+        "title": "The Walk",
+        "release_year": 2015,
+        "rating": "6.9",
+        "vote_count": 1121,
+        "genres": "Adventure, Drama, Thriller"
+      }
+    ],
+    "row_count": 10,
+    "error": null
+  },
+  {
+    "question": "how many movies per country",
+    "sql": "\n            SELECT c.country_name, count(DISTINCT mc.movieid) AS movies\n            FROM countries c\n            JOIN movie_countries mc ON mc.country_code = c.country_code\n            GROUP BY c.country_name\n            ORDER BY movies DESC, c.country_name\n            LIMIT 20\n        ",
+    "rows": [
+      {
+        "country_name": "United States",
+        "movies": 6886
+      },
+      {
+        "country_name": "United Kingdom",
+        "movies": 1081
+      },
+      {
+        "country_name": "India",
+        "movies": 784
+      },
+      {
+        "country_name": "France",
+        "movies": 739
+      },
+      {
+        "country_name": "China",
+        "movies": 401
+      },
+      {
+        "country_name": "Germany",
+        "movies": 350
+      },
+      {
+        "country_name": "Japan",
+        "movies": 323
+      },
+      {
+        "country_name": "Italy",
+        "movies": 310
+      },
+      {
+        "country_name": "Canada",
+        "movies": 247
+      },
+      {
+        "country_name": "South Korea",
+        "movies": 167
+      },
+      {
+        "country_name": "Russia",
+        "movies": 161
+      },
+      {
+        "country_name": "Hong Kong",
+        "movies": 153
+      },
+      {
+        "country_name": "Australia",
+        "movies": 144
+      },
+      {
+        "country_name": "Spain",
+        "movies": 110
+      },
+      {
+        "country_name": "Mexico",
+        "movies": 78
+      },
+      {
+        "country_name": "Sweden",
+        "movies": 70
+      },
+      {
+        "country_name": "Taiwan",
+        "movies": 62
+      },
+      {
+        "country_name": "Nigeria",
+        "movies": 50
+      },
+      {
+        "country_name": "Brazil",
+        "movies": 46
+      },
+      {
+        "country_name": "Belgium",
+        "movies": 45
+      }
+    ],
+    "row_count": 20,
+    "error": null
+  },
+  {
+    "question": "movies longer than 150 minutes",
+    "sql": "\n            SELECT m.movieid, m.title, m.release_year, m.runtime,\n                   string_agg(DISTINCT g.name, ', ' ORDER BY g.name) AS genres\n            FROM movies m\n            LEFT JOIN movie_genres mg ON mg.movieid = m.movieid\n            LEFT JOIN genres g ON g.genre_id = mg.genre_id\n            WHERE m.runtime > 150\n            GROUP BY m.movieid, m.title, m.release_year, m.runtime\n            ORDER BY m.runtime DESC, m.title\n            LIMIT 20\n        ",
+    "rows": [
+      {
+        "movieid": 3336,
+        "title": "Ebolusyon ng isang pamilyang Pilipino",
+        "release_year": 2004,
+        "runtime": 593,
+        "genres": null
+      },
+      {
+        "movieid": 9044,
+        "title": "Zeoi³ Gaai¹ Paak³ Dong³ Hai⁶ Lit⁶",
+        "release_year": 1982,
+        "runtime": 565,
+        "genres": null
+      },
+      {
+        "movieid": 2358,
+        "title": "Tiěxī Qū",
+        "release_year": 2003,
+        "runtime": 551,
+        "genres": null
+      },
+      {
+        "movieid": 6604,
+        "title": "Ask Any Girl",
+        "release_year": 1959,
+        "runtime": 500,
+        "genres": null
+      },
+      {
+        "movieid": 3999,
+        "title": "Empire",
+        "release_year": 1964,
+        "runtime": 485,
+        "genres": null
+      },
+      {
+        "movieid": 4649,
+        "title": "The Hobbit",
+        "release_year": 2015,
+        "runtime": 474,
+        "genres": null
+      },
+      {
+        "movieid": 1679,
+        "title": "Greed",
+        "release_year": 1924,
+        "runtime": 462,
+        "genres": null
+      },
+      {
+        "movieid": 2313,
+        "title": "Melancholia",
+        "release_year": 2008,
+        "runtime": 450,
+        "genres": null
+      },
+      {
+        "movieid": 8351,
+        "title": "Paranormal Activity",
+        "release_year": 2007,
+        "runtime": 444,
+        "genres": null
+      },
+      {
+        "movieid": 2323,
+        "title": "Hitler: A Film from Germany",
+        "release_year": 1977,
+        "runtime": 442,
+        "genres": null
+      },
+      {
+        "movieid": 2398,
+        "title": "Sátántangó",
+        "release_year": 1994,
+        "runtime": 432,
+        "genres": null
+      },
+      {
+        "movieid": 2605,
+        "title": "Foolish Wives",
+        "release_year": 1922,
+        "runtime": 384,
+        "genres": null
+      },
+      {
+        "movieid": 6805,
+        "title": "La meglio gioventù",
+        "release_year": 2003,
+        "runtime": 366,
+        "genres": null
+      },
+      {
+        "movieid": 3463,
+        "title": "La commune (Paris 1871)",
+        "release_year": 2000,
+        "runtime": 345,
+        "genres": null
+      },
+      {
+        "movieid": 11018,
+        "title": "Carlos",
+        "release_year": 2010,
+        "runtime": 338,
+        "genres": "Crime, Drama, History, Thriller"
+      },
+      {
+        "movieid": 1682,
+        "title": "Napoléon",
+        "release_year": 1927,
+        "runtime": 330,
+        "genres": null
+      },
+      {
+        "movieid": 3698,
+        "title": "Tihij Don",
+        "release_year": 1957,
+        "runtime": 330,
+        "genres": null
+      },
+      {
+        "movieid": 3809,
+        "title": "Schit i mech",
+        "release_year": 1968,
+        "runtime": 325,
+        "genres": null
+      },
+      {
+        "movieid": 915,
+        "title": "Den goda viljan",
+        "release_year": 1992,
+        "runtime": 323,
+        "genres": null
+      },
+      {
+        "movieid": 1514,
+        "title": "Novecento",
+        "release_year": 1976,
+        "runtime": 317,
+        "genres": null
+      }
+    ],
+    "row_count": 20,
+    "error": null
+  },
+  {
+    "question": "movies whose title contains love",
+    "sql": "\n            SELECT m.movieid, m.title, m.original_title, m.release_year\n            FROM movies m\n            WHERE m.title ILIKE '%love%' OR m.original_title ILIKE '%love%'\n            ORDER BY m.release_year DESC, m.title\n            LIMIT 20\n        ",
+    "rows": [
+      {
+        "movieid": 11928,
+        "title": "I Love You",
+        "original_title": "我要和你在一起",
+        "release_year": 2022
+      },
+      {
+        "movieid": 11925,
+        "title": "Maybe It's Love",
+        "original_title": null,
+        "release_year": 2022
+      },
+      {
+        "movieid": 11887,
+        "title": "My Love",
+        "original_title": "你的婚禮",
+        "release_year": 2021
+      },
+      {
+        "movieid": 7985,
+        "title": "How to Be a Latin Lover",
+        "original_title": null,
+        "release_year": 2017
+      },
+      {
+        "movieid": 6401,
+        "title": "10 Cloverfield Lane",
+        "original_title": null,
+        "release_year": 2016
+      },
+      {
+        "movieid": 5955,
+        "title": "Love & Friendship",
+        "original_title": null,
+        "release_year": 2016
+      },
+      {
+        "movieid": 8106,
+        "title": "Love Express",
+        "original_title": null,
+        "release_year": 2016
+      },
+      {
+        "movieid": 11786,
+        "title": "The Dog Lover",
+        "original_title": "The Dog Lover",
+        "release_year": 2016
+      },
+      {
+        "movieid": 11671,
+        "title": "Accidental Love",
+        "original_title": "Accidental Love",
+        "release_year": 2015
+      },
+      {
+        "movieid": 11701,
+        "title": "Goddess of Love",
+        "original_title": "Goddess of Love",
+        "release_year": 2015
+      },
+      {
+        "movieid": 11688,
+        "title": "Love the Coopers",
+        "original_title": "Love the Coopers",
+        "release_year": 2015
+      },
+      {
+        "movieid": 11589,
+        "title": "The Lovers",
+        "original_title": "The Lovers",
+        "release_year": 2015
+      },
+      {
+        "movieid": 11588,
+        "title": "To Write Love on Her Arms",
+        "original_title": "To Write Love on Her Arms",
+        "release_year": 2015
+      },
+      {
+        "movieid": 7719,
+        "title": "Close Range Love",
+        "original_title": null,
+        "release_year": 2014
+      },
+      {
+        "movieid": 7151,
+        "title": "Clover",
+        "original_title": null,
+        "release_year": 2014
+      },
+      {
+        "movieid": 11478,
+        "title": "Endless Love",
+        "original_title": "Endless Love",
+        "release_year": 2014
+      },
+      {
+        "movieid": 4666,
+        "title": "Love & Mercy",
+        "original_title": null,
+        "release_year": 2014
+      },
+      {
+        "movieid": 11458,
+        "title": "Love in the Time of Monsters",
+        "original_title": "Love in the Time of Monsters",
+        "release_year": 2014
+      },
+      {
+        "movieid": 8018,
+        "title": "Lovelace",
+        "original_title": null,
+        "release_year": 2013
+      },
+      {
+        "movieid": 4829,
+        "title": "Only Lovers Left Alive",
+        "original_title": null,
+        "release_year": 2013
+      }
+    ],
+    "row_count": 20,
+    "error": null
+  },
+  {
+    "question": "top genres by number of movies",
+    "sql": "\n            SELECT g.name AS genre, count(*) AS movies\n            FROM genres g\n            JOIN movie_genres mg ON mg.genre_id = g.genre_id\n            GROUP BY g.name\n            ORDER BY movies DESC, g.name\n            LIMIT 15\n        ",
+    "rows": [
+      {
+        "genre": "Drama",
+        "movies": 1334
+      },
+      {
+        "genre": "Comedy",
+        "movies": 1013
+      },
+      {
+        "genre": "Thriller",
+        "movies": 714
+      },
+      {
+        "genre": "Action",
+        "movies": 605
+      },
+      {
+        "genre": "Romance",
+        "movies": 513
+      },
+      {
+        "genre": "Crime",
+        "movies": 387
+      },
+      {
+        "genre": "Adventure",
+        "movies": 342
+      },
+      {
+        "genre": "Horror",
+        "movies": 339
+      },
+      {
+        "genre": "Family",
+        "movies": 288
+      },
+      {
+        "genre": "Science Fiction",
+        "movies": 270
+      },
+      {
+        "genre": "Fantasy",
+        "movies": 182
+      },
+      {
+        "genre": "Mystery",
+        "movies": 172
+      },
+      {
+        "genre": "Animation",
+        "movies": 124
+      },
+      {
+        "genre": "Music",
+        "movies": 106
+      },
+      {
+        "genre": "History",
+        "movies": 102
+      }
+    ],
+    "row_count": 15,
+    "error": null
+  },
+  {
+    "question": "movies between 2000 and 2010",
+    "sql": "\n            SELECT m.movieid, m.title, m.release_year, m.rating, m.vote_count\n            FROM movies m\n            WHERE m.release_year BETWEEN 2000 AND 2010\n            ORDER BY m.release_year, m.title\n            LIMIT 30\n        ",
+    "rows": [
+      {
+        "movieid": 3479,
+        "title": "102 Dalmatians",
+        "release_year": 2000,
+        "rating": null,
+        "vote_count": null
+      },
+      {
+        "movieid": 9796,
+        "title": "28 Days",
+        "release_year": 2000,
+        "rating": "6.0",
+        "vote_count": 208
+      },
+      {
+        "movieid": 9859,
+        "title": "3 Strikes",
+        "release_year": 2000,
+        "rating": "5.9",
+        "vote_count": 15
+      },
+      {
+        "movieid": 11790,
+        "title": "A Sigh",
+        "release_year": 2000,
+        "rating": null,
+        "vote_count": null
+      },
+      {
+        "movieid": 9852,
+        "title": "Aberdeen",
+        "release_year": 2000,
+        "rating": "7.0",
+        "vote_count": 6
+      },
+      {
+        "movieid": 3,
+        "title": "Ali Zaoua, prince de la rue",
+        "release_year": 2000,
+        "rating": null,
+        "vote_count": null
+      },
+      {
+        "movieid": 9840,
+        "title": "All the Pretty Horses",
+        "release_year": 2000,
+        "rating": "5.8",
+        "vote_count": 60
+      },
+      {
+        "movieid": 3564,
+        "title": "Almost Famous",
+        "release_year": 2000,
+        "rating": null,
+        "vote_count": null
+      },
+      {
+        "movieid": 5751,
+        "title": "American Psycho",
+        "release_year": 2000,
+        "rating": null,
+        "vote_count": null
+      },
+      {
+        "movieid": 340,
+        "title": "Amores perros",
+        "release_year": 2000,
+        "rating": null,
+        "vote_count": null
+      },
+      {
+        "movieid": 9856,
+        "title": "An Everlasting Piece",
+        "release_year": 2000,
+        "rating": "6.0",
+        "vote_count": 1
+      },
+      {
+        "movieid": 9771,
+        "title": "Anatomy",
+        "release_year": 2000,
+        "rating": "6.1",
+        "vote_count": 61
+      },
+      {
+        "movieid": 4,
+        "title": "Apariencias",
+        "release_year": 2000,
+        "rating": null,
+        "vote_count": null
+      },
+      {
+        "movieid": 1614,
+        "title": "As I Was Moving Ahead Occasionally I Saw Brief Glimpses of Beauty",
+        "release_year": 2000,
+        "rating": null,
+        "vote_count": null
+      },
+      {
+        "movieid": 4938,
+        "title": "Astitva",
+        "release_year": 2000,
+        "rating": null,
+        "vote_count": null
+      },
+      {
+        "movieid": 9805,
+        "title": "Autumn in New York",
+        "release_year": 2000,
+        "rating": "5.7",
+        "vote_count": 135
+      },
+      {
+        "movieid": 9847,
+        "title": "Bamboozled",
+        "release_year": 2000,
+        "rating": "6.3",
+        "vote_count": 24
+      },
+      {
+        "movieid": 2193,
+        "title": "Battlefield Earth",
+        "release_year": 2000,
+        "rating": null,
+        "vote_count": null
+      },
+      {
+        "movieid": 7646,
+        "title": "Bedazzled",
+        "release_year": 2000,
+        "rating": null,
+        "vote_count": null
+      },
+      {
+        "movieid": 359,
+        "title": "Before Night Falls",
+        "release_year": 2000,
+        "rating": null,
+        "vote_count": null
+      },
+      {
+        "movieid": 6330,
+        "title": "Best in Show",
+        "release_year": 2000,
+        "rating": null,
+        "vote_count": null
+      },
+      {
+        "movieid": 4991,
+        "title": "Bharathi",
+        "release_year": 2000,
+        "rating": null,
+        "vote_count": null
+      },
+      {
+        "movieid": 9788,
+        "title": "Big Momma's House",
+        "release_year": 2000,
+        "rating": "5.6",
+        "vote_count": 506
+      },
+      {
+        "movieid": 9763,
+        "title": "Billy Elliot",
+        "release_year": 2000,
+        "rating": "7.4",
+        "vote_count": 750
+      },
+      {
+        "movieid": 3405,
+        "title": "Blackboards",
+        "release_year": 2000,
+        "rating": null,
+        "vote_count": null
+      },
+      {
+        "movieid": 3251,
+        "title": "Bless the Child",
+        "release_year": 2000,
+        "rating": null,
+        "vote_count": null
+      },
+      {
+        "movieid": 9821,
+        "title": "Boiler Room",
+        "release_year": 2000,
+        "rating": "6.5",
+        "vote_count": 201
+      },
+      {
+        "movieid": 9813,
+        "title": "Book of Shadows: Blair Witch 2",
+        "release_year": 2000,
+        "rating": "4.3",
+        "vote_count": 212
+      },
+      {
+        "movieid": 9803,
+        "title": "Boys and Girls",
+        "release_year": 2000,
+        "rating": "5.4",
+        "vote_count": 103
+      },
+      {
+        "movieid": 7682,
+        "title": "Bring It On",
+        "release_year": 2000,
+        "rating": null,
+        "vote_count": null
+      }
+    ],
+    "row_count": 30,
+    "error": null
+  },
+  {
+    "question": "films directed by Zhang Yimou",
+    "sql": "\n            SELECT m.movieid, m.title, m.release_year\n            FROM movies m\n            JOIN credits c ON c.movieid = m.movieid AND c.credited_as = 'D'\n            JOIN people p ON p.peopleid = c.peopleid\n            WHERE p.full_name ILIKE '%Zhang Yimou%'\n            ORDER BY m.release_year, m.title\n            LIMIT 30\n        ",
+    "rows": [
+      {
+        "movieid": 9986,
+        "title": "Hero",
+        "release_year": 2002
+      },
+      {
+        "movieid": 10239,
+        "title": "House of Flying Daggers",
+        "release_year": 2004
+      },
+      {
+        "movieid": 10443,
+        "title": "Curse of the Golden Flower",
+        "release_year": 2006
+      },
+      {
+        "movieid": 10932,
+        "title": "A Woman, a Gun and a Noodle Shop",
+        "release_year": 2009
+      },
+      {
+        "movieid": 11166,
+        "title": "The Flowers of War",
+        "release_year": 2011
+      },
+      {
+        "movieid": 11534,
+        "title": "Coming Home",
+        "release_year": 2014
+      },
+      {
+        "movieid": 11810,
+        "title": "Shadow",
+        "release_year": 2018
+      },
+      {
+        "movieid": 11843,
+        "title": "One Second",
+        "release_year": 2019
+      },
+      {
+        "movieid": 11880,
+        "title": "Cliff Walkers",
+        "release_year": 2021
+      },
+      {
+        "movieid": 11888,
+        "title": "Sharpshooter",
+        "release_year": 2021
+      },
+      {
+        "movieid": 11936,
+        "title": "Full River Red",
+        "release_year": 2023
+      }
+    ],
+    "row_count": 11,
+    "error": null
+  },
+  {
+    "question": "movies starring Jackie Chan",
+    "sql": "\n            SELECT m.movieid, m.title, m.release_year\n            FROM movies m\n            JOIN credits c ON c.movieid = m.movieid AND c.credited_as = 'A'\n            JOIN people p ON p.peopleid = c.peopleid\n            WHERE p.full_name ILIKE '%Jackie Chan%'\n            ORDER BY m.release_year DESC, m.title\n            LIMIT 30\n        ",
+    "rows": [
+      {
+        "movieid": 11975,
+        "title": "Panda Plan",
+        "release_year": 2024
+      },
+      {
+        "movieid": 11931,
+        "title": "Hidden Strike",
+        "release_year": 2023
+      },
+      {
+        "movieid": 11835,
+        "title": "Viy 2: Journey to China",
+        "release_year": 2019
+      },
+      {
+        "movieid": 9031,
+        "title": "Gong Fu Yu Jia",
+        "release_year": 2017
+      },
+      {
+        "movieid": 7366,
+        "title": "The Foreigner",
+        "release_year": 2017
+      },
+      {
+        "movieid": 11730,
+        "title": "Kung Fu Panda 3",
+        "release_year": 2016
+      },
+      {
+        "movieid": 9125,
+        "title": "Tiě Dào Fēi Hǔ",
+        "release_year": 2016
+      },
+      {
+        "movieid": 9138,
+        "title": "Zyut⁶ Dei⁶ Tou⁴ Mong⁴",
+        "release_year": 2016
+      },
+      {
+        "movieid": 11658,
+        "title": "Dragon Blade",
+        "release_year": 2015
+      },
+      {
+        "movieid": 972,
+        "title": "Tin¹ Zeong³ Hung⁴ Si¹",
+        "release_year": 2015
+      },
+      {
+        "movieid": 968,
+        "title": "Sap⁶ Ji⁶ Sang¹ Ciu³",
+        "release_year": 2012
+      },
+      {
+        "movieid": 11165,
+        "title": "1911",
+        "release_year": 2011
+      },
+      {
+        "movieid": 982,
+        "title": "Kung Fu Panda 2",
+        "release_year": 2011
+      },
+      {
+        "movieid": 9093,
+        "title": "San¹ Hoi⁶ Gaap³ Ming⁶",
+        "release_year": 2011
+      },
+      {
+        "movieid": 2176,
+        "title": "The Karate Kid",
+        "release_year": 2010
+      },
+      {
+        "movieid": 10949,
+        "title": "The Spy Next Door",
+        "release_year": 2010
+      },
+      {
+        "movieid": 10850,
+        "title": "Shinjuku Incident",
+        "release_year": 2009
+      },
+      {
+        "movieid": 10695,
+        "title": "Kung Fu Panda",
+        "release_year": 2008
+      },
+      {
+        "movieid": 8670,
+        "title": "The Forbidden Kingdom",
+        "release_year": 2008
+      },
+      {
+        "movieid": 6519,
+        "title": "Rush Hour 3",
+        "release_year": 2007
+      },
+      {
+        "movieid": 1949,
+        "title": "Bou² Bui³ Gai³ Waak⁶",
+        "release_year": 2006
+      },
+      {
+        "movieid": 1846,
+        "title": "Around the World in 80 Days",
+        "release_year": 2004
+      },
+      {
+        "movieid": 10125,
+        "title": "Shanghai Knights",
+        "release_year": 2003
+      },
+      {
+        "movieid": 10147,
+        "title": "The Medallion",
+        "release_year": 2003
+      },
+      {
+        "movieid": 10035,
+        "title": "The Tuxedo",
+        "release_year": 2002
+      },
+      {
+        "movieid": 1233,
+        "title": "Rush Hour 2",
+        "release_year": 2001
+      },
+      {
+        "movieid": 8481,
+        "title": "Shanghai Noon",
+        "release_year": 2000
+      },
+      {
+        "movieid": 9048,
+        "title": "Bō Lí Zūn",
+        "release_year": 1999
+      },
+      {
+        "movieid": 9651,
+        "title": "An Alan Smithee Film: Burn, Hollywood, Burn",
+        "release_year": 1998
+      },
+      {
+        "movieid": 1204,
+        "title": "Rush Hour",
+        "release_year": 1998
+      }
+    ],
+    "row_count": 30,
+    "error": null
+  }
+]

@@ -1,0 +1,11 @@
+movieid,title,release_year,genres,score,cf_score,popularity_score,recency_score,vote_count
+11441,How to Train Your Dragon 2,2014,"Action, Adventure, Animation, Comedy, Family, Fantasy",0.4299,0.2873,0.8439,0.6000,3106
+1320,Brave,2012,"Action, Adventure, Animation, Comedy, Family, Fantasy",0.4289,0.2833,0.8860,0.5333,4641
+7659,Big Hero 6,2014,"Action, Adventure, Animation, Comedy, Family",0.4267,0.2623,0.9153,0.6000,6135
+1339,The Lego Movie,2014,"Adventure, Animation, Comedy, Family, Fantasy",0.4238,0.2790,0.8427,0.6000,3070
+1343,Minions,2015,"Adventure, Animation, Comedy, Family",0.4185,0.2547,0.8844,0.6333,4571
+8642,The Croods,2013,"Adventure, Animation, Comedy, Family, Fantasy",0.4163,0.2805,0.8168,0.5667,2399
+7640,Batman v Superman: Dawn of Justice,2016,"Action, Adventure, Fantasy",0.4134,0.2298,0.9292,0.6667,7004
+8952,Wreck-It Ralph,2012,"Adventure, Animation, Comedy, Family",0.4109,0.2581,0.8844,0.5333,4570
+4638,Deadpool,2016,"Action, Adventure, Comedy",0.4103,0.2120,0.9765,0.6667,10995
+7984,How to Train Your Dragon,2010,"Adventure, Animation, Family, Fantasy",0.4102,0.2690,0.8762,0.4667,4227

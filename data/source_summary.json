@@ -1,0 +1,66 @@
+{
+  "stats": {
+    "tmdb_raw": 4803,
+    "tmdb_kept": 2582,
+    "tmdb_duplicate": 2042,
+    "tmdb_missing_fields": 179,
+    "wikidata_raw": 227,
+    "wikidata_kept": 191,
+    "wikidata_duplicate": 0,
+    "wikidata_old": 36,
+    "feng_raw": 20,
+    "feng_kept": 17,
+    "feng_skipped": 3
+  },
+  "kept_total": 2790,
+  "kept_tmdb": 2582,
+  "kept_wikidata": 208,
+  "chinese_recent_rows": 192,
+  "rows_with_genres": 2790,
+  "rows_with_overview": 2790,
+  "synthetic_rows": 0,
+  "extra_countries": {
+    "mc": "Monaco",
+    "tn": "Tunisia",
+    "ro": "Romania",
+    "lu": "Luxembourg",
+    "ba": "Bosnia and Herzegovina",
+    "kz": "Kazakhstan",
+    "aw": "Aruba",
+    "is": "Iceland",
+    "rs": "Serbia",
+    "pa": "Panama",
+    "bg": "Bulgaria",
+    "lt": "Lithuania",
+    "kh": "Cambodia",
+    "sk": "Slovakia",
+    "fj": "Fiji",
+    "cs": "Serbia and Montenegro",
+    "bs": "Bahamas",
+    "cy": "Cyprus",
+    "jo": "Jordan",
+    "ec": "Ecuador",
+    "bt": "Bhutan",
+    "kg": "Kyrgyz Republic",
+    "gy": "Guyana",
+    "pk": "Pakistan",
+    "gp": "Guadaloupe",
+    "si": "Slovenia",
+    "af": "Afghanistan",
+    "ao": "Angola",
+    "do": "Dominican Republic",
+    "cm": "Cameroon",
+    "ke": "Kenya"
+  },
+  "sources": {
+    "tmdb5000": {
+      "url": "https://github.com/carmengcm/TMDB_5000_Movie_Dataset_PythonAnalysis",
+      "license_note": "Public GitHub mirror of the Kaggle TMDb 5000 dataset; metadata from TMDb."
+    },
+    "wikidata": {
+      "url": "https://query.wikidata.org/",
+      "query_years": "2018-2025",
+      "license": "CC0"
+    }
+  }
+}

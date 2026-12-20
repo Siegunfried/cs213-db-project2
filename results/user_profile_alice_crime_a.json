@@ -1,0 +1,149 @@
+{
+  "user_id": 1,
+  "liked_genres": [
+    {
+      "name": "Thriller",
+      "n": 10
+    },
+    {
+      "name": "Action",
+      "n": 9
+    },
+    {
+      "name": "Adventure",
+      "n": 7
+    },
+    {
+      "name": "Crime",
+      "n": 4
+    },
+    {
+      "name": "Science Fiction",
+      "n": 4
+    },
+    {
+      "name": "Fantasy",
+      "n": 2
+    },
+    {
+      "name": "Mystery",
+      "n": 2
+    },
+    {
+      "name": "Horror",
+      "n": 1
+    }
+  ],
+  "recommendations": [
+    {
+      "movieid": 1344,
+      "title": "Jurassic World",
+      "release_year": 2015,
+      "genres": "Action, Adventure, Science Fiction, Thriller",
+      "score": "0.4573",
+      "cf_score": "0.2910",
+      "popularity_score": "0.9515",
+      "recency_score": "0.6333",
+      "vote_count": 8662
+    },
+    {
+      "movieid": 4844,
+      "title": "Mad Max: Fury Road",
+      "release_year": 2015,
+      "genres": "Action, Adventure, Science Fiction, Thriller",
+      "score": "0.4446",
+      "cf_score": "0.2703",
+      "popularity_score": "0.9604",
+      "recency_score": "0.6333",
+      "vote_count": 9427
+    },
+    {
+      "movieid": 8596,
+      "title": "Terminator Genisys",
+      "release_year": 2015,
+      "genres": "Action, Adventure, Science Fiction, Thriller",
+      "score": "0.4391",
+      "cf_score": "0.2910",
+      "popularity_score": "0.8603",
+      "recency_score": "0.6333",
+      "vote_count": 3631
+    },
+    {
+      "movieid": 8217,
+      "title": "Mission: Impossible – Rogue Nation",
+      "release_year": 2015,
+      "genres": "Action, Adventure, Thriller",
+      "score": "0.4356",
+      "cf_score": "0.2895",
+      "popularity_score": "0.8478",
+      "recency_score": "0.6333",
+      "vote_count": 3224
+    },
+    {
+      "movieid": 1016,
+      "title": "Skyfall",
+      "release_year": 2012,
+      "genres": "Action, Adventure, Thriller",
+      "score": "0.4320",
+      "cf_score": "0.2730",
+      "popularity_score": "0.9378",
+      "recency_score": "0.5333",
+      "vote_count": 7604
+    },
+    {
+      "movieid": 8219,
+      "title": "Mission: Impossible – Ghost Protocol",
+      "release_year": 2011,
+      "genres": "Action, Adventure, Thriller",
+      "score": "0.4314",
+      "cf_score": "0.2963",
+      "popularity_score": "0.8697",
+      "recency_score": "0.5000",
+      "vote_count": 3972
+    },
+    {
+      "movieid": 7890,
+      "title": "G.I. Joe: Retaliation",
+      "release_year": 2013,
+      "genres": "Action, Adventure, Science Fiction, Thriller",
+      "score": "0.4306",
+      "cf_score": "0.2938",
+      "popularity_score": "0.8411",
+      "recency_score": "0.5667",
+      "vote_count": 3025
+    },
+    {
+      "movieid": 8953,
+      "title": "X-Men Origins: Wolverine",
+      "release_year": 2009,
+      "genres": "Action, Adventure, Science Fiction, Thriller",
+      "score": "0.4271",
+      "cf_score": "0.2994",
+      "popularity_score": "0.8710",
+      "recency_score": "0.4333",
+      "vote_count": 4021
+    },
+    {
+      "movieid": 7916,
+      "title": "Green Lantern",
+      "release_year": 2011,
+      "genres": "Action, Adventure, Science Fiction, Thriller",
+      "score": "0.4225",
+      "cf_score": "0.2977",
+      "popularity_score": "0.8206",
+      "recency_score": "0.5000",
+      "vote_count": 2487
+    },
+    {
+      "movieid": 8664,
+      "title": "The Expendables",
+      "release_year": 2010,
+      "genres": "Action, Adventure, Thriller",
+      "score": "0.4222",
+      "cf_score": "0.2971",
+      "popularity_score": "0.8376",
+      "recency_score": "0.4667",
+      "vote_count": 2926
+    }
+  ]
+}

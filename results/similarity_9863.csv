@@ -1,0 +1,11 @@
+movieid,title,release_year,vote_count,genres,similarity
+10226,Howl's Moving Castle,2004,1991,"Adventure, Animation, Fantasy",0.6632
+9535,Princess Mononoke,1997,1983,"Adventure, Animation, Fantasy",0.6242
+10077,Return to Never Land,2002,290,"Adventure, Animation, Family, Fantasy",0.5467
+8777,The Polar Express,2004,1474,"Adventure, Animation, Family, Fantasy",0.5400
+1852,Arthur and the Invisibles,2006,639,"Adventure, Animation, Family, Fantasy",0.5333
+7984,How to Train Your Dragon,2010,4227,"Adventure, Animation, Family, Fantasy",0.5200
+11005,Legend of the Guardians: The Owls of Ga'Hoole,2010,703,"Adventure, Animation, Family, Fantasy",0.5200
+2227,Epic,2013,1121,"Adventure, Animation, Family, Fantasy",0.5100
+11414,Thunder and the House of Magic,2013,121,"Adventure, Animation, Family, Fantasy",0.5100
+9810,Pokémon: Spell of the Unknown,2000,137,"Action, Adventure, Animation, Family, Fantasy",0.5067

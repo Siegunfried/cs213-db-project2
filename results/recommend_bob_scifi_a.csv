@@ -1,0 +1,11 @@
+movieid,title,release_year,genres,score,cf_score,popularity_score,recency_score,vote_count
+1344,Jurassic World,2015,"Action, Adventure, Science Fiction, Thriller",0.3981,0.2064,0.9515,0.6333,8662
+4844,Mad Max: Fury Road,2015,"Action, Adventure, Science Fiction, Thriller",0.3925,0.1958,0.9604,0.6333,9427
+8560,Suicide Squad,2016,"Action, Adventure, Crime, Fantasy, Science Fiction",0.3856,0.1883,0.9358,0.6667,7458
+985,Guardians of the Galaxy,2014,"Action, Adventure, Science Fiction",0.3851,0.1890,0.9638,0.6000,9742
+4638,Deadpool,2016,"Action, Adventure, Comedy",0.3844,0.1748,0.9765,0.6667,10995
+1337,Captain America: Civil War,2016,"Action, Adventure, Science Fiction",0.3843,0.1873,0.9327,0.6667,7241
+1321,The Avengers,2012,"Action, Adventure, Science Fiction",0.3832,0.1901,0.9837,0.5333,11776
+1016,Skyfall,2012,"Action, Adventure, Thriller",0.3813,0.2005,0.9378,0.5333,7604
+971,Iron Man 3,2013,"Action, Adventure, Science Fiction",0.3802,0.1898,0.9532,0.5667,8806
+1345,Avengers: Age of Ultron,2015,"Action, Adventure, Science Fiction",0.3802,0.1881,0.9256,0.6333,6767

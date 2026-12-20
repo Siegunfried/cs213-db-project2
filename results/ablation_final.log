@@ -1,0 +1,11 @@
+loaded 550 movielens users with held-out likes
+using 60 users for tuning/ablation
+== ablation ==
+  ablation full {'users': 60, 'hit_rate_at_10': 0.05, 'ndcg_at_10': 0.0229, 'mrr_at_10': 0.0389}
+  ablation no_negative {'users': 60, 'hit_rate_at_10': 0.0667, 'ndcg_at_10': 0.0259, 'mrr_at_10': 0.0422}
+  ablation no_popularity {'users': 60, 'hit_rate_at_10': 0.0333, 'ndcg_at_10': 0.0142, 'mrr_at_10': 0.0222}
+  ablation no_recency {'users': 60, 'hit_rate_at_10': 0.1, 'ndcg_at_10': 0.0327, 'mrr_at_10': 0.0475}
+  ablation no_actor {'users': 60, 'hit_rate_at_10': 0.0667, 'ndcg_at_10': 0.0252, 'mrr_at_10': 0.0403}
+  ablation no_director {'users': 60, 'hit_rate_at_10': 0.0667, 'ndcg_at_10': 0.021, 'mrr_at_10': 0.0267}
+  ablation no_country {'users': 60, 'hit_rate_at_10': 0.05, 'ndcg_at_10': 0.022, 'mrr_at_10': 0.0375}
+  ablation no_year {'users': 60, 'hit_rate_at_10': 0.05, 'ndcg_at_10': 0.022, 'mrr_at_10': 0.0375}

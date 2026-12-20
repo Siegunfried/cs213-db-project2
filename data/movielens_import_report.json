@@ -1,0 +1,15 @@
+{
+  "ml_movies": 9742,
+  "mapped_movies": 4224,
+  "unmatched_movies": 5518,
+  "ratings_total": 100836,
+  "ratings_matched": 67114,
+  "ratings_matched_pct": 66.56,
+  "eligible_users": 550,
+  "feedback_rows": 40167,
+  "test_likes": 1650,
+  "min_ratings": 10,
+  "min_positives": 5,
+  "holdout": 3,
+  "db_movies": 11992
+}

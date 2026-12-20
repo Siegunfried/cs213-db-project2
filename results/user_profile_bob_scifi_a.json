@@ -1,0 +1,157 @@
+{
+  "user_id": 3,
+  "liked_genres": [
+    {
+      "name": "Action",
+      "n": 7
+    },
+    {
+      "name": "Adventure",
+      "n": 5
+    },
+    {
+      "name": "Comedy",
+      "n": 4
+    },
+    {
+      "name": "Thriller",
+      "n": 4
+    },
+    {
+      "name": "Animation",
+      "n": 3
+    },
+    {
+      "name": "Crime",
+      "n": 3
+    },
+    {
+      "name": "Fantasy",
+      "n": 3
+    },
+    {
+      "name": "Science Fiction",
+      "n": 3
+    },
+    {
+      "name": "Drama",
+      "n": 1
+    },
+    {
+      "name": "Family",
+      "n": 1
+    }
+  ],
+  "recommendations": [
+    {
+      "movieid": 1344,
+      "title": "Jurassic World",
+      "release_year": 2015,
+      "genres": "Action, Adventure, Science Fiction, Thriller",
+      "score": "0.3981",
+      "cf_score": "0.2064",
+      "popularity_score": "0.9515",
+      "recency_score": "0.6333",
+      "vote_count": 8662
+    },
+    {
+      "movieid": 4844,
+      "title": "Mad Max: Fury Road",
+      "release_year": 2015,
+      "genres": "Action, Adventure, Science Fiction, Thriller",
+      "score": "0.3925",
+      "cf_score": "0.1958",
+      "popularity_score": "0.9604",
+      "recency_score": "0.6333",
+      "vote_count": 9427
+    },
+    {
+      "movieid": 8560,
+      "title": "Suicide Squad",
+      "release_year": 2016,
+      "genres": "Action, Adventure, Crime, Fantasy, Science Fiction",
+      "score": "0.3856",
+      "cf_score": "0.1883",
+      "popularity_score": "0.9358",
+      "recency_score": "0.6667",
+      "vote_count": 7458
+    },
+    {
+      "movieid": 985,
+      "title": "Guardians of the Galaxy",
+      "release_year": 2014,
+      "genres": "Action, Adventure, Science Fiction",
+      "score": "0.3851",
+      "cf_score": "0.1890",
+      "popularity_score": "0.9638",
+      "recency_score": "0.6000",
+      "vote_count": 9742
+    },
+    {
+      "movieid": 4638,
+      "title": "Deadpool",
+      "release_year": 2016,
+      "genres": "Action, Adventure, Comedy",
+      "score": "0.3844",
+      "cf_score": "0.1748",
+      "popularity_score": "0.9765",
+      "recency_score": "0.6667",
+      "vote_count": 10995
+    },
+    {
+      "movieid": 1337,
+      "title": "Captain America: Civil War",
+      "release_year": 2016,
+      "genres": "Action, Adventure, Science Fiction",
+      "score": "0.3843",
+      "cf_score": "0.1873",
+      "popularity_score": "0.9327",
+      "recency_score": "0.6667",
+      "vote_count": 7241
+    },
+    {
+      "movieid": 1321,
+      "title": "The Avengers",
+      "release_year": 2012,
+      "genres": "Action, Adventure, Science Fiction",
+      "score": "0.3832",
+      "cf_score": "0.1901",
+      "popularity_score": "0.9837",
+      "recency_score": "0.5333",
+      "vote_count": 11776
+    },
+    {
+      "movieid": 1016,
+      "title": "Skyfall",
+      "release_year": 2012,
+      "genres": "Action, Adventure, Thriller",
+      "score": "0.3813",
+      "cf_score": "0.2005",
+      "popularity_score": "0.9378",
+      "recency_score": "0.5333",
+      "vote_count": 7604
+    },
+    {
+      "movieid": 971,
+      "title": "Iron Man 3",
+      "release_year": 2013,
+      "genres": "Action, Adventure, Science Fiction",
+      "score": "0.3802",
+      "cf_score": "0.1898",
+      "popularity_score": "0.9532",
+      "recency_score": "0.5667",
+      "vote_count": 8806
+    },
+    {
+      "movieid": 1345,
+      "title": "Avengers: Age of Ultron",
+      "release_year": 2015,
+      "genres": "Action, Adventure, Science Fiction",
+      "score": "0.3802",
+      "cf_score": "0.1881",
+      "popularity_score": "0.9256",
+      "recency_score": "0.6333",
+      "vote_count": 6767
+    }
+  ]
+}

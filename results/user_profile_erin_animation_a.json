@@ -1,0 +1,153 @@
+{
+  "user_id": 9,
+  "liked_genres": [
+    {
+      "name": "Adventure",
+      "n": 9
+    },
+    {
+      "name": "Action",
+      "n": 6
+    },
+    {
+      "name": "Animation",
+      "n": 6
+    },
+    {
+      "name": "Fantasy",
+      "n": 6
+    },
+    {
+      "name": "Comedy",
+      "n": 5
+    },
+    {
+      "name": "Family",
+      "n": 5
+    },
+    {
+      "name": "Crime",
+      "n": 2
+    },
+    {
+      "name": "Science Fiction",
+      "n": 2
+    },
+    {
+      "name": "Thriller",
+      "n": 2
+    }
+  ],
+  "recommendations": [
+    {
+      "movieid": 11441,
+      "title": "How to Train Your Dragon 2",
+      "release_year": 2014,
+      "genres": "Action, Adventure, Animation, Comedy, Family, Fantasy",
+      "score": "0.4299",
+      "cf_score": "0.2873",
+      "popularity_score": "0.8439",
+      "recency_score": "0.6000",
+      "vote_count": 3106
+    },
+    {
+      "movieid": 1320,
+      "title": "Brave",
+      "release_year": 2012,
+      "genres": "Action, Adventure, Animation, Comedy, Family, Fantasy",
+      "score": "0.4289",
+      "cf_score": "0.2833",
+      "popularity_score": "0.8860",
+      "recency_score": "0.5333",
+      "vote_count": 4641
+    },
+    {
+      "movieid": 7659,
+      "title": "Big Hero 6",
+      "release_year": 2014,
+      "genres": "Action, Adventure, Animation, Comedy, Family",
+      "score": "0.4267",
+      "cf_score": "0.2623",
+      "popularity_score": "0.9153",
+      "recency_score": "0.6000",
+      "vote_count": 6135
+    },
+    {
+      "movieid": 1339,
+      "title": "The Lego Movie",
+      "release_year": 2014,
+      "genres": "Adventure, Animation, Comedy, Family, Fantasy",
+      "score": "0.4238",
+      "cf_score": "0.2790",
+      "popularity_score": "0.8427",
+      "recency_score": "0.6000",
+      "vote_count": 3070
+    },
+    {
+      "movieid": 1343,
+      "title": "Minions",
+      "release_year": 2015,
+      "genres": "Adventure, Animation, Comedy, Family",
+      "score": "0.4185",
+      "cf_score": "0.2547",
+      "popularity_score": "0.8844",
+      "recency_score": "0.6333",
+      "vote_count": 4571
+    },
+    {
+      "movieid": 8642,
+      "title": "The Croods",
+      "release_year": 2013,
+      "genres": "Adventure, Animation, Comedy, Family, Fantasy",
+      "score": "0.4163",
+      "cf_score": "0.2805",
+      "popularity_score": "0.8168",
+      "recency_score": "0.5667",
+      "vote_count": 2399
+    },
+    {
+      "movieid": 7640,
+      "title": "Batman v Superman: Dawn of Justice",
+      "release_year": 2016,
+      "genres": "Action, Adventure, Fantasy",
+      "score": "0.4134",
+      "cf_score": "0.2298",
+      "popularity_score": "0.9292",
+      "recency_score": "0.6667",
+      "vote_count": 7004
+    },
+    {
+      "movieid": 8952,
+      "title": "Wreck-It Ralph",
+      "release_year": 2012,
+      "genres": "Adventure, Animation, Comedy, Family",
+      "score": "0.4109",
+      "cf_score": "0.2581",
+      "popularity_score": "0.8844",
+      "recency_score": "0.5333",
+      "vote_count": 4570
+    },
+    {
+      "movieid": 4638,
+      "title": "Deadpool",
+      "release_year": 2016,
+      "genres": "Action, Adventure, Comedy",
+      "score": "0.4103",
+      "cf_score": "0.2120",
+      "popularity_score": "0.9765",
+      "recency_score": "0.6667",
+      "vote_count": 10995
+    },
+    {
+      "movieid": 7984,
+      "title": "How to Train Your Dragon",
+      "release_year": 2010,
+      "genres": "Adventure, Animation, Family, Fantasy",
+      "score": "0.4102",
+      "cf_score": "0.2690",
+      "popularity_score": "0.8762",
+      "recency_score": "0.4667",
+      "vote_count": 4227
+    }
+  ]
+}

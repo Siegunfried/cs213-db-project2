@@ -1,0 +1,11 @@
+movieid,title,release_year,genres,score,cf_score,vote_count
+4844,Mad Max: Fury Road,2015,"Action, Adventure, Science Fiction, Thriller",0.3788,0.1763,9427
+1037,Inception,2010,"Action, Adventure, Mystery, Science Fiction, Thriller",0.3782,0.1879,13752
+1016,Skyfall,2012,"Action, Adventure, Thriller",0.3606,0.1710,7604
+8217,Mission: Impossible – Rogue Nation,2015,"Action, Adventure, Thriller",0.3604,0.1822,3224
+985,Guardians of the Galaxy,2014,"Action, Adventure, Science Fiction",0.3603,0.1537,9742
+1344,Jurassic World,2015,"Action, Adventure, Science Fiction, Thriller",0.3599,0.1518,8662
+1295,Iron Man,2008,"Action, Adventure, Science Fiction",0.3521,0.1735,8776
+1276,X-Men: The Last Stand,2006,"Action, Adventure, Science Fiction, Thriller",0.3519,0.2101,3525
+1337,Captain America: Civil War,2016,"Action, Adventure, Science Fiction",0.3502,0.1386,7241
+962,Avatar,2009,"Action, Adventure, Fantasy, Science Fiction",0.3486,0.1550,11800

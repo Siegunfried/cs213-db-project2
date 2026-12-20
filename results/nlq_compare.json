@@ -1,0 +1,357 @@
+{
+  "total": 24,
+  "engines": {
+    "rule": {
+      "answered": 18,
+      "nonempty": 16,
+      "coverage": 0.75,
+      "effective_coverage": 0.6667,
+      "items": [
+        {
+          "question": "Which Chinese film is the oldest?",
+          "answered": true,
+          "row_count": 1,
+          "sql": "SELECT m.movieid, m.title, m.original_title, m.release_year, string_agg(DISTINCT c.country_name, ', ') AS countries FROM movies m JOIN movie_countries mc ON mc.movieid = m.movieid JOIN countries c ON c.country_code = mc.country_code WHERE mc.country_code IN ('cn', 'hk', 'tw') GROUP BY m.movieid, m.t",
+          "error": null
+        },
+        {
+          "question": "What is the newest Chinese movie?",
+          "answered": true,
+          "row_count": 1,
+          "sql": "SELECT m.movieid, m.title, m.original_title, m.release_year, string_agg(DISTINCT c.country_name, ', ') AS countries FROM movies m JOIN movie_countries mc ON mc.movieid = m.movieid JOIN countries c ON c.country_code = mc.country_code WHERE mc.country_code IN ('cn', 'hk', 'tw') GROUP BY m.movieid, m.t",
+          "error": null
+        },
+        {
+          "question": "Show me movies directed by Zhang Yimou.",
+          "answered": true,
+          "row_count": 11,
+          "sql": "SELECT m.movieid, m.title, m.release_year FROM movies m JOIN credits c ON c.movieid = m.movieid AND c.credited_as = 'D' JOIN people p ON p.peopleid = c.peopleid WHERE p.full_name ILIKE '%Zhang Yimou%' ORDER BY m.release_year, m.title LIMIT 30",
+          "error": null
+        },
+        {
+          "question": "Which films starring Jackie Chan are there?",
+          "answered": true,
+          "row_count": 0,
+          "sql": "SELECT m.movieid, m.title, m.release_year FROM movies m JOIN credits c ON c.movieid = m.movieid AND c.credited_as = 'A' JOIN people p ON p.peopleid = c.peopleid WHERE p.full_name ILIKE '%Jackie Chan are there%' ORDER BY m.release_year DESC, m.title LIMIT 30",
+          "error": null
+        },
+        {
+          "question": "In which Feng Xiaogang films did Ge You act?",
+          "answered": false,
+          "row_count": 0,
+          "sql": null,
+          "error": "Sorry, this question is not covered by the rule templates."
+        },
+        {
+          "question": "How many films are there per country?",
+          "answered": true,
+          "row_count": 20,
+          "sql": "SELECT c.country_name, count(DISTINCT mc.movieid) AS movies FROM countries c JOIN movie_countries mc ON mc.country_code = c.country_code GROUP BY c.country_name ORDER BY movies DESC, c.country_name LIMIT 20",
+          "error": null
+        },
+        {
+          "question": "Which genres have the most movies?",
+          "answered": false,
+          "row_count": 0,
+          "sql": null,
+          "error": "Sorry, this question is not covered by the rule templates."
+        },
+        {
+          "question": "List movies longer than 120 minutes.",
+          "answered": true,
+          "row_count": 20,
+          "sql": "SELECT m.movieid, m.title, m.release_year, m.runtime, string_agg(DISTINCT g.name, ', ' ORDER BY g.name) AS genres FROM movies m LEFT JOIN movie_genres mg ON mg.movieid = m.movieid LEFT JOIN genres g ON g.genre_id = mg.genre_id WHERE m.runtime > 120 GROUP BY m.movieid, m.title, m.release_year, m.runt",
+          "error": null
+        },
+        {
+          "question": "Find movies with 'love' in the title.",
+          "answered": true,
+          "row_count": 0,
+          "sql": "SELECT m.movieid, m.title, m.release_year FROM movies m JOIN credits c ON c.movieid = m.movieid AND c.credited_as = 'A' JOIN people p ON p.peopleid = c.peopleid WHERE p.full_name ILIKE '%love'' in the title%' ORDER BY m.release_year DESC, m.title LIMIT 30",
+          "error": null
+        },
+        {
+          "question": "Show movies released between 1995 and 2005.",
+          "answered": true,
+          "row_count": 30,
+          "sql": "SELECT m.movieid, m.title, m.release_year, m.rating, m.vote_count FROM movies m WHERE m.release_year BETWEEN 1995 AND 2005 ORDER BY m.release_year, m.title LIMIT 30",
+          "error": null
+        },
+        {
+          "question": "What are the best-rated movies from 2010?",
+          "answered": true,
+          "row_count": 10,
+          "sql": "SELECT m.movieid, m.title, m.release_year, m.rating, m.vote_count, string_agg(DISTINCT g.name, ', ' ORDER BY g.name) AS genres FROM movies m LEFT JOIN movie_genres mg ON mg.movieid = m.movieid LEFT JOIN genres g ON g.genre_id = mg.genre_id WHERE m.release_year = 2010 AND m.rating IS NOT NULL AND m.v",
+          "error": null
+        },
+        {
+          "question": "Chinese comedy films.",
+          "answered": true,
+          "row_count": 20,
+          "sql": "SELECT m.movieid, m.title, m.release_year, m.rating, m.vote_count, string_agg(DISTINCT g.name, ', ' ORDER BY g.name) AS genres FROM movies m JOIN movie_genres mg ON mg.movieid = m.movieid JOIN genres g ON g.genre_id = mg.genre_id JOIN movie_countries mc ON mc.movieid = m.movieid WHERE g.name = 'Come",
+          "error": null
+        },
+        {
+          "question": "Science fiction movies from China since 2015.",
+          "answered": true,
+          "row_count": 8,
+          "sql": "SELECT m.movieid, m.title, m.release_year, m.rating, m.vote_count, string_agg(DISTINCT g.name, ', ' ORDER BY g.name) AS genres FROM movies m JOIN movie_genres mg ON mg.movieid = m.movieid JOIN genres g ON g.genre_id = mg.genre_id JOIN movie_countries mc ON mc.movieid = m.movieid WHERE g.name = 'Scie",
+          "error": null
+        },
+        {
+          "question": "Drama movies from the United States after 2000.",
+          "answered": true,
+          "row_count": 20,
+          "sql": "SELECT m.movieid, m.title, m.release_year, m.rating, m.vote_count, string_agg(DISTINCT g.name, ', ' ORDER BY g.name) AS genres FROM movies m JOIN movie_genres mg ON mg.movieid = m.movieid JOIN genres g ON g.genre_id = mg.genre_id JOIN movie_countries mc ON mc.movieid = m.movieid WHERE g.name = 'Dram",
+          "error": null
+        },
+        {
+          "question": "最早的中国电影是哪一部？",
+          "answered": true,
+          "row_count": 1,
+          "sql": "SELECT m.movieid, m.title, m.original_title, m.release_year, string_agg(DISTINCT c.country_name, ', ') AS countries FROM movies m JOIN movie_countries mc ON mc.movieid = m.movieid JOIN countries c ON c.country_code = mc.country_code WHERE mc.country_code IN ('cn', 'hk', 'tw') GROUP BY m.movieid, m.t",
+          "error": null
+        },
+        {
+          "question": "最新的华语电影是什么？",
+          "answered": true,
+          "row_count": 1,
+          "sql": "SELECT m.movieid, m.title, m.original_title, m.release_year, string_agg(DISTINCT c.country_name, ', ') AS countries FROM movies m JOIN movie_countries mc ON mc.movieid = m.movieid JOIN countries c ON c.country_code = mc.country_code WHERE mc.country_code IN ('cn', 'hk', 'tw') GROUP BY m.movieid, m.t",
+          "error": null
+        },
+        {
+          "question": "张艺谋导演过哪些电影？",
+          "answered": false,
+          "row_count": 0,
+          "sql": null,
+          "error": "Sorry, this question is not covered by the rule templates."
+        },
+        {
+          "question": "成龙主演的电影有哪些？",
+          "answered": true,
+          "row_count": 30,
+          "sql": "SELECT m.movieid, m.title, m.release_year FROM movies m JOIN credits c ON c.movieid = m.movieid AND c.credited_as = 'A' JOIN people p ON p.peopleid = c.peopleid WHERE p.full_name ILIKE '%Jackie Chan%' ORDER BY m.release_year DESC, m.title LIMIT 30",
+          "error": null
+        },
+        {
+          "question": "中国喜剧片有哪些？",
+          "answered": true,
+          "row_count": 20,
+          "sql": "SELECT m.movieid, m.title, m.release_year, m.rating, m.vote_count, string_agg(DISTINCT g.name, ', ' ORDER BY g.name) AS genres FROM movies m JOIN movie_genres mg ON mg.movieid = m.movieid JOIN genres g ON g.genre_id = mg.genre_id JOIN movie_countries mc ON mc.movieid = m.movieid WHERE g.name = 'Come",
+          "error": null
+        },
+        {
+          "question": "2010 年评分最高的电影。",
+          "answered": false,
+          "row_count": 0,
+          "sql": null,
+          "error": "Sorry, this question is not covered by the rule templates."
+        },
+        {
+          "question": "超过 150 分钟的电影。",
+          "answered": true,
+          "row_count": 20,
+          "sql": "SELECT m.movieid, m.title, m.release_year, m.runtime, string_agg(DISTINCT g.name, ', ' ORDER BY g.name) AS genres FROM movies m LEFT JOIN movie_genres mg ON mg.movieid = m.movieid LEFT JOIN genres g ON g.genre_id = mg.genre_id WHERE m.runtime > 150 GROUP BY m.movieid, m.title, m.release_year, m.runt",
+          "error": null
+        },
+        {
+          "question": "片名包含 love 的电影。",
+          "answered": true,
+          "row_count": 20,
+          "sql": "SELECT m.movieid, m.title, m.original_title, m.release_year FROM movies m WHERE m.title ILIKE '%love%' OR m.original_title ILIKE '%love%' ORDER BY m.release_year DESC, m.title LIMIT 20",
+          "error": null
+        },
+        {
+          "question": "2000 到 2010 年之间的电影。",
+          "answered": false,
+          "row_count": 0,
+          "sql": null,
+          "error": "Sorry, this question is not covered by the rule templates."
+        },
+        {
+          "question": "每个国家有多少部电影？",
+          "answered": false,
+          "row_count": 0,
+          "sql": null,
+          "error": "Sorry, this question is not covered by the rule templates."
+        }
+      ]
+    },
+    "slots": {
+      "answered": 24,
+      "nonempty": 24,
+      "coverage": 1.0,
+      "effective_coverage": 1.0,
+      "items": [
+        {
+          "question": "Which Chinese film is the oldest?",
+          "answered": true,
+          "row_count": 1,
+          "sql": "SELECT m.movieid, m.title, m.original_title, m.release_year, string_agg(DISTINCT c.country_name, ', ') AS countries FROM movies m JOIN movie_countries mc ON mc.movieid = m.movieid JOIN countries c ON c.country_code = mc.country_code WHERE mc.country_code IN ('cn', 'hk', 'tw') GROUP BY m.movieid, m.t",
+          "error": null
+        },
+        {
+          "question": "What is the newest Chinese movie?",
+          "answered": true,
+          "row_count": 1,
+          "sql": "SELECT m.movieid, m.title, m.original_title, m.release_year, string_agg(DISTINCT c.country_name, ', ') AS countries FROM movies m JOIN movie_countries mc ON mc.movieid = m.movieid JOIN countries c ON c.country_code = mc.country_code WHERE mc.country_code IN ('cn', 'hk', 'tw') GROUP BY m.movieid, m.t",
+          "error": null
+        },
+        {
+          "question": "Show me movies directed by Zhang Yimou.",
+          "answered": true,
+          "row_count": 11,
+          "sql": "SELECT m.movieid, m.title, m.release_year FROM movies m JOIN credits c ON c.movieid = m.movieid AND c.credited_as = 'D' JOIN people p ON p.peopleid = c.peopleid WHERE p.full_name ILIKE '%Zhang Yimou%' ORDER BY m.release_year, m.title LIMIT 30",
+          "error": null
+        },
+        {
+          "question": "Which films starring Jackie Chan are there?",
+          "answered": true,
+          "row_count": 30,
+          "sql": "SELECT m.movieid, m.title, m.release_year FROM movies m JOIN credits c ON c.movieid = m.movieid AND c.credited_as = 'A' JOIN people p ON p.peopleid = c.peopleid WHERE p.full_name ILIKE '%Jackie Chan%' ORDER BY m.release_year DESC, m.title LIMIT 30",
+          "error": null
+        },
+        {
+          "question": "In which Feng Xiaogang films did Ge You act?",
+          "answered": true,
+          "row_count": 9,
+          "sql": "SELECT m.movieid, m.title, m.release_year FROM movies m JOIN credits cd ON cd.movieid = m.movieid AND cd.credited_as = 'D' JOIN people pd ON pd.peopleid = cd.peopleid JOIN credits ca ON ca.movieid = m.movieid AND ca.credited_as = 'A' JOIN people pa ON pa.peopleid = ca.peopleid WHERE pd.full_name ILI",
+          "error": null
+        },
+        {
+          "question": "How many films are there per country?",
+          "answered": true,
+          "row_count": 20,
+          "sql": "SELECT c.country_name, count(DISTINCT mc.movieid) AS movies FROM countries c JOIN movie_countries mc ON mc.country_code = c.country_code GROUP BY c.country_name ORDER BY movies DESC, c.country_name LIMIT 20",
+          "error": null
+        },
+        {
+          "question": "Which genres have the most movies?",
+          "answered": true,
+          "row_count": 15,
+          "sql": "SELECT g.name AS genre, count(*) AS movies FROM genres g JOIN movie_genres mg ON mg.genre_id = g.genre_id GROUP BY g.name ORDER BY movies DESC, g.name LIMIT 15",
+          "error": null
+        },
+        {
+          "question": "List movies longer than 120 minutes.",
+          "answered": true,
+          "row_count": 20,
+          "sql": "SELECT m.movieid, m.title, m.release_year, m.runtime, string_agg(DISTINCT g.name, ', ' ORDER BY g.name) AS genres FROM movies m LEFT JOIN movie_genres mg ON mg.movieid = m.movieid LEFT JOIN genres g ON g.genre_id = mg.genre_id WHERE m.runtime > 120 GROUP BY m.movieid, m.title, m.release_year, m.runt",
+          "error": null
+        },
+        {
+          "question": "Find movies with 'love' in the title.",
+          "answered": true,
+          "row_count": 20,
+          "sql": "SELECT m.movieid, m.title, m.original_title, m.release_year FROM movies m WHERE m.title ILIKE '%love%' OR m.original_title ILIKE '%love%' ORDER BY m.release_year DESC, m.title LIMIT 20",
+          "error": null
+        },
+        {
+          "question": "Show movies released between 1995 and 2005.",
+          "answered": true,
+          "row_count": 30,
+          "sql": "SELECT m.movieid, m.title, m.release_year, m.rating, m.vote_count FROM movies m WHERE m.release_year BETWEEN 1995 AND 2005 ORDER BY m.release_year, m.title LIMIT 30",
+          "error": null
+        },
+        {
+          "question": "What are the best-rated movies from 2010?",
+          "answered": true,
+          "row_count": 10,
+          "sql": "SELECT m.movieid, m.title, m.release_year, m.rating, m.vote_count, string_agg(DISTINCT g.name, ', ' ORDER BY g.name) AS genres FROM movies m LEFT JOIN movie_genres mg ON mg.movieid = m.movieid LEFT JOIN genres g ON g.genre_id = mg.genre_id WHERE m.release_year = 2010 AND m.rating IS NOT NULL AND m.v",
+          "error": null
+        },
+        {
+          "question": "Chinese comedy films.",
+          "answered": true,
+          "row_count": 20,
+          "sql": "SELECT m.movieid, m.title, m.release_year, m.rating, m.vote_count, string_agg(DISTINCT g.name, ', ' ORDER BY g.name) AS genres FROM movies m JOIN movie_genres mg ON mg.movieid = m.movieid JOIN genres g ON g.genre_id = mg.genre_id JOIN movie_countries mc ON mc.movieid = m.movieid WHERE g.name = 'Come",
+          "error": null
+        },
+        {
+          "question": "Science fiction movies from China since 2015.",
+          "answered": true,
+          "row_count": 8,
+          "sql": "SELECT m.movieid, m.title, m.release_year, m.rating, m.vote_count, string_agg(DISTINCT g.name, ', ' ORDER BY g.name) AS genres FROM movies m JOIN movie_genres mg ON mg.movieid = m.movieid JOIN genres g ON g.genre_id = mg.genre_id JOIN movie_countries mc ON mc.movieid = m.movieid WHERE g.name = 'Scie",
+          "error": null
+        },
+        {
+          "question": "Drama movies from the United States after 2000.",
+          "answered": true,
+          "row_count": 20,
+          "sql": "SELECT m.movieid, m.title, m.release_year, m.rating, m.vote_count, string_agg(DISTINCT g.name, ', ' ORDER BY g.name) AS genres FROM movies m JOIN movie_genres mg ON mg.movieid = m.movieid JOIN genres g ON g.genre_id = mg.genre_id JOIN movie_countries mc ON mc.movieid = m.movieid WHERE g.name = 'Dram",
+          "error": null
+        },
+        {
+          "question": "最早的中国电影是哪一部？",
+          "answered": true,
+          "row_count": 1,
+          "sql": "SELECT m.movieid, m.title, m.original_title, m.release_year, string_agg(DISTINCT c.country_name, ', ') AS countries FROM movies m JOIN movie_countries mc ON mc.movieid = m.movieid JOIN countries c ON c.country_code = mc.country_code WHERE mc.country_code IN ('cn', 'hk', 'tw') GROUP BY m.movieid, m.t",
+          "error": null
+        },
+        {
+          "question": "最新的华语电影是什么？",
+          "answered": true,
+          "row_count": 1,
+          "sql": "SELECT m.movieid, m.title, m.original_title, m.release_year, string_agg(DISTINCT c.country_name, ', ') AS countries FROM movies m JOIN movie_countries mc ON mc.movieid = m.movieid JOIN countries c ON c.country_code = mc.country_code WHERE mc.country_code IN ('cn', 'hk', 'tw') GROUP BY m.movieid, m.t",
+          "error": null
+        },
+        {
+          "question": "张艺谋导演过哪些电影？",
+          "answered": true,
+          "row_count": 11,
+          "sql": "SELECT m.movieid, m.title, m.release_year FROM movies m JOIN credits c ON c.movieid = m.movieid AND c.credited_as = 'D' JOIN people p ON p.peopleid = c.peopleid WHERE p.full_name ILIKE '%Zhang Yimou%' ORDER BY m.release_year, m.title LIMIT 30",
+          "error": null
+        },
+        {
+          "question": "成龙主演的电影有哪些？",
+          "answered": true,
+          "row_count": 30,
+          "sql": "SELECT m.movieid, m.title, m.release_year FROM movies m JOIN credits c ON c.movieid = m.movieid AND c.credited_as = 'A' JOIN people p ON p.peopleid = c.peopleid WHERE p.full_name ILIKE '%Jackie Chan%' ORDER BY m.release_year DESC, m.title LIMIT 30",
+          "error": null
+        },
+        {
+          "question": "中国喜剧片有哪些？",
+          "answered": true,
+          "row_count": 20,
+          "sql": "SELECT m.movieid, m.title, m.release_year, m.rating, m.vote_count, string_agg(DISTINCT g.name, ', ' ORDER BY g.name) AS genres FROM movies m JOIN movie_genres mg ON mg.movieid = m.movieid JOIN genres g ON g.genre_id = mg.genre_id JOIN movie_countries mc ON mc.movieid = m.movieid WHERE g.name = 'Come",
+          "error": null
+        },
+        {
+          "question": "2010 年评分最高的电影。",
+          "answered": true,
+          "row_count": 10,
+          "sql": "SELECT m.movieid, m.title, m.release_year, m.rating, m.vote_count, string_agg(DISTINCT g.name, ', ' ORDER BY g.name) AS genres FROM movies m LEFT JOIN movie_genres mg ON mg.movieid = m.movieid LEFT JOIN genres g ON g.genre_id = mg.genre_id WHERE m.release_year = 2010 AND m.rating IS NOT NULL AND m.v",
+          "error": null
+        },
+        {
+          "question": "超过 150 分钟的电影。",
+          "answered": true,
+          "row_count": 20,
+          "sql": "SELECT m.movieid, m.title, m.release_year, m.runtime, string_agg(DISTINCT g.name, ', ' ORDER BY g.name) AS genres FROM movies m LEFT JOIN movie_genres mg ON mg.movieid = m.movieid LEFT JOIN genres g ON g.genre_id = mg.genre_id WHERE m.runtime > 150 GROUP BY m.movieid, m.title, m.release_year, m.runt",
+          "error": null
+        },
+        {
+          "question": "片名包含 love 的电影。",
+          "answered": true,
+          "row_count": 20,
+          "sql": "SELECT m.movieid, m.title, m.original_title, m.release_year FROM movies m WHERE m.title ILIKE '%love%' OR m.original_title ILIKE '%love%' ORDER BY m.release_year DESC, m.title LIMIT 20",
+          "error": null
+        },
+        {
+          "question": "2000 到 2010 年之间的电影。",
+          "answered": true,
+          "row_count": 30,
+          "sql": "SELECT m.movieid, m.title, m.release_year, m.rating, m.vote_count FROM movies m WHERE m.release_year BETWEEN 2000 AND 2010 ORDER BY m.release_year, m.title LIMIT 30",
+          "error": null
+        },
+        {
+          "question": "每个国家有多少部电影？",
+          "answered": true,
+          "row_count": 20,
+          "sql": "SELECT c.country_name, count(DISTINCT mc.movieid) AS movies FROM countries c JOIN movie_countries mc ON mc.country_code = c.country_code GROUP BY c.country_name ORDER BY movies DESC, c.country_name LIMIT 20",
+          "error": null
+        }
+      ]
+    }
+  }
+}

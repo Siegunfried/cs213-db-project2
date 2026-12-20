@@ -1,0 +1,24 @@
+{
+  "dump": "C:\\Users\\董佳鑫\\Desktop\\SUSTech_Tools\\课程资料\\CS213_数据库原理\\05_数据与代码\\filmdb.sql",
+  "cleaned_e_strings": 39,
+  "unparsed_lines": 0,
+  "countries": 185,
+  "movies": 9204,
+  "movie_countries": 9204,
+  "people": 16489,
+  "credits": 46850,
+  "alt_titles": 3365,
+  "films_francais": 11,
+  "person_merges": 5,
+  "forum_members": 10,
+  "forum_topics": 3,
+  "forum_posts": 9,
+  "merged_filmdb_duplicates": 2,
+  "db_counts": {
+    "movies": 9202,
+    "people": 16489,
+    "credits": 46833,
+    "countries": 185,
+    "movie_countries": 9202
+  }
+}

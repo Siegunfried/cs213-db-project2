@@ -1,0 +1,11 @@
+movieid,title,release_year,genres,score,cf_score,popularity_score,recency_score,vote_count
+1344,Jurassic World,2015,"Action, Adventure, Science Fiction, Thriller",0.4573,0.2910,0.9515,0.6333,8662
+4844,Mad Max: Fury Road,2015,"Action, Adventure, Science Fiction, Thriller",0.4446,0.2703,0.9604,0.6333,9427
+8596,Terminator Genisys,2015,"Action, Adventure, Science Fiction, Thriller",0.4391,0.2910,0.8603,0.6333,3631
+8217,Mission: Impossible – Rogue Nation,2015,"Action, Adventure, Thriller",0.4356,0.2895,0.8478,0.6333,3224
+1016,Skyfall,2012,"Action, Adventure, Thriller",0.4320,0.2730,0.9378,0.5333,7604
+8219,Mission: Impossible – Ghost Protocol,2011,"Action, Adventure, Thriller",0.4314,0.2963,0.8697,0.5000,3972
+7890,G.I. Joe: Retaliation,2013,"Action, Adventure, Science Fiction, Thriller",0.4306,0.2938,0.8411,0.5667,3025
+8953,X-Men Origins: Wolverine,2009,"Action, Adventure, Science Fiction, Thriller",0.4271,0.2994,0.8710,0.4333,4021
+7916,Green Lantern,2011,"Action, Adventure, Science Fiction, Thriller",0.4225,0.2977,0.8206,0.5000,2487
+8664,The Expendables,2010,"Action, Adventure, Thriller",0.4222,0.2971,0.8376,0.4667,2926

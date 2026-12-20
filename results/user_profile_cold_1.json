@@ -1,0 +1,116 @@
+{
+  "user_id": 25,
+  "liked_genres": [],
+  "recommendations": [
+    {
+      "movieid": 4638,
+      "title": "Deadpool",
+      "release_year": 2016,
+      "genres": "Action, Adventure, Comedy",
+      "score": "0.2620",
+      "cf_score": "0.0000",
+      "popularity_score": "0.9765",
+      "recency_score": "0.6667",
+      "vote_count": 10995
+    },
+    {
+      "movieid": 4844,
+      "title": "Mad Max: Fury Road",
+      "release_year": 2015,
+      "genres": "Action, Adventure, Science Fiction, Thriller",
+      "score": "0.2554",
+      "cf_score": "0.0000",
+      "popularity_score": "0.9604",
+      "recency_score": "0.6333",
+      "vote_count": 9427
+    },
+    {
+      "movieid": 969,
+      "title": "Interstellar",
+      "release_year": 2014,
+      "genres": "Adventure, Drama, Science Fiction",
+      "score": "0.2551",
+      "cf_score": "0.0000",
+      "popularity_score": "0.9753",
+      "recency_score": "0.6000",
+      "vote_count": 10867
+    },
+    {
+      "movieid": 8560,
+      "title": "Suicide Squad",
+      "release_year": 2016,
+      "genres": "Action, Adventure, Crime, Fantasy, Science Fiction",
+      "score": "0.2538",
+      "cf_score": "0.0000",
+      "popularity_score": "0.9358",
+      "recency_score": "0.6667",
+      "vote_count": 7458
+    },
+    {
+      "movieid": 1344,
+      "title": "Jurassic World",
+      "release_year": 2015,
+      "genres": "Action, Adventure, Science Fiction, Thriller",
+      "score": "0.2536",
+      "cf_score": "0.0000",
+      "popularity_score": "0.9515",
+      "recency_score": "0.6333",
+      "vote_count": 8662
+    },
+    {
+      "movieid": 1337,
+      "title": "Captain America: Civil War",
+      "release_year": 2016,
+      "genres": "Action, Adventure, Science Fiction",
+      "score": "0.2532",
+      "cf_score": "0.0000",
+      "popularity_score": "0.9327",
+      "recency_score": "0.6667",
+      "vote_count": 7241
+    },
+    {
+      "movieid": 985,
+      "title": "Guardians of the Galaxy",
+      "release_year": 2014,
+      "genres": "Action, Adventure, Science Fiction",
+      "score": "0.2528",
+      "cf_score": "0.0000",
+      "popularity_score": "0.9638",
+      "recency_score": "0.6000",
+      "vote_count": 9742
+    },
+    {
+      "movieid": 7640,
+      "title": "Batman v Superman: Dawn of Justice",
+      "release_year": 2016,
+      "genres": "Action, Adventure, Fantasy",
+      "score": "0.2525",
+      "cf_score": "0.0000",
+      "popularity_score": "0.9292",
+      "recency_score": "0.6667",
+      "vote_count": 7004
+    },
+    {
+      "movieid": 1321,
+      "title": "The Avengers",
+      "release_year": 2012,
+      "genres": "Action, Adventure, Science Fiction",
+      "score": "0.2501",
+      "cf_score": "0.0000",
+      "popularity_score": "0.9837",
+      "recency_score": "0.5333",
+      "vote_count": 11776
+    },
+    {
+      "movieid": 1341,
+      "title": "The Martian",
+      "release_year": 2015,
+      "genres": "Adventure, Drama, Science Fiction",
+      "score": "0.2500",
+      "cf_score": "0.0000",
+      "popularity_score": "0.9331",
+      "recency_score": "0.6333",
+      "vote_count": 7268
+    }
+  ]
+}

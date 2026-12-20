@@ -1,0 +1,17 @@
+{
+  "movies": 11992,
+  "new_movies": 2790,
+  "people": 29097,
+  "credits": 70018,
+  "genres": 60,
+  "movie_genres": 6807,
+  "countries": 189,
+  "users": 30,
+  "feedback": 504,
+  "test_feedback": 72,
+  "extra_countries_added": 4,
+  "credits_from_new_movies": 23185,
+  "generated_users": 30,
+  "generated_feedback": 504,
+  "held_out_likes": 72
+}

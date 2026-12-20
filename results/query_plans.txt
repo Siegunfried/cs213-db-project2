@@ -1,0 +1,724 @@
+
+===== similar_movies (0.216s) =====
+Limit  (cost=3427.42..3427.45 rows=10 width=94) (actual time=199.759..199.770 rows=10 loops=1)
+  Buffers: shared hit=12725
+  CTE target
+    ->  Index Scan using movie_features_pk on movie_features  (cost=0.29..8.30 rows=1 width=119) (actual time=0.023..0.024 rows=1 loops=1)
+          Index Cond: (movieid = 9863)
+          Buffers: shared hit=3
+  ->  Sort  (cost=3419.12..3420.38 rows=504 width=94) (actual time=199.758..199.767 rows=10 loops=1)
+        Sort Key: (movie_similarity(t.movieid, m.movieid)) DESC, m.vote_count DESC NULLS LAST, m.movieid
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=12725
+        ->  GroupAggregate  (cost=3270.89..3408.23 rows=504 width=94) (actual time=15.411..198.692 rows=1346 loops=1)
+              Group Key: m.movieid, t.movieid
+              Buffers: shared hit=12719
+              ->  Sort  (cost=3270.89..3272.15 rows=504 width=40) (actual time=13.212..13.556 rows=4452 loops=1)
+                    Sort Key: m.movieid, t.movieid, g.name
+                    Sort Method: quicksort  Memory: 493kB
+                    Buffers: shared hit=4544
+                    ->  Nested Loop  (cost=2119.08..3248.27 rows=504 width=40) (actual time=7.377..11.689 rows=4452 loops=1)
+                          Buffers: shared hit=4541
+                          ->  CTE Scan on target t  (cost=0.00..0.02 rows=1 width=4) (actual time=0.024..0.025 rows=1 loops=1)
+                                Buffers: shared hit=3
+                          ->  Nested Loop Left Join  (cost=2119.08..3243.21 rows=504 width=36) (actual time=7.352..11.368 rows=4452 loops=1)
+                                Buffers: shared hit=4538
+                                ->  Nested Loop Left Join  (cost=2118.93..3221.10 rows=504 width=30) (actual time=7.340..10.455 rows=4452 loops=1)
+                                      Buffers: shared hit=4486
+                                      ->  Hash Join  (cost=2118.64..3032.03 rows=496 width=26) (actual time=7.315..8.972 rows=1346 loops=1)
+                                            Hash Cond: (m.movieid = f.movieid)
+                                            Buffers: shared hit=1793
+                                            ->  Seq Scan on movies m  (cost=0.00..881.90 rows=11991 width=26) (actual time=0.003..0.839 rows=11991 loops=1)
+                                                  Filter: (movieid <> 9863)
+                                                  Rows Removed by Filter: 1
+                                                  Buffers: shared hit=732
+                                            ->  Hash  (cost=2112.44..2112.44 rows=496 width=4) (actual time=7.263..7.268 rows=1346 loops=1)
+                                                  Buckets: 2048 (originally 1024)  Batches: 1 (originally 1)  Memory Usage: 64kB
+                                                  Buffers: shared hit=1061
+                                                  ->  HashAggregate  (cost=2107.48..2112.44 rows=496 width=4) (actual time=7.038..7.111 rows=1346 loops=1)
+                                                        Group Key: f.movieid
+                                                        Batches: 1  Memory Usage: 129kB
+                                                        Buffers: shared hit=1061
+                                                        ->  Append  (cost=0.00..2106.24 rows=496 width=4) (actual time=1.814..6.781 rows=1421 loops=1)
+                                                              Buffers: shared hit=1061
+                                                              ->  Nested Loop  (cost=0.00..585.78 rows=356 width=4) (actual time=1.813..3.257 rows=1283 loops=1)
+                                                                    Join Filter: ((f.movieid <> t_1.movieid) AND ((f.genre_ids && t_1.genre_ids) OR (f.actor_ids && t_1.actor_ids) OR (f.director_ids && t_1.director_ids)))
+                                                                    Rows Removed by Join Filter: 10709
+                                                                    Buffers: shared hit=226
+                                                                    ->  CTE Scan on target t_1  (cost=0.00..0.02 rows=1 width=100) (actual time=0.000..0.001 rows=1 loops=1)
+                                                                    ->  Seq Scan on movie_features f  (cost=0.00..345.92 rows=11992 width=88) (actual time=0.005..0.616 rows=11992 loops=1)
+                                                                          Buffers: shared hit=226
+                                                              ->  Nested Loop  (cost=9.15..207.49 rows=40 width=4) (actual time=0.331..0.375 rows=38 loops=1)
+                                                                    Buffers: shared hit=103
+                                                                    ->  CTE Scan on target t_2  (cost=0.00..0.02 rows=1 width=38) (actual time=0.000..0.001 rows=1 loops=1)
+                                                                    ->  Bitmap Heap Scan on movie_features f_1  (cost=9.15..207.07 rows=40 width=35) (actual time=0.329..0.370 rows=38 loops=1)
+                                                                          Recheck Cond: (country_codes && t_2.country_codes)
+                                                                          Filter: ((movieid <> t_2.movieid) AND (abs((release_year - t_2.release_year)) <= 3))
+                                                                          Rows Removed by Filter: 285
+                                                                          Heap Blocks: exact=100
+                                                                          Buffers: shared hit=103
+                                                                          ->  Bitmap Index Scan on movie_features_countries_idx  (cost=0.00..9.14 rows=120 width=0) (actual time=0.290..0.290 rows=323 loops=1)
+                                                                                Index Cond: (country_codes && t_2.country_codes)
+                                                                                Buffers: shared hit=3
+                                                              ->  Subquery Scan on "*SELECT* 3"  (cost=1310.25..1310.50 rows=100 width=4) (actual time=3.067..3.080 rows=100 loops=1)
+                                                                    Buffers: shared hit=732
+                                                                    ->  Limit  (cost=1310.25..1310.50 rows=100 width=8) (actual time=3.066..3.074 rows=100 loops=1)
+                                                                          Buffers: shared hit=732
+                                                                          ->  Sort  (cost=1310.25..1340.23 rows=11992 width=8) (actual time=3.066..3.069 rows=100 loops=1)
+                                                                                Sort Key: movies.vote_count DESC NULLS LAST, movies.movieid
+                                                                                Sort Method: top-N heapsort  Memory: 28kB
+                                                                                Buffers: shared hit=732
+                                                                                ->  Seq Scan on movies  (cost=0.00..851.92 rows=11992 width=8) (actual time=0.003..2.330 rows=11992 loops=1)
+                                                                                      Buffers: shared hit=732
+                                      ->  Index Only Scan using movie_genres_pkey on movie_genres mg  (cost=0.29..0.35 rows=3 width=8) (actual time=0.001..0.001 rows=3 loops=1346)
+                                            Index Cond: (movieid = m.movieid)
+                                            Heap Fetches: 0
+                                            Buffers: shared hit=2693
+                                ->  Memoize  (cost=0.15..0.17 rows=1 width=14) (actual time=0.000..0.000 rows=1 loops=4452)
+                                      Cache Key: mg.genre_id
+                                      Cache Mode: logical
+                                      Hits: 4425  Misses: 27  Evictions: 0  Overflows: 0  Memory Usage: 3kB
+                                      Buffers: shared hit=52
+                                      ->  Index Scan using genres_pkey on genres g  (cost=0.14..0.16 rows=1 width=14) (actual time=0.001..0.001 rows=1 loops=27)
+                                            Index Cond: (genre_id = mg.genre_id)
+                                            Buffers: shared hit=52
+Planning:
+  Buffers: shared hit=534
+Planning Time: 9.326 ms
+Execution Time: 200.267 ms
+
+===== recommend_content (1.663s) =====
+Limit  (cost=567288.71..567290.68 rows=10 width=266) (actual time=1573.593..1573.651 rows=10 loops=1)
+  Buffers: shared hit=138018
+  CTE pos
+    ->  Limit  (cost=176.84..176.97 rows=50 width=12) (actual time=0.219..0.224 rows=50 loops=1)
+          Buffers: shared hit=10
+          ->  Sort  (cost=176.84..177.11 rows=109 width=12) (actual time=0.217..0.219 rows=50 loops=1)
+                Sort Key: feedback_1.rated_at DESC
+                Sort Method: top-N heapsort  Memory: 28kB
+                Buffers: shared hit=10
+                ->  Index Scan using feedback_user_idx on feedback feedback_1  (cost=0.29..173.22 rows=109 width=12) (actual time=0.122..0.176 rows=130 loops=1)
+                      Index Cond: ((user_id = 31) AND (sentiment = 1))
+                      Buffers: shared hit=7
+  CTE seen
+    ->  Index Scan using feedback_user_idx on feedback feedback_2  (cost=0.29..212.53 rows=139 width=4) (actual time=11.670..11.684 rows=134 loops=1)
+          Index Cond: (user_id = 31)
+          Buffers: shared hit=5
+  CTE cand
+    ->  Limit  (cost=494124.05..494126.55 rows=1000 width=16) (actual time=358.447..358.551 rows=1000 loops=1)
+          Buffers: shared hit=136012
+          ->  Sort  (cost=494124.05..494141.79 rows=7095 width=16) (actual time=358.440..358.497 rows=1000 loops=1)
+                Sort Key: ((SubPlan 3)) DESC, m_1.vote_count DESC NULLS LAST, cp.movieid
+                Sort Method: top-N heapsort  Memory: 162kB
+                Buffers: shared hit=136012
+                ->  Hash Join  (cost=2565.92..493735.04 rows=7095 width=16) (actual time=35.262..356.775 rows=5357 loops=1)
+                      Hash Cond: (m_1.movieid = cp.movieid)
+                      Buffers: shared hit=136009
+                      ->  Seq Scan on movies m_1  (cost=0.00..851.92 rows=11992 width=8) (actual time=0.007..1.171 rows=11992 loops=1)
+                            Buffers: shared hit=732
+                      ->  Hash  (cost=2477.23..2477.23 rows=7095 width=4) (actual time=35.172..35.184 rows=5357 loops=1)
+                            Buckets: 8192  Batches: 1  Memory Usage: 253kB
+                            Buffers: shared hit=4908
+                            ->  Subquery Scan on cp  (cost=2157.96..2477.23 rows=7095 width=4) (actual time=33.839..34.728 rows=5357 loops=1)
+                                  Filter: (NOT (hashed SubPlan 4))
+                                  Rows Removed by Filter: 122
+                                  Buffers: shared hit=4908
+                                  ->  HashAggregate  (cost=2154.83..2296.73 rows=14190 width=4) (actual time=22.642..23.049 rows=5479 loops=1)
+                                        Group Key: mg_2.movieid
+                                        Batches: 1  Memory Usage: 657kB
+                                        Buffers: shared hit=4908
+                                        ->  Append  (cost=149.67..2119.36 rows=14190 width=4) (actual time=0.387..20.793 rows=16283 loops=1)
+                                              Buffers: shared hit=4908
+                                              ->  Hash Join  (cost=149.67..493.30 rows=12195 width=4) (actual time=0.386..1.937 rows=11964 loops=1)
+                                                    Hash Cond: (mg_2.genre_id = movie_genres_1.genre_id)
+                                                    Buffers: shared hit=165
+                                                    ->  Seq Scan on movie_genres mg_2  (cost=0.00..175.95 rows=12195 width=8) (actual time=0.004..0.489 rows=12195 loops=1)
+                                                          Buffers: shared hit=54
+                                                    ->  Hash  (cost=148.92..148.92 rows=60 width=4) (actual time=0.374..0.376 rows=17 loops=1)
+                                                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                                          Buffers: shared hit=111
+                                                          ->  HashAggregate  (cost=148.32..148.92 rows=60 width=4) (actual time=0.363..0.366 rows=17 loops=1)
+                                                                Group Key: movie_genres_1.genre_id
+                                                                Batches: 1  Memory Usage: 24kB
+                                                                Buffers: shared hit=111
+                                                                ->  Nested Loop  (cost=1.41..148.00 rows=127 width=4) (actual time=0.273..0.349 rows=116 loops=1)
+                                                                      Buffers: shared hit=111
+                                                                      ->  HashAggregate  (cost=1.12..1.62 rows=50 width=4) (actual time=0.248..0.252 rows=50 loops=1)
+                                                                            Group Key: pos_2.movieid
+                                                                            Batches: 1  Memory Usage: 24kB
+                                                                            Buffers: shared hit=10
+                                                                            ->  CTE Scan on pos pos_2  (cost=0.00..1.00 rows=50 width=4) (actual time=0.225..0.235 rows=50 loops=1)
+                                                                                  Buffers: shared hit=10
+                                                                      ->  Index Only Scan using movie_genres_pkey on movie_genres movie_genres_1  (cost=0.29..2.90 rows=3 width=8) (actual time=0.001..0.002 rows=2 loops=50)
+                                                                            Index Cond: (movieid = pos_2.movieid)
+                                                                            Heap Fetches: 0
+                                                                            Buffers: shared hit=101
+                                              ->  Nested Loop  (cost=1.71..338.83 rows=995 width=4) (actual time=0.114..2.464 rows=3319 loops=1)
+                                                    Buffers: shared hit=4006
+                                                    ->  Nested Loop  (cost=1.42..219.28 rows=310 width=6) (actual time=0.075..0.399 rows=388 loops=1)
+                                                          Buffers: shared hit=102
+                                                          ->  HashAggregate  (cost=1.12..1.62 rows=50 width=4) (actual time=0.019..0.027 rows=50 loops=1)
+                                                                Group Key: pos_3.movieid
+                                                                Batches: 1  Memory Usage: 24kB
+                                                                ->  CTE Scan on pos pos_3  (cost=0.00..1.00 rows=50 width=4) (actual time=0.007..0.009 rows=50 loops=1)
+                                                          ->  Index Only Scan using credits_pkey on credits c1  (cost=0.29..4.29 rows=6 width=10) (actual time=0.006..0.007 rows=8 loops=50)
+                                                                Index Cond: (movieid = pos_3.movieid)
+                                                                Heap Fetches: 0
+                                                                Buffers: shared hit=102
+                                                    ->  Index Scan using credits_people_idx on credits c2  (cost=0.29..0.37 rows=2 width=10) (actual time=0.002..0.005 rows=9 loops=388)
+                                                          Index Cond: ((peopleid = c1.peopleid) AND (credited_as = c1.credited_as))
+                                                          Buffers: shared hit=3904
+                                              ->  Subquery Scan on "*SELECT* 3"  (cost=1213.78..1216.28 rows=1000 width=4) (actual time=15.507..15.635 rows=1000 loops=1)
+                                                    Buffers: shared hit=737
+                                                    ->  Limit  (cost=1213.78..1216.28 rows=1000 width=8) (actual time=15.499..15.574 rows=1000 loops=1)
+                                                          Buffers: shared hit=737
+                                                          ->  Sort  (cost=1213.78..1228.77 rows=5996 width=8) (actual time=15.490..15.518 rows=1000 loops=1)
+                                                                Sort Key: movies.vote_count DESC NULLS LAST, movies.movieid
+                                                                Sort Method: top-N heapsort  Memory: 88kB
+                                                                Buffers: shared hit=737
+                                                                ->  Seq Scan on movies  (cost=3.13..885.03 rows=5996 width=8) (actual time=11.900..14.201 rows=11858 loops=1)
+                                                                      Filter: (NOT (hashed SubPlan 5))
+                                                                      Rows Removed by Filter: 134
+                                                                      Buffers: shared hit=737
+                                                                      SubPlan 5
+                                                                        ->  CTE Scan on seen seen_1  (cost=0.00..2.78 rows=139 width=4) (actual time=11.671..11.699 rows=134 loops=1)
+                                                                              Buffers: shared hit=5
+                                  SubPlan 4
+                                    ->  CTE Scan on seen  (cost=0.00..2.78 rows=139 width=4) (actual time=0.000..0.006 rows=134 loops=1)
+                      SubPlan 3
+                        ->  Aggregate  (cost=69.09..69.10 rows=1 width=8) (actual time=0.059..0.059 rows=1 loops=5357)
+                              Buffers: shared hit=130369
+                              ->  Nested Loop Semi Join  (cost=7.77..69.09 rows=3 width=0) (actual time=0.023..0.059 rows=2 loops=5357)
+                                    Buffers: shared hit=130369
+                                    ->  Index Only Scan using movie_genres_pkey on movie_genres mg_1  (cost=0.29..4.34 rows=3 width=4) (actual time=0.001..0.001 rows=2 loops=5357)
+                                          Index Cond: (movieid = cp.movieid)
+                                          Heap Fetches: 0
+                                          Buffers: shared hit=10715
+                                    ->  Hash Semi Join  (cost=7.48..51.40 rows=2 width=4) (actual time=0.026..0.026 rows=1 loops=11794)
+                                          Hash Cond: (movie_genres.movieid = pos_1.movieid)
+                                          Buffers: shared hit=119654
+                                          ->  Bitmap Heap Scan on movie_genres  (cost=5.86..49.22 rows=203 width=8) (actual time=0.013..0.020 rows=119 loops=11794)
+                                                Recheck Cond: (mg_1.genre_id = genre_id)
+                                                Heap Blocks: exact=92159
+                                                Buffers: shared hit=119654
+                                                ->  Bitmap Index Scan on movie_genres_genre_idx  (cost=0.00..5.81 rows=203 width=0) (actual time=0.012..0.012 rows=1181 loops=11794)
+                                                      Index Cond: (genre_id = mg_1.genre_id)
+                                                      Buffers: shared hit=27495
+                                          ->  Hash  (cost=1.00..1.00 rows=50 width=4) (actual time=0.057..0.057 rows=50 loops=1)
+                                                Buckets: 1024  Batches: 1  Memory Usage: 10kB
+                                                ->  CTE Scan on pos pos_1  (cost=0.00..1.00 rows=50 width=4) (actual time=0.006..0.009 rows=50 loops=1)
+  CTE maxv
+    ->  Aggregate  (cost=881.90..881.92 rows=1 width=8) (actual time=2.094..2.094 rows=1 loops=1)
+          Buffers: shared hit=732
+          ->  Seq Scan on movies movies_1  (cost=0.00..851.92 rows=11992 width=4) (actual time=0.008..0.875 rows=11992 loops=1)
+                Buffers: shared hit=732
+  InitPlan 8 (returns $12)
+    ->  CTE Scan on maxv  (cost=0.00..0.02 rows=1 width=8) (actual time=0.000..0.001 rows=1 loops=1)
+  InitPlan 9 (returns $13)
+    ->  CTE Scan on maxv maxv_1  (cost=0.00..0.02 rows=1 width=8) (actual time=0.000..0.001 rows=1 loops=1)
+  InitPlan 10 (returns $14)
+    ->  CTE Scan on maxv maxv_2  (cost=0.00..0.02 rows=1 width=8) (actual time=2.095..2.096 rows=1 loops=1)
+          Buffers: shared hit=732
+  InitPlan 11 (returns $15)
+    ->  CTE Scan on maxv maxv_3  (cost=0.00..0.02 rows=1 width=8) (actual time=0.001..0.001 rows=1 loops=1)
+  ->  GroupAggregate  (cost=71890.66..72390.73 rows=2532 width=266) (actual time=719.008..719.043 rows=10 loops=1)
+        Group Key: (((((0.7 * COALESCE(a.cf, '0'::numeric)))::double precision + (('0.2'::double precision * ln(((1 + COALESCE(m.vote_count, 0)))::double precision)) / $14)) + ((0.1 * GREATEST('0'::numeric, ('1'::numeric - ((EXTRACT(year FROM CURRENT_DATE) - (m.release_year)::numeric) / 30.0)))))::double precision)), m.vote_count, c.movieid, m.title, m.release_year, (COALESCE(a.cf, '0'::numeric)), ((ln(((1 + COALESCE(m.vote_count, 0)))::double precision) / $15)), (GREATEST('0'::numeric, ('1'::numeric - ((EXTRACT(year FROM CURRENT_DATE) - (m.release_year)::numeric) / 30.0))))
+        Buffers: shared hit=138018
+        ->  Sort  (cost=71890.66..71896.99 rows=2532 width=148) (actual time=718.970..718.978 rows=35 loops=1)
+              Sort Key: (((((0.7 * COALESCE(a.cf, '0'::numeric)))::double precision + (('0.2'::double precision * ln(((1 + COALESCE(m.vote_count, 0)))::double precision)) / $14)) + ((0.1 * GREATEST('0'::numeric, ('1'::numeric - ((EXTRACT(year FROM CURRENT_DATE) - (m.release_year)::numeric) / 30.0)))))::double precision)) DESC, m.vote_count DESC NULLS LAST, c.movieid, m.title, m.release_year, (COALESCE(a.cf, '0'::numeric)), ((ln(((1 + COALESCE(m.vote_count, 0)))::double precision) / $15)), (GREATEST('0'::numeric, ('1'::numeric - ((EXTRACT(year FROM CURRENT_DATE) - (m.release_year)::numeric) / 30.0)))), g.name
+              Sort Method: quicksort  Memory: 523kB
+              Buffers: shared hit=138018
+              ->  Nested Loop Left Join  (cost=71070.54..71747.53 rows=2532 width=148) (actual time=708.212..715.490 rows=4085 loops=1)
+                    Buffers: shared hit=138012
+                    ->  Merge Left Join  (cost=71070.39..71491.62 rows=2532 width=62) (actual time=706.069..707.712 rows=4085 loops=1)
+                          Merge Cond: (c.movieid = mg.movieid)
+                          Buffers: shared hit=137240
+                          ->  Merge Left Join  (cost=71070.11..71086.11 rows=1000 width=58) (actual time=706.029..706.350 rows=1000 loops=1)
+                                Merge Cond: (c.movieid = a.movieid)
+                                Buffers: shared hit=137199
+                                ->  Sort  (cost=1074.27..1076.77 rows=1000 width=26) (actual time=362.314..362.407 rows=1000 loops=1)
+                                      Sort Key: c.movieid
+                                      Sort Method: quicksort  Memory: 78kB
+                                      Buffers: shared hit=136744
+                                      ->  Hash Join  (cost=1001.82..1024.44 rows=1000 width=26) (actual time=361.833..362.170 rows=1000 loops=1)
+                                            Hash Cond: (c.movieid = m.movieid)
+                                            Buffers: shared hit=136744
+                                            ->  CTE Scan on cand c  (cost=0.00..20.00 rows=1000 width=4) (actual time=358.480..358.694 rows=1000 loops=1)
+                                                  Buffers: shared hit=136012
+                                            ->  Hash  (cost=851.92..851.92 rows=11992 width=26) (actual time=3.257..3.257 rows=11992 loops=1)
+                                                  Buckets: 16384  Batches: 1  Memory Usage: 805kB
+                                                  Buffers: shared hit=732
+                                                  ->  Seq Scan on movies m  (cost=0.00..851.92 rows=11992 width=26) (actual time=0.006..1.784 rows=11992 loops=1)
+                                                        Buffers: shared hit=732
+                                ->  Sort  (cost=69995.83..69996.33 rows=200 width=36) (actual time=343.696..343.749 rows=1000 loops=1)
+                                      Sort Key: a.movieid
+                                      Sort Method: quicksort  Memory: 64kB
+                                      Buffers: shared hit=455
+                                      ->  Subquery Scan on a  (cost=69979.19..69988.19 rows=200 width=36) (actual time=342.963..343.537 rows=1000 loops=1)
+                                            Buffers: shared hit=455
+                                            ->  HashAggregate  (cost=69979.19..69986.19 rows=200 width=36) (actual time=342.959..343.482 rows=1000 loops=1)
+                                                  Group Key: c_1.movieid
+                                                  Batches: 1  Memory Usage: 849kB
+                                                  Buffers: shared hit=455
+                                                  ->  Hash Join  (cost=557.22..2179.19 rows=80000 width=238) (actual time=3.746..18.710 rows=54000 loops=1)
+                                                        Hash Cond: (c_1.movieid = fc.movieid)
+                                                        Buffers: shared hit=455
+                                                        ->  Nested Loop  (cost=61.40..1473.29 rows=80000 width=123) (actual time=0.117..8.267 rows=54000 loops=1)
+                                                              Buffers: shared hit=229
+                                                              ->  CTE Scan on cand c_1  (cost=0.00..20.00 rows=1000 width=4) (actual time=0.002..0.139 rows=1000 loops=1)
+                                                              ->  Materialize  (cost=61.40..453.49 rows=80 width=119) (actual time=0.000..0.004 rows=54 loops=1000)
+                                                                    Buffers: shared hit=229
+                                                                    ->  Hash Join  (cost=61.40..453.09 rows=80 width=119) (actual time=0.111..1.266 rows=54 loops=1)
+                                                                          Hash Cond: (fs.movieid = pos.movieid)
+                                                                          Buffers: shared hit=229
+                                                                          ->  Seq Scan on movie_features fs  (cost=0.00..345.92 rows=11992 width=119) (actual time=0.004..0.485 rows=11992 loops=1)
+                                                                                Buffers: shared hit=226
+                                                                          ->  Hash  (cost=60.40..60.40 rows=80 width=8) (actual time=0.070..0.072 rows=54 loops=1)
+                                                                                Buckets: 1024  Batches: 1  Memory Usage: 11kB
+                                                                                Buffers: shared hit=3
+                                                                                ->  Append  (cost=0.00..60.40 rows=80 width=8) (actual time=0.003..0.058 rows=54 loops=1)
+                                                                                      Buffers: shared hit=3
+                                                                                      ->  CTE Scan on pos  (cost=0.00..1.00 rows=50 width=8) (actual time=0.003..0.005 rows=50 loops=1)
+                                                                                      ->  Subquery Scan on neg  (cost=58.63..59.00 rows=30 width=8) (actual time=0.046..0.048 rows=4 loops=1)
+                                                                                            Buffers: shared hit=3
+                                                                                            ->  Limit  (cost=58.63..58.70 rows=30 width=12) (actual time=0.044..0.045 rows=4 loops=1)
+                                                                                                  Buffers: shared hit=3
+                                                                                                  ->  Sort  (cost=58.63..58.70 rows=30 width=12) (actual time=0.041..0.042 rows=4 loops=1)
+                                                                                                        Sort Key: feedback.rated_at DESC
+                                                                                                        Sort Method: quicksort  Memory: 25kB
+                                                                                                        Buffers: shared hit=3
+                                                                                                        ->  Index Scan using feedback_user_idx on feedback  (cost=0.29..57.89 rows=30 width=12) (actual time=0.019..0.020 rows=4 loops=1)
+                                                                                                              Index Cond: ((user_id = 31) AND (sentiment = '-1'::integer))
+                                                                                                              Buffers: shared hit=3
+                                                        ->  Hash  (cost=345.92..345.92 rows=11992 width=119) (actual time=3.533..3.534 rows=11992 loops=1)
+                                                              Buckets: 16384  Batches: 1  Memory Usage: 1934kB
+                                                              Buffers: shared hit=226
+                                                              ->  Seq Scan on movie_features fc  (cost=0.00..345.92 rows=11992 width=119) (actual time=0.004..1.093 rows=11992 loops=1)
+                                                                    Buffers: shared hit=226
+                          ->  Index Only Scan using movie_genres_pkey on movie_genres mg  (cost=0.29..347.21 rows=12195 width=8) (actual time=0.031..0.689 rows=12121 loops=1)
+                                Heap Fetches: 0
+                                Buffers: shared hit=41
+                    ->  Memoize  (cost=0.15..0.17 rows=1 width=14) (actual time=0.000..0.000 rows=1 loops=4085)
+                          Cache Key: mg.genre_id
+                          Cache Mode: logical
+                          Hits: 4065  Misses: 20  Evictions: 0  Overflows: 0  Memory Usage: 3kB
+                          Buffers: shared hit=40
+                          ->  Index Scan using genres_pkey on genres g  (cost=0.14..0.16 rows=1 width=14) (actual time=0.002..0.002 rows=1 loops=20)
+                                Index Cond: (genre_id = mg.genre_id)
+                                Buffers: shared hit=40
+Planning:
+  Buffers: shared hit=314
+Planning Time: 4.550 ms
+JIT:
+  Functions: 182
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 12.296 ms, Inlining 75.670 ms, Optimization 430.470 ms, Emission 371.364 ms, Total 889.800 ms
+Execution Time: 1652.806 ms
+
+===== recommend_item_cf (0.559s) =====
+Limit  (cost=151257.15..151258.45 rows=10 width=162) (actual time=548.323..548.386 rows=10 loops=1)
+  Buffers: shared hit=16846, temp read=5925 written=5925
+  CTE pos
+    ->  Limit  (cost=176.84..176.97 rows=50 width=12) (actual time=0.060..0.065 rows=50 loops=1)
+          Buffers: shared hit=4
+          ->  Sort  (cost=176.84..177.11 rows=109 width=12) (actual time=0.057..0.059 rows=50 loops=1)
+                Sort Key: feedback_1.rated_at DESC
+                Sort Method: top-N heapsort  Memory: 28kB
+                Buffers: shared hit=4
+                ->  Index Scan using feedback_user_idx on feedback feedback_1  (cost=0.29..173.22 rows=109 width=12) (actual time=0.023..0.033 rows=130 loops=1)
+                      Index Cond: ((user_id = 31) AND (sentiment = 1))
+                      Buffers: shared hit=4
+  CTE seen
+    ->  Index Scan using feedback_user_idx on feedback feedback_2  (cost=0.29..212.53 rows=139 width=4) (actual time=0.180..0.193 rows=134 loops=1)
+          Index Cond: (user_id = 31)
+          Buffers: shared hit=5
+  CTE cand
+    ->  Subquery Scan on candidate_pool  (cost=23115.09..24047.24 rows=20714 width=4) (actual time=121.497..122.604 rows=3079 loops=1)
+          Filter: (NOT (hashed SubPlan 3))
+          Rows Removed by Filter: 134
+          Buffers: shared hit=7808
+          ->  HashAggregate  (cost=23111.96..23526.25 rows=41429 width=4) (actual time=121.268..121.968 rows=3213 loops=1)
+                Group Key: item_similarity.i
+                Batches: 1  Memory Usage: 1681kB
+                Buffers: shared hit=7808
+                ->  Append  (cost=1.62..23008.39 rows=41429 width=4) (actual time=0.110..113.917 rows=73758 loops=1)
+                      Buffers: shared hit=7808
+                      ->  Hash Semi Join  (cost=1.62..20320.13 rows=18827 width=4) (actual time=0.109..99.432 rows=23595 loops=1)
+                            Hash Cond: (item_similarity.j = pos_1.movieid)
+                            Buffers: shared hit=6788
+                            ->  Seq Scan on item_similarity  (cost=0.00..17338.50 rows=1055450 width=8) (actual time=0.013..42.132 rows=1055450 loops=1)
+                                  Buffers: shared hit=6784
+                            ->  Hash  (cost=1.00..1.00 rows=50 width=4) (actual time=0.082..0.082 rows=50 loops=1)
+                                  Buckets: 1024  Batches: 1  Memory Usage: 10kB
+                                  Buffers: shared hit=4
+                                  ->  CTE Scan on pos pos_1  (cost=0.00..1.00 rows=50 width=4) (actual time=0.063..0.071 rows=50 loops=1)
+                                        Buffers: shared hit=4
+                      ->  Nested Loop  (cost=1.55..1264.83 rows=21602 width=4) (actual time=0.151..6.216 rows=49163 loops=1)
+                            Buffers: shared hit=283
+                            ->  HashAggregate  (cost=1.12..1.62 rows=50 width=4) (actual time=0.051..0.064 rows=50 loops=1)
+                                  Group Key: pos_2.movieid
+                                  Batches: 1  Memory Usage: 24kB
+                                  ->  CTE Scan on pos pos_2  (cost=0.00..1.00 rows=50 width=4) (actual time=0.034..0.036 rows=50 loops=1)
+                            ->  Index Only Scan using item_similarity_pk on item_similarity item_similarity_1  (cost=0.43..20.94 rows=432 width=8) (actual time=0.010..0.069 rows=983 loops=50)
+                                  Index Cond: (i = pos_2.movieid)
+                                  Heap Fetches: 0
+                                  Buffers: shared hit=283
+                      ->  Subquery Scan on "*SELECT* 3"  (cost=1213.78..1216.28 rows=1000 width=4) (actual time=4.452..4.607 rows=1000 loops=1)
+                            Buffers: shared hit=737
+                            ->  Limit  (cost=1213.78..1216.28 rows=1000 width=8) (actual time=4.444..4.520 rows=1000 loops=1)
+                                  Buffers: shared hit=737
+                                  ->  Sort  (cost=1213.78..1228.77 rows=5996 width=8) (actual time=4.418..4.448 rows=1000 loops=1)
+                                        Sort Key: movies.vote_count DESC NULLS LAST, movies.movieid
+                                        Sort Method: top-N heapsort  Memory: 88kB
+                                        Buffers: shared hit=737
+                                        ->  Seq Scan on movies  (cost=3.13..885.03 rows=5996 width=8) (actual time=0.479..3.029 rows=11858 loops=1)
+                                              Filter: (NOT (hashed SubPlan 4))
+                                              Rows Removed by Filter: 134
+                                              Buffers: shared hit=737
+                                              SubPlan 4
+                                                ->  CTE Scan on seen seen_1  (cost=0.00..2.78 rows=139 width=4) (actual time=0.182..0.210 rows=134 loops=1)
+                                                      Buffers: shared hit=5
+          SubPlan 3
+            ->  CTE Scan on seen  (cost=0.00..2.78 rows=139 width=4) (actual time=0.000..0.006 rows=134 loops=1)
+  InitPlan 6 (returns $6)
+    ->  Aggregate  (cost=881.90..881.92 rows=1 width=8) (actual time=2.103..2.103 rows=1 loops=1)
+          Buffers: shared hit=732
+          ->  Seq Scan on movies movies_1  (cost=0.00..851.92 rows=11992 width=4) (actual time=0.009..0.818 rows=11992 loops=1)
+                Buffers: shared hit=732
+  InitPlan 7 (returns $7)
+    ->  Aggregate  (cost=881.90..881.92 rows=1 width=8) (actual time=2.238..2.238 rows=1 loops=1)
+          Buffers: shared hit=732
+          ->  Seq Scan on movies movies_2  (cost=0.00..851.92 rows=11992 width=4) (actual time=0.004..0.817 rows=11992 loops=1)
+                Buffers: shared hit=732
+  ->  GroupAggregate  (cost=125056.57..131873.90 rows=52441 width=162) (actual time=515.276..515.327 rows=10 loops=1)
+        Group Key: (((((0.7 * COALESCE(a.cf, '0'::numeric)))::double precision + (('0.2'::double precision * ln(((1 + COALESCE(m.vote_count, 0)))::double precision)) / $7)) + ((0.1 * GREATEST('0'::numeric, ('1'::numeric - ((EXTRACT(year FROM CURRENT_DATE) - (m.release_year)::numeric) / 30.0)))))::double precision)), m.vote_count, c.movieid, m.title, m.release_year, (COALESCE(a.cf, '0'::numeric))
+        Buffers: shared hit=16846, temp read=5925 written=5925
+        ->  Sort  (cost=125056.57..125187.68 rows=52441 width=108) (actual time=513.120..513.129 rows=31 loops=1)
+              Sort Key: (((((0.7 * COALESCE(a.cf, '0'::numeric)))::double precision + (('0.2'::double precision * ln(((1 + COALESCE(m.vote_count, 0)))::double precision)) / $7)) + ((0.1 * GREATEST('0'::numeric, ('1'::numeric - ((EXTRACT(year FROM CURRENT_DATE) - (m.release_year)::numeric) / 30.0)))))::double precision)) DESC, m.vote_count DESC NULLS LAST, c.movieid, m.title, m.release_year, (COALESCE(a.cf, '0'::numeric)), g.name
+              Sort Method: quicksort  Memory: 845kB
+              Buffers: shared hit=16114, temp read=5925 written=5925
+              ->  Hash Left Join  (cost=114082.35..117897.12 rows=52441 width=108) (actual time=500.749..509.706 rows=6911 loops=1)
+                    Hash Cond: (mg.genre_id = g.genre_id)
+                    Buffers: shared hit=16114, temp read=5925 written=5925
+                    ->  Hash Left Join  (cost=114080.00..115387.54 rows=52441 width=62) (actual time=498.465..500.696 rows=6911 loops=1)
+                          Hash Cond: (c.movieid = mg.movieid)
+                          Buffers: shared hit=15381, temp read=5925 written=5925
+                          ->  Hash Left Join  (cost=113751.61..114275.82 rows=20714 width=58) (actual time=496.843..498.277 rows=3079 loops=1)
+                                Hash Cond: (c.movieid = a.movieid)
+                                Buffers: shared hit=15327, temp read=5925 written=5925
+                                ->  Hash Join  (cost=1001.82..1470.50 rows=20714 width=26) (actual time=124.672..125.707 rows=3079 loops=1)
+                                      Hash Cond: (c.movieid = m.movieid)
+                                      Buffers: shared hit=8540
+                                      ->  CTE Scan on cand c  (cost=0.00..414.28 rows=20714 width=4) (actual time=121.499..121.707 rows=3079 loops=1)
+                                            Buffers: shared hit=7808
+                                      ->  Hash  (cost=851.92..851.92 rows=11992 width=26) (actual time=3.055..3.055 rows=11992 loops=1)
+                                            Buckets: 16384  Batches: 1  Memory Usage: 805kB
+                                            Buffers: shared hit=732
+                                            ->  Seq Scan on movies m  (cost=0.00..851.92 rows=11992 width=26) (actual time=0.010..1.333 rows=11992 loops=1)
+                                                  Buffers: shared hit=732
+                                ->  Hash  (cost=112747.29..112747.29 rows=200 width=36) (actual time=372.153..372.158 rows=3079 loops=1)
+                                      Buckets: 4096 (originally 1024)  Batches: 1 (originally 1)  Memory Usage: 185kB
+                                      Buffers: shared hit=6787, temp read=5925 written=5925
+                                      ->  Subquery Scan on a  (cost=112741.29..112747.29 rows=200 width=36) (actual time=370.226..371.782 rows=3079 loops=1)
+                                            Buffers: shared hit=6787, temp read=5925 written=5925
+                                            ->  HashAggregate  (cost=112741.29..112745.29 rows=200 width=36) (actual time=370.223..371.597 rows=3079 loops=1)
+                                                  Group Key: c_1.movieid
+                                                  Batches: 1  Memory Usage: 2433kB
+                                                  Buffers: shared hit=6787, temp read=5925 written=5925
+                                                  ->  Hash Left Join  (cost=39355.25..92027.29 rows=1657120 width=20) (actual time=208.933..347.598 rows=166266 loops=1)
+                                                        Hash Cond: ((LEAST(c_1.movieid, pos.movieid) = sim.i) AND (GREATEST(c_1.movieid, pos.movieid) = sim.j))
+                                                        Buffers: shared hit=6787, temp read=5925 written=5925
+                                                        ->  Nested Loop  (cost=0.00..21188.88 rows=1657120 width=12) (actual time=0.008..17.466 rows=166266 loops=1)
+                                                              Buffers: shared hit=3
+                                                              ->  CTE Scan on cand c_1  (cost=0.00..414.28 rows=20714 width=4) (actual time=0.001..1.480 rows=3079 loops=1)
+                                                              ->  Materialize  (cost=0.00..60.80 rows=80 width=8) (actual time=0.000..0.002 rows=54 loops=3079)
+                                                                    Buffers: shared hit=3
+                                                                    ->  Append  (cost=0.00..60.40 rows=80 width=8) (actual time=0.003..0.093 rows=54 loops=1)
+                                                                          Buffers: shared hit=3
+                                                                          ->  CTE Scan on pos  (cost=0.00..1.00 rows=50 width=8) (actual time=0.003..0.009 rows=50 loops=1)
+                                                                          ->  Subquery Scan on neg  (cost=58.63..59.00 rows=30 width=8) (actual time=0.076..0.078 rows=4 loops=1)
+                                                                                Buffers: shared hit=3
+                                                                                ->  Limit  (cost=58.63..58.70 rows=30 width=12) (actual time=0.073..0.075 rows=4 loops=1)
+                                                                                      Buffers: shared hit=3
+                                                                                      ->  Sort  (cost=58.63..58.70 rows=30 width=12) (actual time=0.065..0.065 rows=4 loops=1)
+                                                                                            Sort Key: feedback.rated_at DESC
+                                                                                            Sort Method: quicksort  Memory: 25kB
+                                                                                            Buffers: shared hit=3
+                                                                                            ->  Index Scan using feedback_user_idx on feedback  (cost=0.29..57.89 rows=30 width=12) (actual time=0.036..0.037 rows=4 loops=1)
+                                                                                                  Index Cond: ((user_id = 31) AND (sentiment = '-1'::integer))
+                                                                                                  Buffers: shared hit=3
+                                                        ->  Hash  (cost=17338.50..17338.50 rows=1055450 width=20) (actual time=208.184..208.184 rows=1055450 loops=1)
+                                                              Buckets: 131072  Batches: 16  Memory Usage: 4607kB
+                                                              Buffers: shared hit=6784, temp written=5293
+                                                              ->  Seq Scan on item_similarity sim  (cost=0.00..17338.50 rows=1055450 width=20) (actual time=0.014..58.481 rows=1055450 loops=1)
+                                                                    Buffers: shared hit=6784
+                          ->  Hash  (cost=175.95..175.95 rows=12195 width=8) (actual time=1.526..1.526 rows=12195 loops=1)
+                                Buckets: 16384  Batches: 1  Memory Usage: 605kB
+                                Buffers: shared hit=54
+                                ->  Seq Scan on movie_genres mg  (cost=0.00..175.95 rows=12195 width=8) (actual time=0.011..0.522 rows=12195 loops=1)
+                                      Buffers: shared hit=54
+                    ->  Hash  (cost=1.60..1.60 rows=60 width=14) (actual time=0.023..0.023 rows=60 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 11kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on genres g  (cost=0.00..1.60 rows=60 width=14) (actual time=0.007..0.010 rows=60 loops=1)
+                                Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=26
+Planning Time: 1.278 ms
+JIT:
+  Functions: 132
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 4.783 ms, Inlining 0.000 ms, Optimization 1.622 ms, Emission 31.920 ms, Total 38.325 ms
+Execution Time: 555.279 ms
+
+===== recommend_hybrid (2.170s) =====
+Limit  (cost=1610072.39..1610073.69 rows=10 width=162) (actual time=2151.249..2151.336 rows=10 loops=1)
+  Buffers: shared hit=151125, temp read=5514 written=5514
+  CTE pos
+    ->  Limit  (cost=176.84..176.97 rows=50 width=12) (actual time=0.073..0.079 rows=50 loops=1)
+          Buffers: shared hit=4
+          ->  Sort  (cost=176.84..177.11 rows=109 width=12) (actual time=0.065..0.068 rows=50 loops=1)
+                Sort Key: feedback_1.rated_at DESC
+                Sort Method: top-N heapsort  Memory: 28kB
+                Buffers: shared hit=4
+                ->  Index Scan using feedback_user_idx on feedback feedback_1  (cost=0.29..173.22 rows=109 width=12) (actual time=0.026..0.036 rows=130 loops=1)
+                      Index Cond: ((user_id = 31) AND (sentiment = 1))
+                      Buffers: shared hit=4
+  CTE seen
+    ->  Index Scan using feedback_user_idx on feedback feedback_2  (cost=0.29..212.53 rows=139 width=4) (actual time=12.625..12.644 rows=134 loops=1)
+          Index Cond: (user_id = 31)
+          Buffers: shared hit=5
+  CTE cand
+    ->  Limit  (cost=1489023.06..1489025.56 rows=1000 width=16) (actual time=562.942..563.063 rows=1000 loops=1)
+          Buffers: shared hit=141609
+          ->  Sort  (cost=1489023.06..1489075.42 rows=20942 width=16) (actual time=562.936..563.010 rows=1000 loops=1)
+                Sort Key: ((SubPlan 3)) DESC, m_1.vote_count DESC NULLS LAST, cp.movieid
+                Sort Method: top-N heapsort  Memory: 159kB
+                Buffers: shared hit=141609
+                ->  Hash Join  (cost=39722.63..1487874.84 rows=20942 width=16) (actual time=233.174..561.126 rows=5908 loops=1)
+                      Hash Cond: (cp.movieid = m_1.movieid)
+                      Buffers: shared hit=141609
+                      ->  Subquery Scan on cp  (cost=38720.81..39663.23 rows=20942 width=4) (actual time=229.999..232.165 rows=5908 loops=1)
+                            Filter: (NOT (hashed SubPlan 4))
+                            Rows Removed by Filter: 134
+                            Buffers: shared hit=8916
+                            ->  HashAggregate  (cost=38717.69..39136.54 rows=41885 width=4) (actual time=217.192..218.461 rows=6042 loops=1)
+                                  Group Key: f.movieid
+                                  Batches: 1  Memory Usage: 1809kB
+                                  Buffers: shared hit=8916
+                                  ->  Append  (cost=14890.24..38612.97 rows=41885 width=4) (actual time=94.346..215.117 rows=9372 loops=1)
+                                        Buffers: shared hit=8916
+                                        ->  HashAggregate  (cost=14890.24..14894.80 rows=456 width=4) (actual time=94.345..94.871 rows=5474 loops=1)
+                                              Group Key: f.movieid
+                                              Batches: 1  Memory Usage: 465kB
+                                              Buffers: shared hit=1117
+                                              ->  Append  (cost=0.29..14889.10 rows=456 width=4) (actual time=0.769..93.207 rows=5574 loops=1)
+                                                    Buffers: shared hit=1117
+                                                    ->  Nested Loop Semi Join  (cost=0.29..13772.38 rows=356 width=4) (actual time=0.768..76.949 rows=5474 loops=1)
+                                                          Join Filter: ((f.movieid <> p.movieid) AND ((f.genre_ids && fp.genre_ids) OR (f.actor_ids && fp.actor_ids) OR (f.director_ids && fp.director_ids)))
+                                                          Rows Removed by Join Filter: 348777
+                                                          Buffers: shared hit=380
+                                                          ->  Seq Scan on movie_features f  (cost=0.00..345.92 rows=11992 width=88) (actual time=0.007..0.613 rows=11992 loops=1)
+                                                                Buffers: shared hit=226
+                                                          ->  Materialize  (cost=0.29..320.38 rows=50 width=88) (actual time=0.000..0.001 rows=30 loops=11992)
+                                                                Buffers: shared hit=154
+                                                                ->  Nested Loop  (cost=0.29..320.13 rows=50 width=88) (actual time=0.097..0.211 rows=50 loops=1)
+                                                                      Buffers: shared hit=154
+                                                                      ->  CTE Scan on pos p  (cost=0.00..1.00 rows=50 width=4) (actual time=0.077..0.091 rows=50 loops=1)
+                                                                            Buffers: shared hit=4
+                                                                      ->  Index Scan using movie_features_pk on movie_features fp  (cost=0.29..6.38 rows=1 width=88) (actual time=0.002..0.002 rows=1 loops=50)
+                                                                            Index Cond: (movieid = p.movieid)
+                                                                            Buffers: shared hit=150
+                                                    ->  Subquery Scan on "*SELECT* 2_1"  (cost=1114.19..1114.44 rows=100 width=4) (actual time=15.974..15.989 rows=100 loops=1)
+                                                          Buffers: shared hit=737
+                                                          ->  Limit  (cost=1114.19..1114.44 rows=100 width=8) (actual time=15.962..15.972 rows=100 loops=1)
+                                                                Buffers: shared hit=737
+                                                                ->  Sort  (cost=1114.19..1129.18 rows=5996 width=8) (actual time=15.938..15.942 rows=100 loops=1)
+                                                                      Sort Key: movies.vote_count DESC NULLS LAST, movies.movieid
+                                                                      Sort Method: top-N heapsort  Memory: 28kB
+                                                                      Buffers: shared hit=737
+                                                                      ->  Seq Scan on movies  (cost=3.13..885.03 rows=5996 width=8) (actual time=12.931..15.195 rows=11858 loops=1)
+                                                                            Filter: (NOT (hashed SubPlan 5))
+                                                                            Rows Removed by Filter: 134
+                                                                            Buffers: shared hit=737
+                                                                            SubPlan 5
+                                                                              ->  CTE Scan on seen seen_1  (cost=0.00..2.78 rows=139 width=4) (actual time=12.629..12.667 rows=134 loops=1)
+                                                                                    Buffers: shared hit=5
+                                        ->  HashAggregate  (cost=21888.18..22292.47 rows=40429 width=4) (actual time=102.447..102.680 rows=2898 loops=1)
+                                              Group Key: item_similarity.i
+                                              Batches: 1  Memory Usage: 1681kB
+                                              Buffers: shared hit=7067
+                                              ->  Append  (cost=1.62..21787.11 rows=40429 width=4) (actual time=0.067..95.921 rows=72758 loops=1)
+                                                    Buffers: shared hit=7067
+                                                    ->  Hash Semi Join  (cost=1.62..20320.13 rows=18827 width=4) (actual time=0.067..87.084 rows=23595 loops=1)
+                                                          Hash Cond: (item_similarity.j = pos_2.movieid)
+                                                          Buffers: shared hit=6784
+                                                          ->  Seq Scan on item_similarity  (cost=0.00..17338.50 rows=1055450 width=8) (actual time=0.011..39.063 rows=1055450 loops=1)
+                                                                Buffers: shared hit=6784
+                                                          ->  Hash  (cost=1.00..1.00 rows=50 width=4) (actual time=0.037..0.037 rows=50 loops=1)
+                                                                Buckets: 1024  Batches: 1  Memory Usage: 10kB
+                                                                ->  CTE Scan on pos pos_2  (cost=0.00..1.00 rows=50 width=4) (actual time=0.011..0.015 rows=50 loops=1)
+                                                    ->  Nested Loop  (cost=1.55..1264.83 rows=21602 width=4) (actual time=0.105..5.424 rows=49163 loops=1)
+                                                          Buffers: shared hit=283
+                                                          ->  HashAggregate  (cost=1.12..1.62 rows=50 width=4) (actual time=0.057..0.066 rows=50 loops=1)
+                                                                Group Key: pos_3.movieid
+                                                                Batches: 1  Memory Usage: 24kB
+                                                                ->  CTE Scan on pos pos_3  (cost=0.00..1.00 rows=50 width=4) (actual time=0.031..0.037 rows=50 loops=1)
+                                                          ->  Index Only Scan using item_similarity_pk on item_similarity item_similarity_1  (cost=0.43..20.94 rows=432 width=8) (actual time=0.006..0.056 rows=983 loops=50)
+                                                                Index Cond: (i = pos_3.movieid)
+                                                                Heap Fetches: 0
+                                                                Buffers: shared hit=283
+                                        ->  Subquery Scan on "*SELECT* 3"  (cost=1213.78..1216.28 rows=1000 width=4) (actual time=16.977..17.115 rows=1000 loops=1)
+                                              Buffers: shared hit=732
+                                              ->  Limit  (cost=1213.78..1216.28 rows=1000 width=8) (actual time=16.967..17.043 rows=1000 loops=1)
+                                                    Buffers: shared hit=732
+                                                    ->  Sort  (cost=1213.78..1228.77 rows=5996 width=8) (actual time=16.953..16.981 rows=1000 loops=1)
+                                                          Sort Key: movies_1.vote_count DESC NULLS LAST, movies_1.movieid
+                                                          Sort Method: top-N heapsort  Memory: 88kB
+                                                          Buffers: shared hit=732
+                                                          ->  Seq Scan on movies movies_1  (cost=3.13..885.03 rows=5996 width=8) (actual time=13.346..15.663 rows=11858 loops=1)
+                                                                Filter: (NOT (hashed SubPlan 6))
+                                                                Rows Removed by Filter: 134
+                                                                Buffers: shared hit=732
+                                                                SubPlan 6
+                                                                  ->  CTE Scan on seen seen_2  (cost=0.00..2.78 rows=139 width=4) (actual time=0.000..0.009 rows=134 loops=1)
+                            SubPlan 4
+                              ->  CTE Scan on seen  (cost=0.00..2.78 rows=139 width=4) (actual time=0.001..0.008 rows=134 loops=1)
+                      ->  Hash  (cost=851.92..851.92 rows=11992 width=8) (actual time=2.873..2.873 rows=11992 loops=1)
+                            Buckets: 16384  Batches: 1  Memory Usage: 568kB
+                            Buffers: shared hit=732
+                            ->  Seq Scan on movies m_1  (cost=0.00..851.92 rows=11992 width=8) (actual time=0.016..1.842 rows=11992 loops=1)
+                                  Buffers: shared hit=732
+                      SubPlan 3
+                        ->  Aggregate  (cost=69.09..69.10 rows=1 width=8) (actual time=0.055..0.055 rows=1 loops=5908)
+                              Buffers: shared hit=131961
+                              ->  Nested Loop Semi Join  (cost=7.77..69.09 rows=3 width=0) (actual time=0.021..0.054 rows=2 loops=5908)
+                                    Buffers: shared hit=131961
+                                    ->  Index Only Scan using movie_genres_pkey on movie_genres mg_1  (cost=0.29..4.34 rows=3 width=4) (actual time=0.001..0.001 rows=2 loops=5908)
+                                          Index Cond: (movieid = cp.movieid)
+                                          Heap Fetches: 0
+                                          Buffers: shared hit=11817
+                                    ->  Hash Semi Join  (cost=7.48..51.40 rows=2 width=4) (actual time=0.026..0.026 rows=1 loops=11808)
+                                          Hash Cond: (movie_genres.movieid = pos_1.movieid)
+                                          Buffers: shared hit=120144
+                                          ->  Bitmap Heap Scan on movie_genres  (cost=5.86..49.22 rows=203 width=8) (actual time=0.013..0.020 rows=119 loops=11808)
+                                                Recheck Cond: (mg_1.genre_id = genre_id)
+                                                Heap Blocks: exact=92621
+                                                Buffers: shared hit=120144
+                                                ->  Bitmap Index Scan on movie_genres_genre_idx  (cost=0.00..5.81 rows=203 width=0) (actual time=0.011..0.011 rows=1179 loops=11808)
+                                                      Index Cond: (genre_id = mg_1.genre_id)
+                                                      Buffers: shared hit=27523
+                                          ->  Hash  (cost=1.00..1.00 rows=50 width=4) (actual time=0.019..0.020 rows=50 loops=1)
+                                                Buckets: 1024  Batches: 1  Memory Usage: 10kB
+                                                ->  CTE Scan on pos pos_1  (cost=0.00..1.00 rows=50 width=4) (actual time=0.003..0.007 rows=50 loops=1)
+  InitPlan 8 (returns $10)
+    ->  Aggregate  (cost=881.90..881.92 rows=1 width=8) (actual time=1.887..1.887 rows=1 loops=1)
+          Buffers: shared hit=732
+          ->  Seq Scan on movies movies_2  (cost=0.00..851.92 rows=11992 width=4) (actual time=0.005..0.762 rows=11992 loops=1)
+                Buffers: shared hit=732
+  InitPlan 9 (returns $11)
+    ->  Aggregate  (cost=881.90..881.92 rows=1 width=8) (actual time=2.160..2.160 rows=1 loops=1)
+          Buffers: shared hit=732
+          ->  Seq Scan on movies movies_3  (cost=0.00..851.92 rows=11992 width=4) (actual time=0.007..0.877 rows=11992 loops=1)
+                Buffers: shared hit=732
+  ->  GroupAggregate  (cost=118893.49..119222.65 rows=2532 width=162) (actual time=1213.646..1213.706 rows=10 loops=1)
+        Group Key: (((((0.7 * COALESCE(a.cf, '0'::numeric)))::double precision + (('0.2'::double precision * ln(((1 + COALESCE(m.vote_count, 0)))::double precision)) / $11)) + ((0.1 * GREATEST('0'::numeric, ('1'::numeric - ((EXTRACT(year FROM CURRENT_DATE) - (m.release_year)::numeric) / 30.0)))))::double precision)), m.vote_count, c.movieid, m.title, m.release_year, (COALESCE(a.cf, '0'::numeric))
+        Buffers: shared hit=151125, temp read=5514 written=5514
+        ->  Sort  (cost=118893.49..118899.82 rows=2532 width=108) (actual time=1211.710..1211.736 rows=36 loops=1)
+              Sort Key: (((((0.7 * COALESCE(a.cf, '0'::numeric)))::double precision + (('0.2'::double precision * ln(((1 + COALESCE(m.vote_count, 0)))::double precision)) / $11)) + ((0.1 * GREATEST('0'::numeric, ('1'::numeric - ((EXTRACT(year FROM CURRENT_DATE) - (m.release_year)::numeric) / 30.0)))))::double precision)) DESC, m.vote_count DESC NULLS LAST, c.movieid, m.title, m.release_year, (COALESCE(a.cf, '0'::numeric)), g.name
+              Sort Method: quicksort  Memory: 507kB
+              Buffers: shared hit=150393, temp read=5514 written=5514
+              ->  Nested Loop Left Join  (cost=118143.00..118750.35 rows=2532 width=108) (actual time=1203.161..1209.295 rows=4085 loops=1)
+                    Buffers: shared hit=150393, temp read=5514 written=5514
+                    ->  Merge Left Join  (cost=118142.85..118564.08 rows=2532 width=62) (actual time=1200.951..1202.575 rows=4085 loops=1)
+                          Merge Cond: (c.movieid = mg.movieid)
+                          Buffers: shared hit=149621, temp read=5514 written=5514
+                          ->  Merge Left Join  (cost=118142.56..118158.56 rows=1000 width=58) (actual time=1200.893..1201.206 rows=1000 loops=1)
+                                Merge Cond: (c.movieid = a.movieid)
+                                Buffers: shared hit=149580, temp read=5514 written=5514
+                                ->  Sort  (cost=1074.27..1076.77 rows=1000 width=26) (actual time=567.268..567.358 rows=1000 loops=1)
+                                      Sort Key: c.movieid
+                                      Sort Method: quicksort  Memory: 78kB
+                                      Buffers: shared hit=142341
+                                      ->  Hash Join  (cost=1001.82..1024.44 rows=1000 width=26) (actual time=566.778..567.111 rows=1000 loops=1)
+                                            Hash Cond: (c.movieid = m.movieid)
+                                            Buffers: shared hit=142341
+                                            ->  CTE Scan on cand c  (cost=0.00..20.00 rows=1000 width=4) (actual time=562.974..563.191 rows=1000 loops=1)
+                                                  Buffers: shared hit=141609
+                                            ->  Hash  (cost=851.92..851.92 rows=11992 width=26) (actual time=3.675..3.675 rows=11992 loops=1)
+                                                  Buckets: 16384  Batches: 1  Memory Usage: 805kB
+                                                  Buffers: shared hit=732
+                                                  ->  Seq Scan on movies m  (cost=0.00..851.92 rows=11992 width=26) (actual time=0.009..2.100 rows=11992 loops=1)
+                                                        Buffers: shared hit=732
+                                ->  Sort  (cost=117068.29..117068.79 rows=200 width=36) (actual time=633.610..633.662 rows=1000 loops=1)
+                                      Sort Key: a.movieid
+                                      Sort Method: quicksort  Memory: 71kB
+                                      Buffers: shared hit=7239, temp read=5514 written=5514
+                                      ->  Subquery Scan on a  (cost=117054.65..117060.65 rows=200 width=36) (actual time=632.739..633.480 rows=1000 loops=1)
+                                            Buffers: shared hit=7239, temp read=5514 written=5514
+                                            ->  HashAggregate  (cost=117054.65..117058.65 rows=200 width=36) (actual time=632.736..633.426 rows=1000 loops=1)
+                                                  Group Key: c_1.movieid
+                                                  Batches: 1  Memory Usage: 849kB
+                                                  Buffers: shared hit=7239, temp read=5514 written=5514
+                                                  ->  Hash Join  (cost=40346.89..49254.65 rows=80000 width=250) (actual time=185.418..311.429 rows=54000 loops=1)
+                                                        Hash Cond: (pos.movieid = fs.movieid)
+                                                        Buffers: shared hit=7239, temp read=5514 written=5514
+                                                        ->  Hash Join  (cost=39851.07..48548.75 rows=80000 width=139) (actual time=181.768..300.868 rows=54000 loops=1)
+                                                              Hash Cond: (c_1.movieid = fc.movieid)
+                                                              Buffers: shared hit=7013, temp read=5514 written=5514
+                                                              ->  Hash Left Join  (cost=39355.25..47842.85 rows=80000 width=24) (actual time=178.282..288.143 rows=54000 loops=1)
+                                                                    Hash Cond: ((LEAST(c_1.movieid, pos.movieid) = sim.i) AND (GREATEST(c_1.movieid, pos.movieid) = sim.j))
+                                                                    Buffers: shared hit=6787, temp read=5514 written=5514
+                                                                    ->  Nested Loop  (cost=0.00..1080.60 rows=80000 width=12) (actual time=0.024..5.050 rows=54000 loops=1)
+                                                                          Buffers: shared hit=3
+                                                                          ->  CTE Scan on cand c_1  (cost=0.00..20.00 rows=1000 width=4) (actual time=0.010..0.150 rows=1000 loops=1)
+                                                                          ->  Materialize  (cost=0.00..60.80 rows=80 width=8) (actual time=0.000..0.002 rows=54 loops=1000)
+                                                                                Buffers: shared hit=3
+                                                                                ->  Append  (cost=0.00..60.40 rows=80 width=8) (actual time=0.005..0.083 rows=54 loops=1)
+                                                                                      Buffers: shared hit=3
+                                                                                      ->  CTE Scan on pos  (cost=0.00..1.00 rows=50 width=8) (actual time=0.004..0.013 rows=50 loops=1)
+                                                                                      ->  Subquery Scan on neg  (cost=58.63..59.00 rows=30 width=8) (actual time=0.062..0.064 rows=4 loops=1)
+                                                                                            Buffers: shared hit=3
+                                                                                            ->  Limit  (cost=58.63..58.70 rows=30 width=12) (actual time=0.059..0.060 rows=4 loops=1)
+                                                                                                  Buffers: shared hit=3
+                                                                                                  ->  Sort  (cost=58.63..58.70 rows=30 width=12) (actual time=0.049..0.050 rows=4 loops=1)
+                                                                                                        Sort Key: feedback.rated_at DESC
+                                                                                                        Sort Method: quicksort  Memory: 25kB
+                                                                                                        Buffers: shared hit=3
+                                                                                                        ->  Index Scan using feedback_user_idx on feedback  (cost=0.29..57.89 rows=30 width=12) (actual time=0.033..0.035 rows=4 loops=1)
+                                                                                                              Index Cond: ((user_id = 31) AND (sentiment = '-1'::integer))
+                                                                                                              Buffers: shared hit=3
+                                                                    ->  Hash  (cost=17338.50..17338.50 rows=1055450 width=20) (actual time=177.197..177.197 rows=1055450 loops=1)
+                                                                          Buckets: 131072  Batches: 16  Memory Usage: 4607kB
+                                                                          Buffers: shared hit=6784, temp written=5293
+                                                                          ->  Seq Scan on item_similarity sim  (cost=0.00..17338.50 rows=1055450 width=20) (actual time=0.015..49.085 rows=1055450 loops=1)
+                                                                                Buffers: shared hit=6784
+                                                              ->  Hash  (cost=345.92..345.92 rows=11992 width=119) (actual time=3.392..3.393 rows=11992 loops=1)
+                                                                    Buckets: 16384  Batches: 1  Memory Usage: 1934kB
+                                                                    Buffers: shared hit=226
+                                                                    ->  Seq Scan on movie_features fc  (cost=0.00..345.92 rows=11992 width=119) (actual time=0.014..0.980 rows=11992 loops=1)
+                                                                          Buffers: shared hit=226
+                                                        ->  Hash  (cost=345.92..345.92 rows=11992 width=119) (actual time=3.560..3.561 rows=11992 loops=1)
+                                                              Buckets: 16384  Batches: 1  Memory Usage: 1934kB
+                                                              Buffers: shared hit=226
+                                                              ->  Seq Scan on movie_features fs  (cost=0.00..345.92 rows=11992 width=119) (actual time=0.007..1.069 rows=11992 loops=1)
+                                                                    Buffers: shared hit=226
+                          ->  Index Only Scan using movie_genres_pkey on movie_genres mg  (cost=0.29..347.21 rows=12195 width=8) (actual time=0.047..0.733 rows=12121 loops=1)
+                                Heap Fetches: 0
+                                Buffers: shared hit=41
+                    ->  Memoize  (cost=0.15..0.17 rows=1 width=14) (actual time=0.000..0.000 rows=1 loops=4085)
+                          Cache Key: mg.genre_id
+                          Cache Mode: logical
+                          Hits: 4065  Misses: 20  Evictions: 0  Overflows: 0  Memory Usage: 3kB
+                          Buffers: shared hit=40
+                          ->  Index Scan using genres_pkey on genres g  (cost=0.14..0.16 rows=1 width=14) (actual time=0.002..0.002 rows=1 loops=20)
+                                Index Cond: (genre_id = mg.genre_id)
+                                Buffers: shared hit=40
+Planning:
+  Buffers: shared hit=28
+Planning Time: 1.888 ms
+JIT:
+  Functions: 213
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 9.649 ms, Inlining 35.615 ms, Optimization 525.507 ms, Emission 415.152 ms, Total 985.923 ms
+Execution Time: 2165.126 ms

@@ -1,0 +1,66 @@
+[
+  {
+    "label": "similar_movies",
+    "wall_s": 0.216,
+    "plan_lines": 86,
+    "plan_head": [
+      "Limit  (cost=3427.42..3427.45 rows=10 width=94) (actual time=199.759..199.770 rows=10 loops=1)",
+      "  Buffers: shared hit=12725",
+      "  CTE target",
+      "    ->  Index Scan using movie_features_pk on movie_features  (cost=0.29..8.30 rows=1 width=119) (actual time=0.023..0.024 rows=1 loops=1)",
+      "          Index Cond: (movieid = 9863)",
+      "          Buffers: shared hit=3",
+      "  ->  Sort  (cost=3419.12..3420.38 rows=504 width=94) (actual time=199.758..199.767 rows=10 loops=1)",
+      "        Sort Key: (movie_similarity(t.movieid, m.movieid)) DESC, m.vote_count DESC NULLS LAST, m.movieid"
+    ]
+  },
+  {
+    "label": "recommend_content",
+    "wall_s": 1.663,
+    "plan_lines": 226,
+    "plan_head": [
+      "Limit  (cost=567288.71..567290.68 rows=10 width=266) (actual time=1573.593..1573.651 rows=10 loops=1)",
+      "  Buffers: shared hit=138018",
+      "  CTE pos",
+      "    ->  Limit  (cost=176.84..176.97 rows=50 width=12) (actual time=0.219..0.224 rows=50 loops=1)",
+      "          Buffers: shared hit=10",
+      "          ->  Sort  (cost=176.84..177.11 rows=109 width=12) (actual time=0.217..0.219 rows=50 loops=1)",
+      "                Sort Key: feedback_1.rated_at DESC",
+      "                Sort Method: top-N heapsort  Memory: 28kB"
+    ]
+  },
+  {
+    "label": "recommend_item_cf",
+    "wall_s": 0.559,
+    "plan_lines": 154,
+    "plan_head": [
+      "Limit  (cost=151257.15..151258.45 rows=10 width=162) (actual time=548.323..548.386 rows=10 loops=1)",
+      "  Buffers: shared hit=16846, temp read=5925 written=5925",
+      "  CTE pos",
+      "    ->  Limit  (cost=176.84..176.97 rows=50 width=12) (actual time=0.060..0.065 rows=50 loops=1)",
+      "          Buffers: shared hit=4",
+      "          ->  Sort  (cost=176.84..177.11 rows=109 width=12) (actual time=0.057..0.059 rows=50 loops=1)",
+      "                Sort Key: feedback_1.rated_at DESC",
+      "                Sort Method: top-N heapsort  Memory: 28kB"
+    ]
+  },
+  {
+    "label": "recommend_hybrid",
+    "wall_s": 2.17,
+    "plan_lines": 250,
+    "plan_head": [
+      "Limit  (cost=1610072.39..1610073.69 rows=10 width=162) (actual time=2151.249..2151.336 rows=10 loops=1)",
+      "  Buffers: shared hit=151125, temp read=5514 written=5514",
+      "  CTE pos",
+      "    ->  Limit  (cost=176.84..176.97 rows=50 width=12) (actual time=0.073..0.079 rows=50 loops=1)",
+      "          Buffers: shared hit=4",
+      "          ->  Sort  (cost=176.84..177.11 rows=109 width=12) (actual time=0.065..0.068 rows=50 loops=1)",
+      "                Sort Key: feedback_1.rated_at DESC",
+      "                Sort Method: top-N heapsort  Memory: 28kB"
+    ]
+  },
+  {
+    "item_similarity_pairs": 1055450,
+    "item_similarity_size": "90 MB"
+  }
+]

@@ -1,0 +1,255 @@
+{
+  "user_id": 32,
+  "username": "ml_2",
+  "test_items": [
+    {
+      "movieid": 4844,
+      "title": "Mad Max: Fury Road",
+      "release_year": 2015
+    },
+    {
+      "movieid": 6003,
+      "title": "Good Will Hunting",
+      "release_year": 1997
+    },
+    {
+      "movieid": 11127,
+      "title": "Warrior",
+      "release_year": 2011
+    }
+  ],
+  "liked_genres": [
+    {
+      "name": "Action",
+      "n": 4
+    },
+    {
+      "name": "Drama",
+      "n": 4
+    },
+    {
+      "name": "Thriller",
+      "n": 3
+    },
+    {
+      "name": "Adventure",
+      "n": 2
+    },
+    {
+      "name": "Comedy",
+      "n": 2
+    },
+    {
+      "name": "Mystery",
+      "n": 2
+    }
+  ],
+  "item_cf": [
+    {
+      "movieid": 2150,
+      "title": "Django Unchained",
+      "release_year": 2012,
+      "genres": "Drama, Western",
+      "score": "0.4407",
+      "cf_score": "0.2769",
+      "vote_count": 10099
+    },
+    {
+      "movieid": 4638,
+      "title": "Deadpool",
+      "release_year": 2016,
+      "genres": "Action, Adventure, Comedy",
+      "score": "0.4118",
+      "cf_score": "0.2140",
+      "vote_count": 10995
+    },
+    {
+      "movieid": 2570,
+      "title": "Fight Club",
+      "release_year": 1999,
+      "genres": "Drama",
+      "score": "0.4110",
+      "cf_score": "0.2986",
+      "vote_count": 9413
+    },
+    {
+      "movieid": 4844,
+      "title": "Mad Max: Fury Road",
+      "release_year": 2015,
+      "genres": "Action, Adventure, Science Fiction, Thriller",
+      "score": "0.4089",
+      "cf_score": "0.2192",
+      "vote_count": 9427
+    },
+    {
+      "movieid": 1341,
+      "title": "The Martian",
+      "release_year": 2015,
+      "genres": "Adventure, Drama, Science Fiction",
+      "score": "0.3984",
+      "cf_score": "0.2121",
+      "vote_count": 7268
+    },
+    {
+      "movieid": 985,
+      "title": "Guardians of the Galaxy",
+      "release_year": 2014,
+      "genres": "Action, Adventure, Science Fiction",
+      "score": "0.3975",
+      "cf_score": "0.2067",
+      "vote_count": 9742
+    },
+    {
+      "movieid": 962,
+      "title": "Avatar",
+      "release_year": 2009,
+      "genres": "Action, Adventure, Fantasy, Science Fiction",
+      "score": "0.3948",
+      "cf_score": "0.2209",
+      "vote_count": 11800
+    },
+    {
+      "movieid": 969,
+      "title": "Interstellar",
+      "release_year": 2014,
+      "genres": "Adventure, Drama, Science Fiction",
+      "score": "0.3931",
+      "cf_score": "0.1972",
+      "vote_count": 10867
+    },
+    {
+      "movieid": 1334,
+      "title": "Gone Girl",
+      "release_year": 2014,
+      "genres": "Drama, Mystery, Thriller",
+      "score": "0.3894",
+      "cf_score": "0.2104",
+      "vote_count": 5862
+    },
+    {
+      "movieid": 1893,
+      "title": "Batman Begins",
+      "release_year": 2005,
+      "genres": "Action, Crime, Drama",
+      "score": "0.3888",
+      "cf_score": "0.2455",
+      "vote_count": 7359
+    }
+  ],
+  "content": [
+    {
+      "movieid": 1017,
+      "title": "The Dark Knight Rises",
+      "release_year": 2012,
+      "genres": "Action, Crime, Drama, Thriller",
+      "score": "0.4250",
+      "cf_score": "0.2576",
+      "popularity_score": "0.9567",
+      "recency_score": "0.5333",
+      "vote_count": 9106
+    },
+    {
+      "movieid": 97,
+      "title": "The Dark Knight",
+      "release_year": 2008,
+      "genres": "Action, Crime, Drama, Thriller",
+      "score": "0.4175",
+      "cf_score": "0.2576",
+      "popularity_score": "0.9857",
+      "recency_score": "0.4000",
+      "vote_count": 12002
+    },
+    {
+      "movieid": 988,
+      "title": "Life of Pi",
+      "release_year": 2012,
+      "genres": "Action, Adventure, Drama",
+      "score": "0.4022",
+      "cf_score": "0.2386",
+      "popularity_score": "0.9094",
+      "recency_score": "0.5333",
+      "vote_count": 5797
+    },
+    {
+      "movieid": 4638,
+      "title": "Deadpool",
+      "release_year": 2016,
+      "genres": "Action, Adventure, Comedy",
+      "score": "0.4017",
+      "cf_score": "0.1996",
+      "popularity_score": "0.9765",
+      "recency_score": "0.6667",
+      "vote_count": 10995
+    },
+    {
+      "movieid": 969,
+      "title": "Interstellar",
+      "release_year": 2014,
+      "genres": "Adventure, Drama, Science Fiction",
+      "score": "0.3991",
+      "cf_score": "0.2058",
+      "popularity_score": "0.9753",
+      "recency_score": "0.6000",
+      "vote_count": 10867
+    },
+    {
+      "movieid": 1334,
+      "title": "Gone Girl",
+      "release_year": 2014,
+      "genres": "Drama, Mystery, Thriller",
+      "score": "0.3975",
+      "cf_score": "0.2220",
+      "popularity_score": "0.9105",
+      "recency_score": "0.6000",
+      "vote_count": 5862
+    },
+    {
+      "movieid": 4826,
+      "title": "The Wolf of Wall Street",
+      "release_year": 2013,
+      "genres": "Comedy, Crime, Drama",
+      "score": "0.3970",
+      "cf_score": "0.2226",
+      "popularity_score": "0.9225",
+      "recency_score": "0.5667",
+      "vote_count": 6571
+    },
+    {
+      "movieid": 8449,
+      "title": "San Andreas",
+      "release_year": 2015,
+      "genres": "Action, Drama, Thriller",
+      "score": "0.3968",
+      "cf_score": "0.2367",
+      "popularity_score": "0.8391",
+      "recency_score": "0.6333",
+      "vote_count": 2968
+    },
+    {
+      "movieid": 1344,
+      "title": "Jurassic World",
+      "release_year": 2015,
+      "genres": "Action, Adventure, Science Fiction, Thriller",
+      "score": "0.3951",
+      "cf_score": "0.2022",
+      "popularity_score": "0.9515",
+      "recency_score": "0.6333",
+      "vote_count": 8662
+    },
+    {
+      "movieid": 977,
+      "title": "Dawn of the Planet of the Apes",
+      "release_year": 2014,
+      "genres": "Action, Drama, Science Fiction, Thriller",
+      "score": "0.3942",
+      "cf_score": "0.2258",
+      "popularity_score": "0.8807",
+      "recency_score": "0.6000",
+      "vote_count": 4410
+    }
+  ],
+  "item_cf_hits": [
+    "Mad Max: Fury Road"
+  ],
+  "content_hits": []
+}

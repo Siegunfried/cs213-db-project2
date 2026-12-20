@@ -1,0 +1,25 @@
+loaded 550 movielens users with held-out likes
+using 60 users for tuning/ablation
+== tuning ==
+  alpha 0.0 {'users': 60, 'hit_rate_at_10': 0.15, 'ndcg_at_10': 0.0462, 'mrr_at_10': 0.0642}
+  alpha 0.25 {'users': 60, 'hit_rate_at_10': 0.15, 'ndcg_at_10': 0.0424, 'mrr_at_10': 0.048}
+  alpha 0.5 {'users': 60, 'hit_rate_at_10': 0.1333, 'ndcg_at_10': 0.0339, 'mrr_at_10': 0.0396}
+  alpha 0.75 {'users': 60, 'hit_rate_at_10': 0.0667, 'ndcg_at_10': 0.0248, 'mrr_at_10': 0.0403}
+  alpha 1.0 {'users': 60, 'hit_rate_at_10': 0.05, 'ndcg_at_10': 0.0229, 'mrr_at_10': 0.0389}
+  neg_w 0.0 {'users': 60, 'hit_rate_at_10': 0.2667, 'ndcg_at_10': 0.0722, 'mrr_at_10': 0.0975}
+  neg_w 0.4 {'users': 60, 'hit_rate_at_10': 0.2667, 'ndcg_at_10': 0.0755, 'mrr_at_10': 0.0939}
+  neg_w 0.8 {'users': 60, 'hit_rate_at_10': 0.2333, 'ndcg_at_10': 0.0613, 'mrr_at_10': 0.0783}
+  neg_w 1.2 {'users': 60, 'hit_rate_at_10': 0.15, 'ndcg_at_10': 0.0405, 'mrr_at_10': 0.0599}
+  pop_w 0.0 {'users': 60, 'hit_rate_at_10': 0.0333, 'ndcg_at_10': 0.0196, 'mrr_at_10': 0.0333}
+  pop_w 0.1 {'users': 60, 'hit_rate_at_10': 0.05, 'ndcg_at_10': 0.0223, 'mrr_at_10': 0.0361}
+  pop_w 0.2 {'users': 60, 'hit_rate_at_10': 0.05, 'ndcg_at_10': 0.0229, 'mrr_at_10': 0.0389}
+  pop_w 0.3 {'users': 60, 'hit_rate_at_10': 0.05, 'ndcg_at_10': 0.0265, 'mrr_at_10': 0.05}
+== ablation ==
+  ablation full {'users': 60, 'hit_rate_at_10': 0.05, 'ndcg_at_10': 0.0229, 'mrr_at_10': 0.0389}
+  ablation no_negative {'users': 60, 'hit_rate_at_10': 0.0667, 'ndcg_at_10': 0.0259, 'mrr_at_10': 0.0422}
+  ablation no_popularity {'users': 60, 'hit_rate_at_10': 0.0333, 'ndcg_at_10': 0.0181, 'mrr_at_10': 0.0333}
+  ablation no_recency {'users': 60, 'hit_rate_at_10': 0.1, 'ndcg_at_10': 0.0368, 'mrr_at_10': 0.0575}
+  ablation no_actor {'users': 60, 'hit_rate_at_10': 0.05, 'ndcg_at_10': 0.0224, 'mrr_at_10': 0.0375}
+  ablation no_director {'users': 60, 'hit_rate_at_10': 0.05, 'ndcg_at_10': 0.0216, 'mrr_at_10': 0.0333}
+  ablation no_country {'users': 60, 'hit_rate_at_10': 0.0667, 'ndcg_at_10': 0.0254, 'mrr_at_10': 0.0417}
+  ablation no_year {'users': 60, 'hit_rate_at_10': 0.05, 'ndcg_at_10': 0.022, 'mrr_at_10': 0.0375}

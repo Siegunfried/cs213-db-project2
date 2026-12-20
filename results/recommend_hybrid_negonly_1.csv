@@ -1,0 +1,11 @@
+movieid,title,release_year,genres,score,cf_score,vote_count
+4638,Deadpool,2016,"Action, Adventure, Comedy",0.2354,-0.0380,10995
+969,Interstellar,2014,"Adventure, Drama, Science Fiction",0.2341,-0.0300,10867
+8560,Suicide Squad,2016,"Action, Adventure, Crime, Fantasy, Science Fiction",0.2316,-0.0318,7458
+7640,Batman v Superman: Dawn of Justice,2016,"Action, Adventure, Fantasy",0.2310,-0.0307,7004
+2243,Inside Out,2015,"Animation, Comedy, Drama, Family",0.2289,-0.0270,6560
+1341,The Martian,2015,"Adventure, Drama, Science Fiction",0.2284,-0.0308,7268
+1321,The Avengers,2012,"Action, Adventure, Science Fiction",0.2261,-0.0343,11776
+8954,X-Men: Apocalypse,2016,Science Fiction,0.2253,-0.0270,4721
+4826,The Wolf of Wall Street,2013,"Comedy, Crime, Drama",0.2250,-0.0231,6571
+1343,Minions,2015,"Adventure, Animation, Comedy, Family",0.2249,-0.0219,4571

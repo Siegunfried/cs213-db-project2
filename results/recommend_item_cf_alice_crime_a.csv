@@ -1,0 +1,11 @@
+movieid,title,release_year,genres,score,cf_score,vote_count
+1037,Inception,2010,"Action, Adventure, Mystery, Science Fiction, Thriller",0.3349,0.1260,13752
+2267,The Imitation Game,2014,"Drama, History, Thriller, War",0.3190,0.1106,5723
+1322,The Hunger Games,2012,"Adventure, Fantasy, Science Fiction",0.3135,0.0972,9455
+4844,Mad Max: Fury Road,2015,"Action, Adventure, Science Fiction, Thriller",0.3131,0.0823,9427
+4638,Deadpool,2016,"Action, Adventure, Comedy",0.3099,0.0684,10995
+985,Guardians of the Galaxy,2014,"Action, Adventure, Science Fiction",0.3091,0.0805,9742
+1295,Iron Man,2008,"Action, Adventure, Science Fiction",0.3089,0.1119,8776
+1893,Batman Begins,2005,"Action, Crime, Drama",0.3086,0.1310,7359
+962,Avatar,2009,"Action, Adventure, Fantasy, Science Fiction",0.3077,0.0965,11800
+969,Interstellar,2014,"Adventure, Drama, Science Fiction",0.3066,0.0736,10867

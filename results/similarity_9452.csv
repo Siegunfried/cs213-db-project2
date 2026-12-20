@@ -1,0 +1,11 @@
+movieid,title,release_year,vote_count,genres,similarity
+9678,8MM,1999,474,"Crime, Mystery, Thriller",0.5867
+9928,Domestic Disturbance,2001,113,"Crime, Mystery, Thriller",0.5800
+8025,Insomnia,2002,1148,"Crime, Mystery, Thriller",0.5767
+10637,Awake,2007,395,"Crime, Mystery, Thriller",0.5600
+1727,88 Minutes,2007,313,"Crime, Mystery, Thriller",0.5600
+10913,Don McKay,2009,21,"Crime, Mystery, Thriller",0.5533
+10282,Mindhunters,2004,333,"Crime, Mystery, Thriller",0.5325
+1891,Basic Instinct 2,2006,180,"Crime, Mystery, Thriller",0.5133
+2194,Eastern Promises,2007,848,"Crime, Mystery, Thriller",0.5100
+10674,Transsiberian,2008,195,"Crime, Mystery, Thriller",0.5067

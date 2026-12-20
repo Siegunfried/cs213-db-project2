@@ -1,0 +1,563 @@
+{
+  "new_movie_quality": {
+    "with_desc": 2790,
+    "with_genre": 2790,
+    "chinese_since_2018": 192,
+    "total": 2790,
+    "pct_with_desc": 100.0,
+    "pct_with_genre": 100.0
+  },
+  "table_counts": {
+    "alt_titles": 3721,
+    "countries": 189,
+    "credits": 70018,
+    "feedback": 40671,
+    "feedback_test": 1722,
+    "genres": 60,
+    "movie_countries": 12952,
+    "movie_genres": 12195,
+    "movies": 11992,
+    "movies_new": 2790,
+    "movies_tmdb": 2582,
+    "movies_wikidata": 208,
+    "people": 29097,
+    "users": 580
+  },
+  "similarity_examples": {
+    "9863": {
+      "label": "Spirited Away (2001)",
+      "top3": [
+        {
+          "movieid": 10226,
+          "title": "Howl's Moving Castle",
+          "release_year": 2004,
+          "vote_count": 1991,
+          "genres": "Adventure, Animation, Fantasy",
+          "similarity": "0.6632"
+        },
+        {
+          "movieid": 9535,
+          "title": "Princess Mononoke",
+          "release_year": 1997,
+          "vote_count": 1983,
+          "genres": "Adventure, Animation, Fantasy",
+          "similarity": "0.6242"
+        },
+        {
+          "movieid": 10077,
+          "title": "Return to Never Land",
+          "release_year": 2002,
+          "vote_count": 290,
+          "genres": "Adventure, Animation, Family, Fantasy",
+          "similarity": "0.5467"
+        }
+      ]
+    },
+    "9452": {
+      "label": "Se7en (1995)",
+      "top3": [
+        {
+          "movieid": 9678,
+          "title": "8MM",
+          "release_year": 1999,
+          "vote_count": 474,
+          "genres": "Crime, Mystery, Thriller",
+          "similarity": "0.5867"
+        },
+        {
+          "movieid": 9928,
+          "title": "Domestic Disturbance",
+          "release_year": 2001,
+          "vote_count": 113,
+          "genres": "Crime, Mystery, Thriller",
+          "similarity": "0.5800"
+        },
+        {
+          "movieid": 8025,
+          "title": "Insomnia",
+          "release_year": 2002,
+          "vote_count": 1148,
+          "genres": "Crime, Mystery, Thriller",
+          "similarity": "0.5767"
+        }
+      ]
+    },
+    "11810": {
+      "label": "Shadow (2018)",
+      "top3": [
+        {
+          "movieid": 11880,
+          "title": "Cliff Walkers",
+          "release_year": 2021,
+          "vote_count": null,
+          "genres": "Action, Drama, Thriller",
+          "similarity": "0.5900"
+        },
+        {
+          "movieid": 11759,
+          "title": "Race",
+          "release_year": 2016,
+          "vote_count": 478,
+          "genres": "Action, Drama",
+          "similarity": "0.5433"
+        },
+        {
+          "movieid": 11749,
+          "title": "Kickboxer: Vengeance",
+          "release_year": 2016,
+          "vote_count": 99,
+          "genres": "Action, Drama",
+          "similarity": "0.5433"
+        }
+      ]
+    },
+    "11932": {
+      "label": "The Wandering Earth 2 (2023)",
+      "top3": [
+        {
+          "movieid": 8954,
+          "title": "X-Men: Apocalypse",
+          "release_year": 2016,
+          "vote_count": 4721,
+          "genres": "Science Fiction",
+          "similarity": "0.3017"
+        },
+        {
+          "movieid": 11714,
+          "title": "Queen Crab",
+          "release_year": 2015,
+          "vote_count": 3,
+          "genres": "Science Fiction",
+          "similarity": "0.2983"
+        },
+        {
+          "movieid": 11565,
+          "title": "Mutant World",
+          "release_year": 2014,
+          "vote_count": 9,
+          "genres": "Science Fiction",
+          "similarity": "0.2950"
+        }
+      ]
+    }
+  },
+  "recommendation_examples": {
+    "alice_crime_a": {
+      "user_id": 1,
+      "top3": [
+        {
+          "movieid": 1344,
+          "title": "Jurassic World",
+          "release_year": 2015,
+          "genres": "Action, Adventure, Science Fiction, Thriller",
+          "score": "0.4573",
+          "cf_score": "0.2910",
+          "popularity_score": "0.9515",
+          "recency_score": "0.6333",
+          "vote_count": 8662
+        },
+        {
+          "movieid": 4844,
+          "title": "Mad Max: Fury Road",
+          "release_year": 2015,
+          "genres": "Action, Adventure, Science Fiction, Thriller",
+          "score": "0.4446",
+          "cf_score": "0.2703",
+          "popularity_score": "0.9604",
+          "recency_score": "0.6333",
+          "vote_count": 9427
+        },
+        {
+          "movieid": 8596,
+          "title": "Terminator Genisys",
+          "release_year": 2015,
+          "genres": "Action, Adventure, Science Fiction, Thriller",
+          "score": "0.4391",
+          "cf_score": "0.2910",
+          "popularity_score": "0.8603",
+          "recency_score": "0.6333",
+          "vote_count": 3631
+        }
+      ],
+      "liked_genres": [
+        {
+          "name": "Thriller",
+          "n": 10
+        },
+        {
+          "name": "Action",
+          "n": 9
+        },
+        {
+          "name": "Adventure",
+          "n": 7
+        },
+        {
+          "name": "Crime",
+          "n": 4
+        },
+        {
+          "name": "Science Fiction",
+          "n": 4
+        }
+      ]
+    },
+    "bob_scifi_a": {
+      "user_id": 3,
+      "top3": [
+        {
+          "movieid": 1344,
+          "title": "Jurassic World",
+          "release_year": 2015,
+          "genres": "Action, Adventure, Science Fiction, Thriller",
+          "score": "0.3981",
+          "cf_score": "0.2064",
+          "popularity_score": "0.9515",
+          "recency_score": "0.6333",
+          "vote_count": 8662
+        },
+        {
+          "movieid": 4844,
+          "title": "Mad Max: Fury Road",
+          "release_year": 2015,
+          "genres": "Action, Adventure, Science Fiction, Thriller",
+          "score": "0.3925",
+          "cf_score": "0.1958",
+          "popularity_score": "0.9604",
+          "recency_score": "0.6333",
+          "vote_count": 9427
+        },
+        {
+          "movieid": 8560,
+          "title": "Suicide Squad",
+          "release_year": 2016,
+          "genres": "Action, Adventure, Crime, Fantasy, Science Fiction",
+          "score": "0.3856",
+          "cf_score": "0.1883",
+          "popularity_score": "0.9358",
+          "recency_score": "0.6667",
+          "vote_count": 7458
+        }
+      ],
+      "liked_genres": [
+        {
+          "name": "Action",
+          "n": 7
+        },
+        {
+          "name": "Adventure",
+          "n": 5
+        },
+        {
+          "name": "Comedy",
+          "n": 4
+        },
+        {
+          "name": "Thriller",
+          "n": 4
+        },
+        {
+          "name": "Animation",
+          "n": 3
+        }
+      ]
+    },
+    "erin_animation_a": {
+      "user_id": 9,
+      "top3": [
+        {
+          "movieid": 11441,
+          "title": "How to Train Your Dragon 2",
+          "release_year": 2014,
+          "genres": "Action, Adventure, Animation, Comedy, Family, Fantasy",
+          "score": "0.4299",
+          "cf_score": "0.2873",
+          "popularity_score": "0.8439",
+          "recency_score": "0.6000",
+          "vote_count": 3106
+        },
+        {
+          "movieid": 1320,
+          "title": "Brave",
+          "release_year": 2012,
+          "genres": "Action, Adventure, Animation, Comedy, Family, Fantasy",
+          "score": "0.4289",
+          "cf_score": "0.2833",
+          "popularity_score": "0.8860",
+          "recency_score": "0.5333",
+          "vote_count": 4641
+        },
+        {
+          "movieid": 7659,
+          "title": "Big Hero 6",
+          "release_year": 2014,
+          "genres": "Action, Adventure, Animation, Comedy, Family",
+          "score": "0.4267",
+          "cf_score": "0.2623",
+          "popularity_score": "0.9153",
+          "recency_score": "0.6000",
+          "vote_count": 6135
+        }
+      ],
+      "liked_genres": [
+        {
+          "name": "Adventure",
+          "n": 9
+        },
+        {
+          "name": "Action",
+          "n": 6
+        },
+        {
+          "name": "Animation",
+          "n": 6
+        },
+        {
+          "name": "Fantasy",
+          "n": 6
+        },
+        {
+          "name": "Comedy",
+          "n": 5
+        }
+      ]
+    },
+    "cold_1": {
+      "user_id": 25,
+      "top3": [
+        {
+          "movieid": 4638,
+          "title": "Deadpool",
+          "release_year": 2016,
+          "genres": "Action, Adventure, Comedy",
+          "score": "0.2620",
+          "cf_score": "0.0000",
+          "popularity_score": "0.9765",
+          "recency_score": "0.6667",
+          "vote_count": 10995
+        },
+        {
+          "movieid": 4844,
+          "title": "Mad Max: Fury Road",
+          "release_year": 2015,
+          "genres": "Action, Adventure, Science Fiction, Thriller",
+          "score": "0.2554",
+          "cf_score": "0.0000",
+          "popularity_score": "0.9604",
+          "recency_score": "0.6333",
+          "vote_count": 9427
+        },
+        {
+          "movieid": 969,
+          "title": "Interstellar",
+          "release_year": 2014,
+          "genres": "Adventure, Drama, Science Fiction",
+          "score": "0.2551",
+          "cf_score": "0.0000",
+          "popularity_score": "0.9753",
+          "recency_score": "0.6000",
+          "vote_count": 10867
+        }
+      ],
+      "liked_genres": []
+    },
+    "negonly_1": {
+      "user_id": 28,
+      "top3": [
+        {
+          "movieid": 4638,
+          "title": "Deadpool",
+          "release_year": 2016,
+          "genres": "Action, Adventure, Comedy",
+          "score": "0.2226",
+          "cf_score": "-0.0562",
+          "popularity_score": "0.9765",
+          "recency_score": "0.6667",
+          "vote_count": 10995
+        },
+        {
+          "movieid": 969,
+          "title": "Interstellar",
+          "release_year": 2014,
+          "genres": "Adventure, Drama, Science Fiction",
+          "score": "0.2201",
+          "cf_score": "-0.0500",
+          "popularity_score": "0.9753",
+          "recency_score": "0.6000",
+          "vote_count": 10867
+        },
+        {
+          "movieid": 2150,
+          "title": "Django Unchained",
+          "release_year": 2012,
+          "genres": "Drama, Western",
+          "score": "0.2173",
+          "cf_score": "-0.0423",
+          "popularity_score": "0.9676",
+          "recency_score": "0.5333",
+          "vote_count": 10099
+        }
+      ],
+      "liked_genres": []
+    }
+  },
+  "evaluation": {
+    "users_evaluated": 24,
+    "test_likes": 72,
+    "methods": {
+      "content": {
+        "users_evaluated": 24,
+        "test_likes": 72,
+        "hit_rate_at_10": 0.0,
+        "precision_at_10": 0.0,
+        "recall_at_10": 0.0,
+        "ndcg_at_10": 0.0,
+        "hit_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "ndcg_ci95": [
+          0.0,
+          0.0
+        ],
+        "catalog_coverage_at_10": 0.0089,
+        "distinct_recommended_movies": 107
+      },
+      "item_cf": {
+        "users_evaluated": 24,
+        "test_likes": 72,
+        "hit_rate_at_10": 0.2083,
+        "precision_at_10": 0.0333,
+        "recall_at_10": 0.1111,
+        "ndcg_at_10": 0.105,
+        "hit_rate_ci95": [
+          0.0417,
+          0.375
+        ],
+        "ndcg_ci95": [
+          0.0257,
+          0.2052
+        ],
+        "catalog_coverage_at_10": 0.006,
+        "distinct_recommended_movies": 72
+      },
+      "hybrid": {
+        "users_evaluated": 24,
+        "test_likes": 72,
+        "hit_rate_at_10": 0.0417,
+        "precision_at_10": 0.0083,
+        "recall_at_10": 0.0278,
+        "ndcg_at_10": 0.0254,
+        "hit_rate_ci95": [
+          0.0,
+          0.125
+        ],
+        "ndcg_ci95": [
+          0.0,
+          0.0763
+        ],
+        "catalog_coverage_at_10": 0.0062,
+        "distinct_recommended_movies": 74
+      },
+      "popular": {
+        "users_evaluated": 24,
+        "test_likes": 72,
+        "hit_rate_at_10": 0.0,
+        "precision_at_10": 0.0,
+        "recall_at_10": 0.0,
+        "ndcg_at_10": 0.0,
+        "hit_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "ndcg_ci95": [
+          0.0,
+          0.0
+        ],
+        "catalog_coverage_at_10": 0.0008,
+        "distinct_recommended_movies": 10
+      }
+    },
+    "hit_rate_at_10": 0.0,
+    "precision_at_10": 0.0,
+    "recall_at_10": 0.0,
+    "ndcg_at_10": 0.0,
+    "hit_rate_ci95": [
+      0.0,
+      0.0
+    ],
+    "ndcg_ci95": [
+      0.0,
+      0.0
+    ],
+    "catalog_coverage_at_10": 0.0089,
+    "distinct_recommended_movies": 107,
+    "baseline_hit_rate_at_10": 0.0,
+    "baseline_ndcg_at_10": 0.0
+  },
+  "evaluation_examples": {
+    "best": {
+      "username": "alice_crime_a",
+      "user_id": 1,
+      "test_count": 3,
+      "content_hits": 0,
+      "content_hit_rate": 0.0,
+      "content_precision": 0.0,
+      "content_recall": 0.0,
+      "content_ndcg": 0.0,
+      "content_ids": "1344|4844|8596|8217|1016|8219|7890|8953|7916|8664",
+      "item_cf_hits": 0,
+      "item_cf_hit_rate": 0.0,
+      "item_cf_precision": 0.0,
+      "item_cf_recall": 0.0,
+      "item_cf_ndcg": 0.0,
+      "item_cf_ids": "1037|2267|1322|4844|4638|985|1295|1893|962|969",
+      "hybrid_hits": 0,
+      "hybrid_hit_rate": 0.0,
+      "hybrid_precision": 0.0,
+      "hybrid_recall": 0.0,
+      "hybrid_ndcg": 0.0,
+      "hybrid_ids": "4844|1037|1016|8217|985|1344|1295|1276|1337|962",
+      "popular_hits": 0,
+      "popular_hit_rate": 0.0,
+      "popular_precision": 0.0,
+      "popular_recall": 0.0,
+      "popular_ndcg": 0.0,
+      "popular_ids": "1037|97|962|1321|4638|969|2150|985|1322|4844",
+      "test_ids": "10207|11241|11742"
+    },
+    "worst": {
+      "username": "alice_crime_a",
+      "user_id": 1,
+      "test_count": 3,
+      "content_hits": 0,
+      "content_hit_rate": 0.0,
+      "content_precision": 0.0,
+      "content_recall": 0.0,
+      "content_ndcg": 0.0,
+      "content_ids": "1344|4844|8596|8217|1016|8219|7890|8953|7916|8664",
+      "item_cf_hits": 0,
+      "item_cf_hit_rate": 0.0,
+      "item_cf_precision": 0.0,
+      "item_cf_recall": 0.0,
+      "item_cf_ndcg": 0.0,
+      "item_cf_ids": "1037|2267|1322|4844|4638|985|1295|1893|962|969",
+      "hybrid_hits": 0,
+      "hybrid_hit_rate": 0.0,
+      "hybrid_precision": 0.0,
+      "hybrid_recall": 0.0,
+      "hybrid_ndcg": 0.0,
+      "hybrid_ids": "4844|1037|1016|8217|985|1344|1295|1276|1337|962",
+      "popular_hits": 0,
+      "popular_hit_rate": 0.0,
+      "popular_precision": 0.0,
+      "popular_recall": 0.0,
+      "popular_ndcg": 0.0,
+      "popular_ids": "1037|97|962|1321|4638|969|2150|985|1322|4844",
+      "test_ids": "10207|11241|11742"
+    }
+  },
+  "foreign_keys": 14,
+  "check_constraints": 67,
+  "duplicate_title_year_groups": 0
+}

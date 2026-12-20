@@ -1,0 +1,11 @@
+movieid,title,release_year,genres,score,cf_score,vote_count
+4638,Deadpool,2016,"Action, Adventure, Comedy",0.3710,0.1557,10995
+1320,Brave,2012,"Action, Adventure, Animation, Comedy, Family, Fantasy",0.3627,0.1887,4641
+1339,The Lego Movie,2014,"Adventure, Animation, Comedy, Family, Fantasy",0.3550,0.1807,3070
+985,Guardians of the Galaxy,2014,"Action, Adventure, Science Fiction",0.3518,0.1414,9742
+7659,Big Hero 6,2014,"Action, Adventure, Animation, Comedy, Family",0.3472,0.1487,6135
+8952,Wreck-It Ralph,2012,"Adventure, Animation, Comedy, Family",0.3458,0.1651,4570
+7984,How to Train Your Dragon,2010,"Adventure, Animation, Family, Fantasy",0.3457,0.1769,4227
+7807,Up,2009,"Adventure, Animation, Comedy, Family",0.3448,0.1657,6870
+962,Avatar,2009,"Action, Adventure, Fantasy, Science Fiction",0.3435,0.1477,11800
+10695,Kung Fu Panda,2008,"Adventure, Animation, Comedy, Family",0.3433,0.1919,3145

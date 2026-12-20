@@ -1,0 +1,11 @@
+movieid,title,release_year,genres,score,cf_score,vote_count
+4844,Mad Max: Fury Road,2015,"Action, Adventure, Science Fiction, Thriller",0.3425,0.1244,9427
+4638,Deadpool,2016,"Action, Adventure, Comedy",0.3396,0.1110,10995
+971,Iron Man 3,2013,"Action, Adventure, Science Fiction",0.3365,0.1274,8806
+1337,Captain America: Civil War,2016,"Action, Adventure, Science Fiction",0.3354,0.1175,7241
+985,Guardians of the Galaxy,2014,"Action, Adventure, Science Fiction",0.3334,0.1152,9742
+962,Avatar,2009,"Action, Adventure, Fantasy, Science Fiction",0.3323,0.1317,11800
+974,X-Men: Days of Future Past,2014,"Action, Adventure, Fantasy, Science Fiction",0.3311,0.1263,6032
+1345,Avengers: Age of Ultron,2015,"Action, Adventure, Science Fiction",0.3309,0.1178,6767
+7597,Ant-Man,2015,"Action, Adventure, Science Fiction",0.3303,0.1212,5880
+1344,Jurassic World,2015,"Action, Adventure, Science Fiction, Thriller",0.3302,0.1094,8662

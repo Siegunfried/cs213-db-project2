@@ -1,0 +1,8 @@
+psycopg2-binary>=2.9.9
+requests>=2.31
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+markdown>=3.5
+beautifulsoup4>=4.12
+PyMuPDF>=1.24

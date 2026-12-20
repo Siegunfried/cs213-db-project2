@@ -1,0 +1,11 @@
+movieid,title,release_year,genres,score,cf_score,vote_count
+4638,Deadpool,2016,"Action, Adventure, Comedy",0.3316,0.0995,10995
+985,Guardians of the Galaxy,2014,"Action, Adventure, Science Fiction",0.3232,0.1006,9742
+962,Avatar,2009,"Action, Adventure, Fantasy, Science Fiction",0.3037,0.0908,11800
+2243,Inside Out,2015,"Animation, Comedy, Drama, Family",0.3036,0.0797,6560
+1037,Inception,2010,"Action, Adventure, Mystery, Science Fiction, Thriller",0.3033,0.0808,13752
+975,Captain America: The Winter Soldier,2014,"Action, Adventure, Science Fiction",0.3015,0.0854,5764
+10695,Kung Fu Panda,2008,"Adventure, Animation, Comedy, Family",0.2983,0.1275,3145
+4844,Mad Max: Fury Road,2015,"Action, Adventure, Science Fiction, Thriller",0.2977,0.0604,9427
+5373,Sherlock Holmes,2009,"Action, Adventure, Crime, Mystery",0.2970,0.1028,5766
+1320,Brave,2012,"Action, Adventure, Animation, Comedy, Family, Fantasy",0.2964,0.0941,4641

@@ -1,0 +1,11 @@
+movieid,title,release_year,vote_count,genres,similarity
+8954,X-Men: Apocalypse,2016,4721,Science Fiction,0.3017
+11714,Queen Crab,2015,3,Science Fiction,0.2983
+11565,Mutant World,2014,9,Science Fiction,0.2950
+11980,Resurrection,2025,,"Detective, Science Fiction",0.2933
+11837,Crazy Alien,2019,,"Comedy, Science Fiction",0.2867
+11076,The Divide,2011,197,Science Fiction,0.2850
+8191,Skyline,2010,507,Science Fiction,0.2817
+8514,Space Battleship Yamato,2010,59,Science Fiction,0.2817
+2148,District 9,2009,3382,Science Fiction,0.2783
+11903,Little Canned Men,2021,,"Comedy, Literary Fairy Tale, Science Fiction",0.2558

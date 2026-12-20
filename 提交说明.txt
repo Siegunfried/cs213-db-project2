@@ -1,0 +1,13 @@
+CS213 Project 2 提交内容
+
+必交：report.pdf
+
+支持文件：README.md、ai_disclosure.md、requirements.txt、reproduce.sh、schema.sql、queries.sql、全部 .py 源码、erd.md/erd.png、report_final_filled.md/report_final.md、report.css、data/、results/、figures/。
+
+GitHub 仓库：https://github.com/Siegunfried/cs213-db-project2
+
+说明：
+- report.pdf 是最终中文报告（17 页）；report_final_filled.md 是其 Markdown 源文件。
+- data/raw/tmdb 未放入（44MB 原始 TMDb 数据）；data/tmdb_backfill.csv 已包含，backfill_tmdb.py --build 可重新下载。
+- data/raw/movielens/ml-latest-small 已包含，用于复现 MovieLens 导入。
+- 按题目要求不要压缩成一个压缩包；请分别上传 report.pdf 和必要的支撑文件。

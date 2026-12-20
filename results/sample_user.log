@@ -1,0 +1,53 @@
+{
+  "user_id": 32,
+  "username": "ml_2",
+  "test_items": [
+    {
+      "movieid": 4844,
+      "title": "Mad Max: Fury Road",
+      "release_year": 2015
+    },
+    {
+      "movieid": 6003,
+      "title": "Good Will Hunting",
+      "release_year": 1997
+    },
+    {
+      "movieid": 11127,
+      "title": "Warrior",
+      "release_year": 2011
+    }
+  ],
+  "liked_genres": [
+    {
+      "name": "Action",
+      "n": 4
+    },
+    {
+      "name": "Drama",
+      "n": 4
+    },
+    {
+      "name": "Thriller",
+      "n": 3
+    },
+    {
+      "name": "Adventure",
+      "n": 2
+    },
+    {
+      "name": "Comedy",
+      "n": 2
+    },
+    {
+      "name": "Mystery",
+      "n": 2
+    }
+  ],
+  "item_cf_hits": [
+    "Mad Max: Fury Road"
+  ],
+  "content_hits": []
+}
+Item-CF top5: [('Django Unchained', Decimal('0.4407')), ('Deadpool', Decimal('0.4118')), ('Fight Club', Decimal('0.4110')), ('Mad Max: Fury Road', Decimal('0.4089')), ('The Martian', Decimal('0.3984'))]
+Content top5: [('The Dark Knight Rises', Decimal('0.4250')), ('The Dark Knight', Decimal('0.4175')), ('Life of Pi', Decimal('0.4022')), ('Deadpool', Decimal('0.4017')), ('Interstellar', Decimal('0.3991'))]

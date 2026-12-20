@@ -1,0 +1,116 @@
+{
+  "user_id": 28,
+  "liked_genres": [],
+  "recommendations": [
+    {
+      "movieid": 4638,
+      "title": "Deadpool",
+      "release_year": 2016,
+      "genres": "Action, Adventure, Comedy",
+      "score": "0.2226",
+      "cf_score": "-0.0562",
+      "popularity_score": "0.9765",
+      "recency_score": "0.6667",
+      "vote_count": 10995
+    },
+    {
+      "movieid": 969,
+      "title": "Interstellar",
+      "release_year": 2014,
+      "genres": "Adventure, Drama, Science Fiction",
+      "score": "0.2201",
+      "cf_score": "-0.0500",
+      "popularity_score": "0.9753",
+      "recency_score": "0.6000",
+      "vote_count": 10867
+    },
+    {
+      "movieid": 2150,
+      "title": "Django Unchained",
+      "release_year": 2012,
+      "genres": "Drama, Western",
+      "score": "0.2173",
+      "cf_score": "-0.0423",
+      "popularity_score": "0.9676",
+      "recency_score": "0.5333",
+      "vote_count": 10099
+    },
+    {
+      "movieid": 2243,
+      "title": "Inside Out",
+      "release_year": 2015,
+      "genres": "Animation, Comedy, Drama, Family",
+      "score": "0.2171",
+      "cf_score": "-0.0439",
+      "popularity_score": "0.9223",
+      "recency_score": "0.6333",
+      "vote_count": 6560
+    },
+    {
+      "movieid": 1341,
+      "title": "The Martian",
+      "release_year": 2015,
+      "genres": "Adventure, Drama, Science Fiction",
+      "score": "0.2156",
+      "cf_score": "-0.0491",
+      "popularity_score": "0.9331",
+      "recency_score": "0.6333",
+      "vote_count": 7268
+    },
+    {
+      "movieid": 4662,
+      "title": "Ex Machina",
+      "release_year": 2015,
+      "genres": "Drama, Science Fiction",
+      "score": "0.2133",
+      "cf_score": "-0.0395",
+      "popularity_score": "0.8882",
+      "recency_score": "0.6333",
+      "vote_count": 4737
+    },
+    {
+      "movieid": 4633,
+      "title": "Spectre",
+      "release_year": 2015,
+      "genres": "Action, Adventure, Crime",
+      "score": "0.2110",
+      "cf_score": "-0.0410",
+      "popularity_score": "0.8820",
+      "recency_score": "0.6333",
+      "vote_count": 4466
+    },
+    {
+      "movieid": 8802,
+      "title": "The Secret Life of Pets",
+      "release_year": 2016,
+      "genres": "Animation, Family",
+      "score": "0.2104",
+      "cf_score": "-0.0390",
+      "popularity_score": "0.8553",
+      "recency_score": "0.6667",
+      "vote_count": 3462
+    },
+    {
+      "movieid": 4648,
+      "title": "The Theory of Everything",
+      "release_year": 2014,
+      "genres": "Drama, Romance",
+      "score": "0.2098",
+      "cf_score": "-0.0291",
+      "popularity_score": "0.8506",
+      "recency_score": "0.6000",
+      "vote_count": 3311
+    },
+    {
+      "movieid": 1343,
+      "title": "Minions",
+      "release_year": 2015,
+      "genres": "Adventure, Animation, Comedy, Family",
+      "score": "0.2095",
+      "cf_score": "-0.0439",
+      "popularity_score": "0.8844",
+      "recency_score": "0.6333",
+      "vote_count": 4571
+    }
+  ]
+}

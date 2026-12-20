@@ -1,0 +1,31 @@
+username,display_name,country_code,is_synthetic
+alice_crime_a,Alice Chen A,hk,True
+alice_crime_b,Alice Chen B,hk,True
+bob_scifi_a,Bob Li A,us,True
+bob_scifi_b,Bob Li B,us,True
+carol_drama_a,Carol Wang A,cn,True
+carol_drama_b,Carol Wang B,cn,True
+dave_comedy_a,Dave Zhang A,cn,True
+dave_comedy_b,Dave Zhang B,cn,True
+erin_animation_a,Erin Liu A,tw,True
+erin_animation_b,Erin Liu B,tw,True
+frank_history_a,Frank Wu A,cn,True
+frank_history_b,Frank Wu B,cn,True
+grace_horror_a,Grace Zhou A,us,True
+grace_horror_b,Grace Zhou B,us,True
+heidi_romance_a,Heidi Sun A,cn,True
+heidi_romance_b,Heidi Sun B,cn,True
+ivan_action_a,Ivan Xu A,hk,True
+ivan_action_b,Ivan Xu B,hk,True
+judy_doc_a,Judy Gao A,cn,True
+judy_doc_b,Judy Gao B,cn,True
+kevin_fantasy_a,Kevin Ma A,us,True
+kevin_fantasy_b,Kevin Ma B,us,True
+linda_music_a,Linda He A,cn,True
+linda_music_b,Linda He B,cn,True
+cold_1,Nora Cold,,True
+cold_2,Oscar New,,True
+cold_3,Priya Fresh,,True
+negonly_1,Quinn Critical,,True
+negonly_2,Rita Skeptic,,True
+negonly_3,Sam Hater,,True

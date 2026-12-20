@@ -1,0 +1,11 @@
+movieid,title,release_year,vote_count,genres,similarity
+11880,Cliff Walkers,2021,,"Action, Drama, Thriller",0.5900
+11759,Race,2016,478,"Action, Drama",0.5433
+11749,Kickboxer: Vengeance,2016,99,"Action, Drama",0.5433
+11783,Fight Valley,2016,8,"Action, Drama",0.5433
+11664,Southpaw,2015,2067,"Action, Drama",0.5400
+11706,Heroes of Dirt,2015,0,"Action, Drama",0.5400
+11572,Queen of the Mountains,2014,0,"Action, Drama",0.5367
+10443,Curse of the Golden Flower,2006,203,"Action, Drama, Fantasy",0.5350
+11336,Rush,2013,2277,"Action, Drama",0.5333
+11398,Green Street Hooligans: Underground,2013,33,"Action, Drama",0.5333

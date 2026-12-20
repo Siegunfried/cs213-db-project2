@@ -1,0 +1,505 @@
+username,movieid,title,sentiment,is_test
+alice_crime_a,9452,Se7en,1,False
+alice_crime_a,10105,Kill Bill: Vol. 1,1,False
+alice_crime_a,10438,V for Vendetta,1,False
+alice_crime_a,10207,Kill Bill: Vol. 2,1,True
+alice_crime_a,11124,Sherlock Holmes: A Game of Shadows,1,False
+alice_crime_a,11628,Insurgent,1,False
+alice_crime_a,10111,The Matrix Reloaded,1,False
+alice_crime_a,11095,In Time,1,False
+alice_crime_a,11742,Now You See Me 2,1,True
+alice_crime_a,10112,The Matrix Revolutions,1,False
+alice_crime_a,11358,The Conjuring,1,False
+alice_crime_a,10706,Quantum of Solace,1,False
+alice_crime_a,11217,The Expendables 2,1,False
+alice_crime_a,11241,Taken 2,1,True
+alice_crime_a,10574,Fantastic 4: Rise of the Silver Surfer,1,False
+alice_crime_a,10846,Zombieland,-1,False
+alice_crime_a,11317,Hansel & Gretel: Witch Hunters,-1,False
+alice_crime_a,11375,The Purge,-1,False
+alice_crime_a,10214,Shaun of the Dead,-1,False
+alice_crime_a,11191,The Cabin in the Woods,-1,False
+alice_crime_b,11375,The Purge,1,False
+alice_crime_b,11107,Horrible Bosses,1,False
+alice_crime_b,11476,Non-Stop,1,False
+alice_crime_b,11191,The Cabin in the Woods,1,True
+alice_crime_b,10676,Cloverfield,1,False
+alice_crime_b,11315,Kick-Ass 2,1,False
+alice_crime_b,10586,Hot Fuzz,1,False
+alice_crime_b,10107,Terminator 3: Rise of the Machines,1,False
+alice_crime_b,10567,Live Free or Die Hard,1,True
+alice_crime_b,10219,The Butterfly Effect,1,False
+alice_crime_b,10110,2 Fast 2 Furious,1,False
+alice_crime_b,11232,The Impossible,1,False
+alice_crime_b,11494,The Purge: Anarchy,1,False
+alice_crime_b,11643,Paper Towns,1,True
+alice_crime_b,9769,Mission: Impossible II,1,False
+alice_crime_b,11317,Hansel & Gretel: Witch Hunters,-1,False
+alice_crime_b,11358,The Conjuring,-1,False
+alice_crime_b,10214,Shaun of the Dead,-1,False
+alice_crime_b,9989,Resident Evil,-1,False
+alice_crime_b,11633,It Follows,-1,False
+bob_scifi_a,11735,Sausage Party,1,False
+bob_scifi_a,11315,Kick-Ass 2,1,False
+bob_scifi_a,10586,Hot Fuzz,1,False
+bob_scifi_a,11085,Rio,1,True
+bob_scifi_a,10107,Terminator 3: Rise of the Machines,1,False
+bob_scifi_a,11728,Ghostbusters,1,False
+bob_scifi_a,10567,Live Free or Die Hard,1,False
+bob_scifi_a,11664,Southpaw,1,False
+bob_scifi_a,9989,Resident Evil,1,True
+bob_scifi_a,10219,The Butterfly Effect,1,False
+bob_scifi_a,11091,Cars 2,1,False
+bob_scifi_a,10110,2 Fast 2 Furious,1,False
+bob_scifi_a,11738,Allegiant,1,False
+bob_scifi_a,10226,Howl's Moving Castle,1,True
+bob_scifi_a,9535,Princess Mononoke,1,False
+bob_scifi_a,11255,The Perks of Being a Wallflower,-1,False
+bob_scifi_a,11743,Me Before You,-1,False
+bob_scifi_a,9670,American Pie,-1,False
+bob_scifi_a,11281,Pitch Perfect,-1,False
+bob_scifi_a,11643,Paper Towns,-1,False
+bob_scifi_b,9769,Mission: Impossible II,1,False
+bob_scifi_b,10988,Megamind,1,False
+bob_scifi_b,9374,Die Hard 2,1,False
+bob_scifi_b,11323,The Host,1,True
+bob_scifi_b,11479,The Giver,1,False
+bob_scifi_b,11444,The Expendables 3,1,False
+bob_scifi_b,9776,Pitch Black,1,False
+bob_scifi_b,11079,Paul,1,False
+bob_scifi_b,11341,The World's End,1,True
+bob_scifi_b,10475,The Fast and the Furious: Tokyo Drift,1,False
+bob_scifi_b,10002,The Transporter,1,False
+bob_scifi_b,9398,Alien³,1,False
+bob_scifi_b,11073,Sucker Punch,1,False
+bob_scifi_b,11730,Kung Fu Panda 3,1,True
+bob_scifi_b,11350,The Mortal Instruments: City of Bones,1,False
+bob_scifi_b,11743,Me Before You,-1,False
+bob_scifi_b,9670,American Pie,-1,False
+bob_scifi_b,11281,Pitch Perfect,-1,False
+bob_scifi_b,11643,Paper Towns,-1,False
+bob_scifi_b,11198,This Means War,-1,False
+carol_drama_a,11664,Southpaw,1,False
+carol_drama_a,11232,The Impossible,1,False
+carol_drama_a,11643,Paper Towns,1,False
+carol_drama_a,10213,The Terminal,1,True
+carol_drama_a,11097,The Help,1,False
+carol_drama_a,11323,The Host,1,False
+carol_drama_a,11479,The Giver,1,False
+carol_drama_a,10898,Hachi: A Dog's Tale,1,False
+carol_drama_a,10475,The Fast and the Furious: Tokyo Drift,1,True
+carol_drama_a,11011,Due Date,1,False
+carol_drama_a,11337,The Place Beyond the Pines,1,False
+carol_drama_a,11350,The Mortal Instruments: City of Bones,1,False
+carol_drama_a,11675,Steve Jobs,1,False
+carol_drama_a,11349,Spring Breakers,1,True
+carol_drama_a,11409,Lone Survivor,1,False
+carol_drama_a,10214,Shaun of the Dead,-1,False
+carol_drama_a,11191,The Cabin in the Woods,-1,False
+carol_drama_a,9989,Resident Evil,-1,False
+carol_drama_a,11494,The Purge: Anarchy,-1,False
+carol_drama_a,11633,It Follows,-1,False
+carol_drama_b,9221,Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb,1,False
+carol_drama_b,11466,The Judge,1,False
+carol_drama_b,11480,Unbroken,1,False
+carol_drama_b,11198,This Means War,1,True
+carol_drama_b,11512,If I Stay,1,False
+carol_drama_b,10322,Lord of War,1,False
+carol_drama_b,10432,Lucky Number Slevin,1,False
+carol_drama_b,11344,Side Effects,1,False
+carol_drama_b,11634,The DUFF,1,True
+carol_drama_b,9885,Blow,1,False
+carol_drama_b,9450,Casino,1,False
+carol_drama_b,9488,Space Jam,1,False
+carol_drama_b,11127,Warrior,1,False
+carol_drama_b,11439,Pompeii,1,True
+carol_drama_b,11411,Begin Again,1,False
+carol_drama_b,11191,The Cabin in the Woods,-1,False
+carol_drama_b,9989,Resident Evil,-1,False
+carol_drama_b,11494,The Purge: Anarchy,-1,False
+carol_drama_b,11633,It Follows,-1,False
+carol_drama_b,11048,Insidious,-1,False
+dave_comedy_a,11634,The DUFF,1,False
+dave_comedy_a,9488,Space Jam,1,False
+dave_comedy_a,11314,R.I.P.D.,1,False
+dave_comedy_a,11411,Begin Again,1,True
+dave_comedy_a,11778,Bad Moms,1,False
+dave_comedy_a,11461,Let's Be Cops,1,False
+dave_comedy_a,11256,Seven Psychopaths,1,False
+dave_comedy_a,11737,How to Be Single,1,False
+dave_comedy_a,10802,Fantastic Mr. Fox,1,True
+dave_comedy_a,11343,Grown Ups 2,1,False
+dave_comedy_a,10950,Machete,1,False
+dave_comedy_a,10970,Date Night,1,False
+dave_comedy_a,11203,Mirror Mirror,1,False
+dave_comedy_a,11597,Mortdecai,1,True
+dave_comedy_a,11371,The Spectacular Now,1,False
+dave_comedy_a,10578,Sicko,-1,False
+dave_comedy_a,10777,"Food, Inc.",-1,False
+dave_comedy_a,11230,Indie Game: The Movie,-1,False
+dave_comedy_a,10724,Religulous,-1,False
+dave_comedy_a,11181,Samsara,-1,False
+dave_comedy_b,11488,Blended,1,False
+dave_comedy_b,11475,That Awkward Moment,1,False
+dave_comedy_b,10504,High School Musical,1,False
+dave_comedy_b,9350,Big,1,True
+dave_comedy_b,11453,Rio 2,1,False
+dave_comedy_b,9674,Bicentennial Man,1,False
+dave_comedy_b,9766,Chocolat,1,False
+dave_comedy_b,11625,Get Hard,1,False
+dave_comedy_b,11202,Frankenweenie,1,True
+dave_comedy_b,10135,Charlie's Angels: Full Throttle,1,False
+dave_comedy_b,10947,Hot Tub Time Machine,1,False
+dave_comedy_b,11231,LOL,1,False
+dave_comedy_b,10506,Flushed Away,1,False
+dave_comedy_b,9908,Spy Kids,1,True
+dave_comedy_b,9800,The Road to El Dorado,1,False
+dave_comedy_b,10777,"Food, Inc.",-1,False
+dave_comedy_b,11230,Indie Game: The Movie,-1,False
+dave_comedy_b,10724,Religulous,-1,False
+dave_comedy_b,11181,Samsara,-1,False
+dave_comedy_b,11112,Justin Bieber: Never Say Never,-1,False
+erin_animation_a,10706,Quantum of Solace,1,False
+erin_animation_a,11217,The Expendables 2,1,False
+erin_animation_a,11331,Jack the Giant Slayer,1,False
+erin_animation_a,10574,Fantastic 4: Rise of the Silver Surfer,1,True
+erin_animation_a,11218,Hotel Transylvania,1,False
+erin_animation_a,11735,Sausage Party,1,False
+erin_animation_a,11315,Kick-Ass 2,1,False
+erin_animation_a,11085,Rio,1,False
+erin_animation_a,11091,Cars 2,1,True
+erin_animation_a,11738,Allegiant,1,False
+erin_animation_a,10226,Howl's Moving Castle,1,False
+erin_animation_a,9535,Princess Mononoke,1,False
+erin_animation_a,10833,Night at the Museum: Battle of the Smithsonian,1,False
+erin_animation_a,9769,Mission: Impossible II,1,True
+erin_animation_a,10988,Megamind,1,False
+erin_animation_a,11633,It Follows,-1,False
+erin_animation_a,11048,Insidious,-1,False
+erin_animation_a,9398,Alien³,-1,False
+erin_animation_a,11208,Resident Evil: Retribution,-1,False
+erin_animation_a,9306,Gremlins,-1,False
+erin_animation_b,11444,The Expendables 3,1,False
+erin_animation_b,11079,Paul,1,False
+erin_animation_b,10898,Hachi: A Dog's Tale,1,False
+erin_animation_b,11730,Kung Fu Panda 3,1,True
+erin_animation_b,11350,The Mortal Instruments: City of Bones,1,False
+erin_animation_b,10131,Bad Boys II,1,False
+erin_animation_b,9814,The Emperor's New Groove,1,False
+erin_animation_b,9469,Pocahontas,1,False
+erin_animation_b,9552,Anastasia,1,True
+erin_animation_b,11197,Wrath of the Titans,1,False
+erin_animation_b,10975,Resident Evil: Afterlife,1,False
+erin_animation_b,9488,Space Jam,1,False
+erin_animation_b,11439,Pompeii,1,False
+erin_animation_b,11100,Hanna,1,True
+erin_animation_b,10807,9,1,False
+erin_animation_b,11048,Insidious,-1,False
+erin_animation_b,9398,Alien³,-1,False
+erin_animation_b,11208,Resident Evil: Retribution,-1,False
+erin_animation_b,9306,Gremlins,-1,False
+erin_animation_b,11237,Sinister,-1,False
+frank_history_a,11371,The Spectacular Now,1,False
+frank_history_a,11224,Magic Mike,1,False
+frank_history_a,10030,A Walk to Remember,1,False
+frank_history_a,10504,High School Musical,1,True
+frank_history_a,9350,Big,1,False
+frank_history_a,11639,Insidious: Chapter 3,1,False
+frank_history_a,10594,P.S. I Love You,1,False
+frank_history_a,11320,Trance,1,False
+frank_history_a,9766,Chocolat,1,True
+frank_history_a,11653,Burnt,1,False
+frank_history_a,10948,Remember Me,1,False
+frank_history_a,11223,The Lucky One,1,False
+frank_history_a,9764,"Crouching Tiger, Hidden Dragon",1,False
+frank_history_a,10973,The Last Song,1,True
+frank_history_a,10109,21 Grams,1,False
+frank_history_a,11598,Ted 2,-1,False
+frank_history_a,10214,Shaun of the Dead,-1,False
+frank_history_a,11485,The Interview,-1,False
+frank_history_a,9670,American Pie,-1,False
+frank_history_a,11107,Horrible Bosses,-1,False
+frank_history_b,11643,Paper Towns,1,False
+frank_history_b,10213,The Terminal,1,False
+frank_history_b,11097,The Help,1,False
+frank_history_b,11479,The Giver,1,True
+frank_history_b,10898,Hachi: A Dog's Tale,1,False
+frank_history_b,10475,The Fast and the Furious: Tokyo Drift,1,False
+frank_history_b,11011,Due Date,1,False
+frank_history_b,11337,The Place Beyond the Pines,1,False
+frank_history_b,11350,The Mortal Instruments: City of Bones,1,True
+frank_history_b,11675,Steve Jobs,1,False
+frank_history_b,11349,Spring Breakers,1,False
+frank_history_b,11409,Lone Survivor,1,False
+frank_history_b,9469,Pocahontas,1,False
+frank_history_b,11215,The Grey,1,True
+frank_history_b,9221,Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb,1,False
+frank_history_b,10214,Shaun of the Dead,-1,False
+frank_history_b,11485,The Interview,-1,False
+frank_history_b,9670,American Pie,-1,False
+frank_history_b,11107,Horrible Bosses,-1,False
+frank_history_b,11281,Pitch Perfect,-1,False
+grace_horror_a,9989,Resident Evil,1,False
+grace_horror_a,10219,The Butterfly Effect,1,False
+grace_horror_a,10110,2 Fast 2 Furious,1,False
+grace_horror_a,11232,The Impossible,1,True
+grace_horror_a,11494,The Purge: Anarchy,1,False
+grace_horror_a,9769,Mission: Impossible II,1,False
+grace_horror_a,9374,Die Hard 2,1,False
+grace_horror_a,11633,It Follows,1,False
+grace_horror_a,11323,The Host,1,True
+grace_horror_a,11444,The Expendables 3,1,False
+grace_horror_a,9776,Pitch Black,1,False
+grace_horror_a,11048,Insidious,1,False
+grace_horror_a,10475,The Fast and the Furious: Tokyo Drift,1,False
+grace_horror_a,10002,The Transporter,1,True
+grace_horror_a,9398,Alien³,1,False
+grace_horror_a,11737,How to Be Single,-1,False
+grace_horror_a,11605,The Longest Ride,-1,False
+grace_horror_a,9397,Dracula,-1,False
+grace_horror_a,11371,The Spectacular Now,-1,False
+grace_horror_a,9901,The Princess Diaries,-1,False
+grace_horror_b,9306,Gremlins,1,False
+grace_horror_b,11237,Sinister,1,False
+grace_horror_b,10131,Bad Boys II,1,False
+grace_horror_b,10095,Blade II,1,True
+grace_horror_b,11409,Lone Survivor,1,False
+grace_horror_b,9790,Gone in Sixty Seconds,1,False
+grace_horror_b,11215,The Grey,1,False
+grace_horror_b,11750,The Witch,1,False
+grace_horror_b,10593,The Mist,1,True
+grace_horror_b,9787,Final Destination,1,False
+grace_horror_b,10975,Resident Evil: Afterlife,1,False
+grace_horror_b,11654,The Visit,1,False
+grace_horror_b,10322,Lord of War,1,False
+grace_horror_b,10432,Lucky Number Slevin,1,True
+grace_horror_b,11344,Side Effects,1,False
+grace_horror_b,11737,How to Be Single,-1,False
+grace_horror_b,11605,The Longest Ride,-1,False
+grace_horror_b,9397,Dracula,-1,False
+grace_horror_b,11371,The Spectacular Now,-1,False
+grace_horror_b,9901,The Princess Diaries,-1,False
+heidi_romance_a,11371,The Spectacular Now,1,False
+heidi_romance_a,11224,Magic Mike,1,False
+heidi_romance_a,9901,The Princess Diaries,1,False
+heidi_romance_a,10030,A Walk to Remember,1,True
+heidi_romance_a,11475,That Awkward Moment,1,False
+heidi_romance_a,10504,High School Musical,1,False
+heidi_romance_a,9350,Big,1,False
+heidi_romance_a,11639,Insidious: Chapter 3,1,False
+heidi_romance_a,10594,P.S. I Love You,1,True
+heidi_romance_a,11320,Trance,1,False
+heidi_romance_a,9766,Chocolat,1,False
+heidi_romance_a,11653,Burnt,1,False
+heidi_romance_a,10948,Remember Me,1,False
+heidi_romance_a,11223,The Lucky One,1,True
+heidi_romance_a,9764,"Crouching Tiger, Hidden Dragon",1,False
+heidi_romance_a,9509,Courage Under Fire,-1,False
+heidi_romance_a,10376,Joyeux Noël,-1,False
+heidi_romance_a,11137,The Devil's Double,-1,False
+heidi_romance_a,9246,A Bridge Too Far,-1,False
+heidi_romance_a,10607,The Last Legion,-1,False
+heidi_romance_b,10898,Hachi: A Dog's Tale,1,False
+heidi_romance_b,10475,The Fast and the Furious: Tokyo Drift,1,False
+heidi_romance_b,11011,Due Date,1,False
+heidi_romance_b,11337,The Place Beyond the Pines,1,True
+heidi_romance_b,11350,The Mortal Instruments: City of Bones,1,False
+heidi_romance_b,11675,Steve Jobs,1,False
+heidi_romance_b,11349,Spring Breakers,1,False
+heidi_romance_b,11409,Lone Survivor,1,False
+heidi_romance_b,9469,Pocahontas,1,True
+heidi_romance_b,11215,The Grey,1,False
+heidi_romance_b,9221,Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb,1,False
+heidi_romance_b,11466,The Judge,1,False
+heidi_romance_b,11480,Unbroken,1,False
+heidi_romance_b,11198,This Means War,1,True
+heidi_romance_b,11512,If I Stay,1,False
+heidi_romance_b,10607,The Last Legion,-1,False
+heidi_romance_b,11166,The Flowers of War,-1,False
+heidi_romance_b,11623,Little Boy,-1,False
+heidi_romance_b,11213,Red Tails,-1,False
+heidi_romance_b,10014,The Four Feathers,-1,False
+ivan_action_a,10107,Terminator 3: Rise of the Machines,1,False
+ivan_action_a,11728,Ghostbusters,1,False
+ivan_action_a,10567,Live Free or Die Hard,1,False
+ivan_action_a,11664,Southpaw,1,True
+ivan_action_a,9989,Resident Evil,1,False
+ivan_action_a,10110,2 Fast 2 Furious,1,False
+ivan_action_a,10833,Night at the Museum: Battle of the Smithsonian,1,False
+ivan_action_a,11192,Dredd,1,False
+ivan_action_a,9769,Mission: Impossible II,1,True
+ivan_action_a,10988,Megamind,1,False
+ivan_action_a,9374,Die Hard 2,1,False
+ivan_action_a,11323,The Host,1,False
+ivan_action_a,11444,The Expendables 3,1,False
+ivan_action_a,9776,Pitch Black,1,True
+ivan_action_a,11341,The World's End,1,False
+ivan_action_a,9552,Anastasia,-1,False
+ivan_action_a,9488,Space Jam,-1,False
+ivan_action_a,10807,9,-1,False
+ivan_action_a,9914,Atlantis: The Lost Empire,-1,False
+ivan_action_a,10802,Fantastic Mr. Fox,-1,False
+ivan_action_b,11337,The Place Beyond the Pines,1,False
+ivan_action_b,9398,Alien³,1,False
+ivan_action_b,11073,Sucker Punch,1,False
+ivan_action_b,11730,Kung Fu Panda 3,1,True
+ivan_action_b,11350,The Mortal Instruments: City of Bones,1,False
+ivan_action_b,11208,Resident Evil: Retribution,1,False
+ivan_action_b,11355,2 Guns,1,False
+ivan_action_b,10224,The Chronicles of Riddick,1,False
+ivan_action_b,10131,Bad Boys II,1,True
+ivan_action_b,11349,Spring Breakers,1,False
+ivan_action_b,10095,Blade II,1,False
+ivan_action_b,11409,Lone Survivor,1,False
+ivan_action_b,9790,Gone in Sixty Seconds,1,False
+ivan_action_b,11215,The Grey,1,True
+ivan_action_b,11083,Battle: Los Angeles,1,False
+ivan_action_b,9488,Space Jam,-1,False
+ivan_action_b,10807,9,-1,False
+ivan_action_b,9914,Atlantis: The Lost Empire,-1,False
+ivan_action_b,10802,Fantastic Mr. Fox,-1,False
+ivan_action_b,11327,Turbo,-1,False
+judy_doc_a,9986,Hero,1,False
+judy_doc_a,9539,Seven Years in Tibet,1,False
+judy_doc_a,10696,Milk,1,False
+judy_doc_a,10451,Flags of Our Fathers,1,True
+judy_doc_a,10237,Super Size Me,1,False
+judy_doc_a,11753,Free State of Jones,1,False
+judy_doc_a,10721,The Duchess,1,False
+judy_doc_a,11720,Ip Man 3,1,False
+judy_doc_a,11651,The 33,1,True
+judy_doc_a,9686,The Messenger: The Story of Joan of Arc,1,False
+judy_doc_a,10321,March of the Penguins,1,False
+judy_doc_a,10009,Jackass: The Movie,1,False
+judy_doc_a,10050,Windtalkers,1,False
+judy_doc_a,10509,Jackass Number Two,1,True
+judy_doc_a,10746,Man on Wire,1,False
+judy_doc_a,10975,Resident Evil: Afterlife,-1,False
+judy_doc_a,11654,The Visit,-1,False
+judy_doc_a,11754,The Purge: Election Year,-1,False
+judy_doc_a,10600,Resident Evil: Extinction,-1,False
+judy_doc_a,10216,Resident Evil: Apocalypse,-1,False
+judy_doc_b,10477,Flyboys,1,False
+judy_doc_b,10007,K-19: The Widowmaker,1,False
+judy_doc_b,10598,In the Valley of Elah,1,False
+judy_doc_b,10810,This Is It,1,True
+judy_doc_b,10578,Sicko,1,False
+judy_doc_b,11077,Ironclad,1,False
+judy_doc_b,11404,Mandela: Long Walk to Freedom,1,False
+judy_doc_b,10777,"Food, Inc.",1,False
+judy_doc_b,10121,Seabiscuit,1,True
+judy_doc_b,10585,Lions for Lambs,1,False
+judy_doc_b,10376,Joyeux Noël,1,False
+judy_doc_b,9246,A Bridge Too Far,1,False
+judy_doc_b,11509,Mr. Turner,1,False
+judy_doc_b,11230,Indie Game: The Movie,1,True
+judy_doc_b,9665,Anna and the King,1,False
+judy_doc_b,11654,The Visit,-1,False
+judy_doc_b,11754,The Purge: Election Year,-1,False
+judy_doc_b,10600,Resident Evil: Extinction,-1,False
+judy_doc_b,10216,Resident Evil: Apocalypse,-1,False
+judy_doc_b,10311,Saw II,-1,False
+kevin_fantasy_a,11073,Sucker Punch,1,False
+kevin_fantasy_a,11730,Kung Fu Panda 3,1,False
+kevin_fantasy_a,11350,The Mortal Instruments: City of Bones,1,False
+kevin_fantasy_a,9306,Gremlins,1,True
+kevin_fantasy_a,10131,Bad Boys II,1,False
+kevin_fantasy_a,10095,Blade II,1,False
+kevin_fantasy_a,9814,The Emperor's New Groove,1,False
+kevin_fantasy_a,9469,Pocahontas,1,False
+kevin_fantasy_a,9552,Anastasia,1,True
+kevin_fantasy_a,11197,Wrath of the Titans,1,False
+kevin_fantasy_a,10975,Resident Evil: Afterlife,1,False
+kevin_fantasy_a,9488,Space Jam,1,False
+kevin_fantasy_a,11734,Gods of Egypt,1,False
+kevin_fantasy_a,11439,Pompeii,1,True
+kevin_fantasy_a,11100,Hanna,1,False
+kevin_fantasy_a,11409,Lone Survivor,-1,False
+kevin_fantasy_a,9221,Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb,-1,False
+kevin_fantasy_a,11480,Unbroken,-1,False
+kevin_fantasy_a,9349,Rambo III,-1,False
+kevin_fantasy_a,10440,Letters from Iwo Jima,-1,False
+kevin_fantasy_b,9914,Atlantis: The Lost Empire,1,False
+kevin_fantasy_b,10208,AVP: Alien vs. Predator,1,False
+kevin_fantasy_b,9261,Mad Max,1,False
+kevin_fantasy_b,10968,Predators,1,True
+kevin_fantasy_b,10802,Fantastic Mr. Fox,1,False
+kevin_fantasy_b,9451,GoldenEye,1,False
+kevin_fantasy_b,9589,Meet Joe Black,1,False
+kevin_fantasy_b,11642,The Walk,1,False
+kevin_fantasy_b,11203,Mirror Mirror,1,True
+kevin_fantasy_b,10096,Die Another Day,1,False
+kevin_fantasy_b,11327,Turbo,1,False
+kevin_fantasy_b,10797,The Lovely Bones,1,False
+kevin_fantasy_b,11597,Mortdecai,1,False
+kevin_fantasy_b,9901,The Princess Diaries,1,True
+kevin_fantasy_b,10504,High School Musical,1,False
+kevin_fantasy_b,9221,Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb,-1,False
+kevin_fantasy_b,11480,Unbroken,-1,False
+kevin_fantasy_b,9349,Rambo III,-1,False
+kevin_fantasy_b,10440,Letters from Iwo Jima,-1,False
+kevin_fantasy_b,10451,Flags of Our Fathers,-1,False
+linda_music_a,11011,Due Date,1,False
+linda_music_a,11337,The Place Beyond the Pines,1,False
+linda_music_a,11350,The Mortal Instruments: City of Bones,1,False
+linda_music_a,11675,Steve Jobs,1,True
+linda_music_a,11349,Spring Breakers,1,False
+linda_music_a,11409,Lone Survivor,1,False
+linda_music_a,9469,Pocahontas,1,False
+linda_music_a,11215,The Grey,1,False
+linda_music_a,9221,Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb,1,True
+linda_music_a,11466,The Judge,1,False
+linda_music_a,11480,Unbroken,1,False
+linda_music_a,11512,If I Stay,1,False
+linda_music_a,10322,Lord of War,1,False
+linda_music_a,10432,Lucky Number Slevin,1,True
+linda_music_a,11344,Side Effects,1,False
+linda_music_a,11358,The Conjuring,-1,False
+linda_music_a,11375,The Purge,-1,False
+linda_music_a,10214,Shaun of the Dead,-1,False
+linda_music_a,11191,The Cabin in the Woods,-1,False
+linda_music_a,9989,Resident Evil,-1,False
+linda_music_b,9488,Space Jam,1,False
+linda_music_b,11127,Warrior,1,False
+linda_music_b,11439,Pompeii,1,False
+linda_music_b,11411,Begin Again,1,True
+linda_music_b,11627,Black Mass,1,False
+linda_music_b,11221,End of Watch,1,False
+linda_music_b,11610,Run All Night,1,False
+linda_music_b,9589,Meet Joe Black,1,False
+linda_music_b,11354,Snitch,1,True
+linda_music_b,11450,A Walk Among the Tombstones,1,False
+linda_music_b,10863,Invictus,1,False
+linda_music_b,11642,The Walk,1,False
+linda_music_b,11203,Mirror Mirror,1,False
+linda_music_b,11557,Still Alice,1,True
+linda_music_b,11442,Under the Skin,1,False
+linda_music_b,11375,The Purge,-1,False
+linda_music_b,10214,Shaun of the Dead,-1,False
+linda_music_b,11191,The Cabin in the Woods,-1,False
+linda_music_b,9989,Resident Evil,-1,False
+linda_music_b,11494,The Purge: Anarchy,-1,False
+negonly_1,11494,The Purge: Anarchy,-1,False
+negonly_1,11633,It Follows,-1,False
+negonly_1,11048,Insidious,-1,False
+negonly_1,9398,Alien³,-1,False
+negonly_1,11208,Resident Evil: Retribution,-1,False
+negonly_1,9306,Gremlins,-1,False
+negonly_1,11237,Sinister,-1,False
+negonly_1,10095,Blade II,-1,False
+negonly_2,10095,Blade II,-1,False
+negonly_2,11409,Lone Survivor,-1,False
+negonly_2,9221,Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb,-1,False
+negonly_2,11750,The Witch,-1,False
+negonly_2,11480,Unbroken,-1,False
+negonly_2,10593,The Mist,-1,False
+negonly_2,9787,Final Destination,-1,False
+negonly_2,10975,Resident Evil: Afterlife,-1,False
+negonly_3,10975,Resident Evil: Afterlife,-1,False
+negonly_3,11654,The Visit,-1,False
+negonly_3,11754,The Purge: Election Year,-1,False
+negonly_3,10600,Resident Evil: Extinction,-1,False
+negonly_3,10216,Resident Evil: Apocalypse,-1,False
+negonly_3,10311,Saw II,-1,False
+negonly_3,11770,Lights Out,-1,False
+negonly_3,11758,The Boy,-1,False

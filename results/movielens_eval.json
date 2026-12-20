@@ -1,0 +1,125 @@
+{
+  "users": 550,
+  "methods": {
+    "content": {
+      "users": 550,
+      "hit_rate_at_10": 0.0436,
+      "precision_at_10": 0.0045,
+      "recall_at_10": 0.0152,
+      "ndcg_at_10": 0.0093,
+      "mrr_at_10": 0.0118,
+      "diversity": 0.4601,
+      "novelty": 0.0989,
+      "hit_rate_ci95": [
+        0.0273,
+        0.0618
+      ],
+      "ndcg_ci95": [
+        0.0055,
+        0.0138
+      ],
+      "distinct_movies": 292
+    },
+    "item_cf": {
+      "users": 550,
+      "hit_rate_at_10": 0.2018,
+      "precision_at_10": 0.0242,
+      "recall_at_10": 0.0806,
+      "ndcg_at_10": 0.0582,
+      "mrr_at_10": 0.0799,
+      "diversity": 0.7564,
+      "novelty": 0.074,
+      "hit_rate_ci95": [
+        0.1691,
+        0.2364
+      ],
+      "ndcg_ci95": [
+        0.0471,
+        0.0695
+      ],
+      "distinct_movies": 186
+    },
+    "hybrid": {
+      "users": 550,
+      "hit_rate_at_10": 0.1109,
+      "precision_at_10": 0.0122,
+      "recall_at_10": 0.0406,
+      "ndcg_at_10": 0.0303,
+      "mrr_at_10": 0.0457,
+      "diversity": 0.5973,
+      "novelty": 0.0752,
+      "hit_rate_ci95": [
+        0.0855,
+        0.1382
+      ],
+      "ndcg_ci95": [
+        0.0223,
+        0.0387
+      ],
+      "distinct_movies": 223
+    },
+    "popular": {
+      "users": 550,
+      "hit_rate_at_10": 0.0527,
+      "precision_at_10": 0.0058,
+      "recall_at_10": 0.0194,
+      "ndcg_at_10": 0.0126,
+      "mrr_at_10": 0.0164,
+      "diversity": 0.6385,
+      "novelty": 0.0259,
+      "hit_rate_ci95": [
+        0.0345,
+        0.0727
+      ],
+      "ndcg_ci95": [
+        0.0077,
+        0.0181
+      ],
+      "distinct_movies": 22
+    }
+  },
+  "significance": {
+    "item_cf_vs_content": {
+      "hr_mean_diff": 0.1582,
+      "hr_diff_ci95": [
+        0.1236,
+        0.1945
+      ],
+      "hr_wilcoxon_p": 0.0,
+      "ndcg_mean_diff": 0.0488,
+      "ndcg_diff_ci95": [
+        0.0377,
+        0.0604
+      ],
+      "ndcg_wilcoxon_p": 0.0
+    },
+    "item_cf_vs_hybrid": {
+      "hr_mean_diff": 0.0909,
+      "hr_diff_ci95": [
+        0.0618,
+        0.1218
+      ],
+      "hr_wilcoxon_p": 0.0,
+      "ndcg_mean_diff": 0.0279,
+      "ndcg_diff_ci95": [
+        0.0185,
+        0.0378
+      ],
+      "ndcg_wilcoxon_p": 0.0
+    },
+    "hybrid_vs_content": {
+      "hr_mean_diff": 0.0673,
+      "hr_diff_ci95": [
+        0.0436,
+        0.0927
+      ],
+      "hr_wilcoxon_p": 0.0,
+      "ndcg_mean_diff": 0.0209,
+      "ndcg_diff_ci95": [
+        0.0144,
+        0.0279
+      ],
+      "ndcg_wilcoxon_p": 0.0
+    }
+  }
+}

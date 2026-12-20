@@ -1,0 +1,11 @@
+movieid,title,release_year,genres,score,cf_score,popularity_score,recency_score,vote_count
+4638,Deadpool,2016,"Action, Adventure, Comedy",0.2226,-0.0562,0.9765,0.6667,10995
+969,Interstellar,2014,"Adventure, Drama, Science Fiction",0.2201,-0.0500,0.9753,0.6000,10867
+2150,Django Unchained,2012,"Drama, Western",0.2173,-0.0423,0.9676,0.5333,10099
+2243,Inside Out,2015,"Animation, Comedy, Drama, Family",0.2171,-0.0439,0.9223,0.6333,6560
+1341,The Martian,2015,"Adventure, Drama, Science Fiction",0.2156,-0.0491,0.9331,0.6333,7268
+4662,Ex Machina,2015,"Drama, Science Fiction",0.2133,-0.0395,0.8882,0.6333,4737
+4633,Spectre,2015,"Action, Adventure, Crime",0.2110,-0.0410,0.8820,0.6333,4466
+8802,The Secret Life of Pets,2016,"Animation, Family",0.2104,-0.0390,0.8553,0.6667,3462
+4648,The Theory of Everything,2014,"Drama, Romance",0.2098,-0.0291,0.8506,0.6000,3311
+1343,Minions,2015,"Adventure, Animation, Comedy, Family",0.2095,-0.0439,0.8844,0.6333,4571
