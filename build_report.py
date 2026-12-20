@@ -10,7 +10,7 @@
   2. 用 python-markdown 转换为 HTML（tables / fenced_code / attr_list / md_in_html / sane_lists）；
   3. BeautifulSoup 后处理：表格列宽、表题上图下、图片题注、摘要细线块、标题块、参考文献悬挂缩进；
   4. 用 Microsoft Edge --headless=new --print-to-pdf 打印 A4 PDF；
-  5. 用 PyMuPDF 从第 2 页起加页眉（短标题 + 日期 + 细线），每页加页脚“第 N 页”，写元数据。
+  5. 用 PyMuPDF 在每页加页脚“第 N 页”，写元数据（不添加页眉）。
 
 作者可在 Markdown 中使用：
   <!-- cols: 18,50,16,16 -->   紧邻表格之前，指定列宽百分比（可不等 100，会自动归一化）
@@ -1071,7 +1071,7 @@ def build_html(md_text: str, md_path: Path, temp_dir: Path, css: str):
 
 
 # ---------------------------------------------------------------------------
-# Edge 打印 + PyMuPDF 页眉页脚
+# Edge 打印 + PyMuPDF 页脚
 # ---------------------------------------------------------------------------
 
 def find_edge() -> Path:
@@ -1139,40 +1139,8 @@ def stamp_pdf(raw_pdf: Path, out_pdf: Path, title: str, author: str, date: str):
     page_h = doc[0].rect.height
     left = MARGIN_PT
     right = page_w - MARGIN_PT
-    header_baseline = 33.5
-    rule_y = 44.0
-    header_color = (0.38, 0.38, 0.38)
     footer_color = (0.32, 0.32, 0.32)
-
-    short_title = make_short_title(title, font, max_width=(right - left) * 0.62)
-
     for idx, page in enumerate(doc):
-        # 页眉：第 2 页起
-        if idx >= 1:
-            page.insert_text(
-                (left, header_baseline),
-                short_title,
-                fontsize=8.2,
-                fontfile=str(font_path),
-                fontname="hei",
-                color=header_color,
-            )
-            page.insert_textbox(
-                fitz.Rect(left + (right - left) * 0.55, 20, right, 42),
-                date,
-                fontsize=8.2,
-                fontfile=str(font_path),
-                fontname="hei",
-                color=header_color,
-                align=fitz.TEXT_ALIGN_RIGHT,
-            )
-            page.draw_line(
-                fitz.Point(left, rule_y),
-                fitz.Point(right, rule_y),
-                color=(0.62, 0.62, 0.62),
-                width=0.45,
-            )
-
         # 页脚：所有页
         page.insert_textbox(
             fitz.Rect(left, page_h - 31, right, page_h - 15),
@@ -1325,7 +1293,7 @@ def main(argv=None):
         raw_pdf = temp_dir / "raw.pdf"
         proc = print_with_edge(html_path, raw_pdf)
 
-        print("[4/5] PyMuPDF 添加页眉/页脚与元数据 ...")
+        print("[4/5] PyMuPDF 添加页脚与元数据 ...")
         stamp_pdf(raw_pdf, out_path, title, author, date)
 
         print(f"[5/5] 完成：{out_path}")
