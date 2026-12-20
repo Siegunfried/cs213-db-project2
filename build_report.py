@@ -98,21 +98,21 @@ NUMERIC_CELL_RE = re.compile(r"^[\s\d.,%+\-–—±/()\[\]]+$")
 
 FALLBACK_CSS = """
 @page { size: A4 portrait; margin: 22mm; }
-body { margin:0; font-family:"SimSun",serif; font-size:10.5pt; line-height:1.7;
+body { margin:0; font-family:"Times New Roman","SimSun",serif; font-size:10.5pt; line-height:1.7;
        text-align:justify; text-justify:inter-ideograph; line-break:strict;
        word-break:normal; overflow-wrap:break-word; }
-h1,h2,h3,h4 { font-family:"Microsoft YaHei","SimHei",sans-serif; break-after:avoid; }
+h1,h2,h3,h4 { font-family:"Times New Roman","SimHei",sans-serif; break-after:avoid; }
 p { margin:0 0 .38em 0; text-indent:2em; }
 table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:8.7pt;
         border-top:1.2pt solid #000; border-bottom:1.2pt solid #000; }
-th { border-bottom:.65pt solid #000; font-family:"Microsoft YaHei",sans-serif; }
+th { border-bottom:.65pt solid #000; font-family:"Times New Roman","SimHei",sans-serif; }
 td,th { padding:3pt; }
 .equation { display:grid; grid-template-columns:1fr 3.2em; align-items:center; }
 .equation img { max-width:100%; height:auto; }
 .equation .eqno { text-align:right; }
 figure.figure { text-align:center; break-inside:avoid; }
 figure.figure img { max-width:100%; height:auto; }
-figcaption { font-family:"Microsoft YaHei",sans-serif; font-size:9pt; margin-top:4pt; }
+figcaption { font-family:"Times New Roman","SimHei",sans-serif; font-size:9pt; margin-top:4pt; }
 .pagebreak { break-after:page; page-break-after:always; height:0; }
 """.strip()
 
